@@ -10,7 +10,7 @@ SCNR5-Spender) mit sechs Relais.
 
 | Teil | Typ | Foto |
 | :--- | :--- | :--- |
-| Board | AZ-Delivery ESP32 D1 Mini (ESP32-WROOM-32, 4 MB) | — |
+| Board | AZ-Delivery ESP32 D1 Mini (ESP32-WROOM-32, 4 MB) | `media/esp32-front.jpg`, `media/esp32-back.jpg` |
 | Sensor | AHT20-Breakout (I2C 0x38) | `media/aht20.jpg` |
 | Relais | 6× Hongfa HF41F/5-ZS (5 V Spule, 1C, 6 A 250 V AC) | `media/hf41f-5zs.jpg` |
 | Treiber | ULN2803A (ST, DIP18) | `media/uln2803a.jpg` |
@@ -55,6 +55,12 @@ Quellen: `docs/research.md`.
 | I2C SDA / SCL | GPIO21 / GPIO22 | AHT20 (0x38) |
 
 ULN2803A: COM an +5 V, GND an GND, 10 kΩ Pull-down je Eingang.
+
+Auf dem AZ-Delivery-Board steht die Beschriftung auf der **Rückseite** (die
+Bestückungsseite ist blank). Achtung: von hinten betrachtet ist links und
+rechts vertauscht. Die Pins heißen dort `IO25`, `IO26`, `IO27`, `3.3V`, `GND`
+(Detailfotos: `media/sp32-back-pins-left.jpg`, `media/sp32-back-pins-right.jpg`).
+GPIO-Nummern sind boardunabhängig, Positionen nicht.
 
 ## Bauen und Flashen
 
