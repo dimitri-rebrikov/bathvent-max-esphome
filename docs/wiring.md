@@ -93,9 +93,11 @@ also ein Tick (1 s).
 
 ## Sicherheit
 
-- Feinsicherung F1 aus dem SCNR5-Spender (Glas-Sicherung + Halter im Deckel).
-  Wert ablesen und hier notieren: ______ (SCNR5 ist für 100 W / 0,45 A
-  ausgelegt, üblich ist T0,5 A).
+- Feinsicherung F1 aus dem SCNR5-Spender (Glas-Sicherung + Halter im Deckel):
+  **F400mA L250V** (flink, 400 mA, 250 V). Der Lüfter zieht 0,23 A (Anlauf
+  0,37 A), dazu das 5-V-Netzteil (ca. 0,02 A) — die Sicherung liegt bei gut
+  60 % Last. Der Wert passt zum SCNR5-Spender (Gerät für 100 W / 0,45 A), die
+  Sicherung sitzt vor K1 und schützt damit Trafo, Lüfter und Netzteil.
 - Der Spartrafo trennt nicht — die Anzapfungen führen Netzpotenzial. Nur der
   5-V-Teil (Netzteil) ist isoliert.
 - Schutzleiter des Lüfters direkt auf PE, nie über eine Relaisplatine.

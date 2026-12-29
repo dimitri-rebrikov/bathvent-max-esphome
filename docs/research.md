@@ -44,7 +44,8 @@ Im Spender verbaut (Fotos `media/scnr5-trafo.jpg`, `media/scnr5-gehaeuse.jpg`):
 
 - Trafo **Sacchetti Mario & C. SNC, Cod. 5248000114, 16 VA 50 Hz, Date 07/26**
 - 4 Anzapfungen (Klemmen 1–4, rot) + L / N (schwarz / weiß)
-- Glas-Sicherung mit Halter im Deckel (Wert nicht lesbar — ablesen)
+- Glas-Sicherung mit Halter im Deckel: **F400mA L250V** (flink, 400 mA,
+  250 V)
 - Keramik-Drehschalter mit 5 Stufen, roter beleuchteter Wippschalter
 - Gehäuse-Etikett 0044436375, 782 / C2G
 
