@@ -108,10 +108,9 @@ g++ -std=c++17 -Wall -Wextra -DBATHVENT_HOST_TEST -I. -o tests/power_stage_test 
 ## Offene Punkte
 
 - Anzapfspannungen sind gemessen (Leerlauf: 1 = 198 V, 2 = 163 V, 3 = 105 V,
-  4 = 66 V) — offen ist, ob der Lüfter auf 66 V (LOW) sicher anläuft; sonst
-  `low_steps` auf 1 (105 V) setzen und MID/FULL passend wählen.
+  4 = 66 V); der Lüfter läuft auf 66 V (LOW) an und läuft durch — bestätigt.
 - Ausgangsspannung des Shai3c-Moduls messen (5 V erwartet).
-- An jeder genutzten Stufe: Anlauf, Strom, Trafo- und Motortemperatur prüfen
+- An jeder genutzten Stufe: Strom, Trafo- und Motortemperatur prüfen
   (ebm-papst verlangt die Prüfung der Motorerwärmung bei Spannungssteuerung).
 
 ## Lizenz

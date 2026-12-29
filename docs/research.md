@@ -46,7 +46,8 @@ Im Spender verbaut (Fotos `media/scnr5-trafo.jpg`, `media/scnr5-gehaeuse.jpg`):
 - 4 Anzapfungen (Klemmen 1–4, rot) + L / N (schwarz / weiß)
 - Gemessen ohne Last (Klemmen gegen N, 29.12.2026): **1 = 198 V, 2 = 163 V,
   3 = 105 V, 4 = 66 V** — Nummerierung von hoch nach niedrig; Leerlauf über
-  der Nennstufe (SCNR5: 70/110/140/170/230 V unter Last)
+  der Nennstufe (SCNR5: 70/110/140/170/230 V unter Last). Lüfter laufen lassen:
+  läuft auf 66 V an und läuft durch (Test)
 - Glas-Sicherung mit Halter im Deckel: **F400mA L250V** (flink, 400 mA,
   250 V)
 - Keramik-Drehschalter mit 5 Stufen, roter beleuchteter Wippschalter

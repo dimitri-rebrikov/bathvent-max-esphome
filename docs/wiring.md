@@ -60,7 +60,8 @@ wieder an. Keine Schaltpausen in der Software nötig.
 - **Stufen der Regelung** (`PowerConfig` in `packages/bathvent_logic.yaml`):
   LOW → 0 Schritte (66 V), MID → 2 Schritte (163 V), FULL → 4 Schritte
   (230 V). Alle drei Werte sind frei 0…4 wählbar; die Zuordnung ist eine reine
-  Funktion in `power_stage.cpp`.
+  Funktion in `power_stage.cpp`. LOW = 66 V ist geprüft: der Lüfter läuft an
+  und läuft durch.
 - Aus = K1 offen (Spulen alle aus). Bei Spulenausfall bleibt die Kette auf der
   niedrigsten Stufe (66 V) stehen — nie auf „offen“ oder 230 V.
 - 230 V ist die direkte Netzphase (`L_sw`) am Kettenende, keine Anzapfung.
