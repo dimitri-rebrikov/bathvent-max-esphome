@@ -1,0 +1,253 @@
+{
+ "commands": [
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Gehaeuse",
+     "Deckel"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Gehaeuse",
+     "Kreuz"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Gehaeuse",
+     "Platte"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Gehaeuse",
+     "Stutzen"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Gehaeuse",
+     "Luefter"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Deckel",
+     "Kreuz"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Deckel",
+     "Platte"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Deckel",
+     "Stutzen"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Deckel",
+     "Luefter"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Kreuz",
+     "Platte"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Kreuz",
+     "Stutzen"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Kreuz",
+     "Luefter"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Platte",
+     "Stutzen"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Platte",
+     "Luefter"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Stutzen",
+     "Luefter"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Dichtung",
+     "Gehaeuse"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Dichtung",
+     "Deckel"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Dichtung",
+     "Kreuz"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Dichtung",
+     "Platte"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Dichtung",
+     "Stutzen"
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "bodies": [
+     "Dichtung",
+     "Luefter"
+    ]
+   }
+  },
+  {
+   "command": "inspect.clearance",
+   "params": {
+    "bodies": [
+     "Gehaeuse",
+     "Kreuz"
+    ]
+   }
+  },
+  {
+   "command": "inspect.clearance",
+   "params": {
+    "bodies": [
+     "Gehaeuse",
+     "Platte"
+    ]
+   }
+  },
+  {
+   "command": "inspect.clearance",
+   "params": {
+    "bodies": [
+     "Kreuz",
+     "Luefter"
+    ]
+   }
+  },
+  {
+   "command": "inspect.clearance",
+   "params": {
+    "bodies": [
+     "Gehaeuse",
+     "Deckel"
+    ]
+   }
+  },
+  {
+   "command": "model.faces",
+   "params": {
+    "body": "Gehaeuse"
+   }
+  },
+  {
+   "command": "model.faces",
+   "params": {
+    "body": "Deckel"
+   }
+  },
+  {
+   "command": "model.faces",
+   "params": {
+    "body": "Kreuz"
+   }
+  },
+  {
+   "command": "model.faces",
+   "params": {
+    "body": "Platte"
+   }
+  }
+ ]
+}

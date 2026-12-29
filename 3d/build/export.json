@@ -1,0 +1,80 @@
+{
+ "commands": [
+  {
+   "command": "file.export_stl",
+   "params": {
+    "path": "sc_stl/Gehaeuse.stl",
+    "bodies": [
+     "Gehaeuse"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.export_stl",
+   "params": {
+    "path": "sc_stl/Deckel.stl",
+    "bodies": [
+     "Deckel"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.export_stl",
+   "params": {
+    "path": "sc_stl/Kreuz.stl",
+    "bodies": [
+     "Kreuz"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.export_stl",
+   "params": {
+    "path": "sc_stl/Platte.stl",
+    "bodies": [
+     "Platte"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.export_stl",
+   "params": {
+    "path": "sc_stl/Stutzen.stl",
+    "bodies": [
+     "Stutzen"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.export_stl",
+   "params": {
+    "path": "sc_stl/Luefter.stl",
+    "bodies": [
+     "Luefter"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.export_stl",
+   "params": {
+    "path": "sc_stl/Dichtung.stl",
+    "bodies": [
+     "Dichtung"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.export_step",
+   "params": {
+    "path": "badlueftung_v2.step"
+   }
+  }
+ ]
+}

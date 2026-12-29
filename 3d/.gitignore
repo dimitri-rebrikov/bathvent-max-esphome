@@ -1,0 +1,7 @@
+# Zwischenergebnisse (nicht ins Repo)
+sc_stl/
+eval.json
+*.log
+*.err
+__pycache__/
+build/__pycache__/
