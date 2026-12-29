@@ -1,23 +1,22 @@
 // =============================================================================
-// power_stage.cpp — relay mask for the changeover chain.
+// power_stage.cpp — relay mask for the priority chain.
 // =============================================================================
 
 #include "power_stage.h"
 
 namespace {
 
-// 5 = "open" (K6 NO) is not a selectable stage; the clamp keeps the mask at
-// the 230 V position.
-inline uint8_t clamp_steps(uint8_t n) { return n > 4 ? 4 : n; }
+// Only K2..K5 are selectable (1..4); 0 = no chain relay (K6 NC, 66 V).
+inline uint8_t clamp_relay(uint8_t n) { return n > 4 ? 4 : n; }
 
-uint8_t steps_for(Stage stage, const PowerConfig &cfg) {
+uint8_t relay_for(Stage stage, const PowerConfig &cfg) {
   switch (stage) {
     case Stage::kLow:
-      return clamp_steps(cfg.low_steps);
+      return clamp_relay(cfg.low_relay);
     case Stage::kMid:
-      return clamp_steps(cfg.mid_steps);
+      return clamp_relay(cfg.mid_relay);
     case Stage::kFull:
-      return clamp_steps(cfg.full_steps);
+      return clamp_relay(cfg.full_relay);
     default:
       return 0;
   }
@@ -31,9 +30,10 @@ PowerOutputs power_stage(Stage stage, const PowerConfig &cfg) {
     return out;  // master open, all chain relays off
   }
   out.relay[static_cast<uint8_t>(Relay::kMaster)] = true;
-  const uint8_t steps = steps_for(stage, cfg);
-  for (uint8_t i = 0; i < steps; i++) {
-    out.relay[static_cast<uint8_t>(Relay::kStep1) + i] = true;
+  const uint8_t r = relay_for(stage, cfg);
+  if (r >= 1) {
+    // 1..4 → K2..K5 == Relay::kChain1..kChain4
+    out.relay[static_cast<uint8_t>(Relay::kChain1) + (r - 1)] = true;
   }
   return out;
 }

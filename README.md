@@ -24,20 +24,22 @@ SCNR5-Spender) mit sechs Relais.
 ## Aufbau
 
 - **Leistung**: L → Feinsicherung → K1 (Master) → `L_sw`. `L_sw` speist den
-  Wickelkopf des Trafos (230 V) und den Kettenanfang (K6 NC). N direkt an
+  Wickelkopf des Trafos (230 V) und K5 NO (230 V direkt). N direkt an
   Lüfter U2 (schwarz), PE direkt.
-- **Wechsler-Kette** (`power_stage.h`, `docs/wiring.md`): Lüfter U1 hängt am
-  COM von K2; K2…K6 sind Umschalter, die nacheinander den nächsten Abgriff
-  durchschalten (K2 NC = 66 V, K3 NC = 105 V, K4 NC = 163 V, K5 NC = 198 V,
-  K6 NC = 230 V, K6 NO = frei). Der Lüfter folgt immer genau einem Weg —
-  **Windungskurzschluss ist durch die Verdrahtung ausgeschlossen**, auch bei
-  klebendem Relais oder Softwarefehler. Der Umschalter trennt von selbst
-  (break-before-make), also keine Schaltpausen in der Software.
-- **Stufen** (unär, n = angezogene Kettenrelais): **vorläufiges Test-Mapping**
-  LOW = 0 → 66 V (K1), MID = 1 → 105 V (K2), FULL = 2 → 163 V (K3). Die
-  endgültige Zuordnung auf K1…K5 (0…4 = 66/105/163/198/230 V) folgt nach den
-  Tests; umgestellt wird über `low_steps`/`mid_steps`/`full_steps` in
-  `packages/bathvent_logic.yaml` (und die Defaults in `power_stage.h`).
+- **Prioritätskette** (`power_stage.h`, `docs/wiring.md`): Lüfter U1 hängt am
+  COM von K2; jedes Kettenrelais K2…K6 unterbricht die Kette (NC) und legt
+  seine eigene Spannung auf den Lüfter (NO): K2 = 105 V, K3 = 163 V,
+  K4 = 198 V, K5 = 230 V direkt, K6 NC = 66 V als Kettenende. Es wird immer
+  nur **ein** Kettenrelais angezogen; das erste in Kettenreihenfolge gewinnt —
+  der Lüfter folgt immer genau einem Weg. **Windungskurzschluss ist durch die
+  Verdrahtung ausgeschlossen**, auch bei klebendem Relais oder Softwarefehler.
+  Der Umschalter trennt von selbst (break-before-make), also keine
+  Schaltpausen in der Software.
+- **Stufen**: **vorläufiges Test-Mapping** LOW = nur Master (66 V), MID = K2
+  (105 V), FULL = K3 (163 V). Die endgültige Zuordnung folgt nach den Tests;
+  umgestellt wird über `low_relay`/`mid_relay`/`full_relay` in
+  `packages/bathvent_logic.yaml` (0 = 66 V/kein Kettenrelais, 1 = K2/105 V,
+  2 = K3/163 V, 3 = K4/198 V, 4 = K5/230 V; Defaults in `power_stage.h`).
   Aus = K1 offen.
 - **Sensorik**: AHT20 für Feuchte/Temperatur; Licht-Optokoppler und SGP40
   (VOC) sind optional (SGP40 in der YAML auskommentiert).
@@ -53,11 +55,11 @@ Quellen: `docs/research.md`.
 | Funktion | GPIO | Aufdruck Rückseite | Pfad |
 | :--- | :--- | :--- | :--- |
 | K1 Master | GPIO25 | IO25 | ULN IN1 → OUT1 |
-| K2 Schritt 1 | GPIO26 | IO26 | ULN IN2 → OUT2 |
-| K3 Schritt 2 | GPIO27 | IO27 | ULN IN3 → OUT3 |
-| K4 Schritt 3 | GPIO32 | IO32 | ULN IN4 → OUT4 |
-| K5 Schritt 4 | GPIO33 | IO33 | ULN IN5 → OUT5 |
-| K6 Schritt 5 | GPIO13 | **TCK** | ULN IN6 → OUT6 |
+| K2 (105 V) | GPIO26 | IO26 | ULN IN2 → OUT2 |
+| K3 (163 V) | GPIO27 | IO27 | ULN IN3 → OUT3 |
+| K4 (198 V) | GPIO32 | IO32 | ULN IN4 → OUT4 |
+| K5 (230 V) | GPIO33 | IO33 | ULN IN5 → OUT5 |
+| K6 (Kettenende 66 V) | GPIO13 | **TCK** | ULN IN6 → OUT6 |
 | Licht-Optokoppler (optional) | GPIO14 | **TMS** | INPUT_PULLUP, invertiert |
 | I2C SDA / SCL | GPIO21 / GPIO22 | IO21 / IO22 | AHT20 (0x38) |
 
@@ -97,7 +99,7 @@ Geräts, damit beide parallel laufen können).
 
 Die Regelung ist hardwareunabhängig und läuft auf dem PC gegen synthetische
 Messwerte und eine synthetische Uhr; die Relaiszuordnung wird geprüft
-(Master aus bei OFF, Kettenpräfix ohne Lücke, nie mehr als 4 Schritte):
+(Master aus bei OFF, höchstens ein Kettenrelais, K6 nie angezogen):
 
 ```
 g++ -std=c++17 -Wall -Wextra -DBATHVENT_HOST_TEST -I. -o tests/bathvent_test tests/bathvent_test.cpp bathvent.cpp

@@ -1,4 +1,4 @@
-# Verdrahtung — bathvent-max (Stufentrafo, Wechsler-Kette)
+# Verdrahtung — bathvent-max (Stufentrafo, Prioritätskette)
 
 Alle 230-V-Verbindungen: 0,75 mm², Aderendhülsen, Lüsterklemmen. Arbeiten an
 230 V nur durch Fachpersonal; vor dem Umbau allpolig abschalten.
@@ -7,7 +7,7 @@ Alle 230-V-Verbindungen: 0,75 mm², Aderendhülsen, Lüsterklemmen. Arbeiten an
 
 ```
 L ──[F1]──┬── K1 COM
-          │   K1 NO ── L_sw ── Trafo L (Wickelkopf, 230 V) + K6 NC
+          │   K1 NO ── L_sw ── Trafo L (Wickelkopf, 230 V) + K5 NO (230 V direkt)
           └── Netzteil 5 V L
 
 N ──┬── Trafo N (Wickelanfang)
@@ -17,55 +17,58 @@ N ──┬── Trafo N (Wickelanfang)
 PE ─── Lüfter PE (grün/gelb); Netzteil-Ausgang GND bleibt getrennt von PE.
 ```
 
-## Wechsler-Kette (K2…K6) — Windungskurzschluss ausgeschlossen
+## Prioritätskette (K2…K6) — Windungskurzschluss ausgeschlossen
 
-Jedes Relais ist ein Umschalter (1C, Z-Typ). Der Lüfter hängt am COM von K2
-und folgt immer **genau einem** Weg durch die Kette — unabhängig davon, welche
-Spulen angezogen sind. Zwei Anzapfungen können sich nie gleichzeitig
-verbinden; das macht die Verdrahtung, nicht die Software.
+Jedes Relais ist ein Umschalter (1C, Z-Typ) und **unterbricht die Kette, um
+seine eigene Spannung zu liefern**: NC öffnet den Weg zum nächsten Relais, NO
+legt die eigene Anzapfung auf den Lüfter. Der Lüfter hängt am COM von K2 und
+folgt immer **genau einem** Weg — das erste angezogene Relais in Kettenreihenfolge
+gewinnt, auch wenn mehrere Spulen angezogen sind. Zwei Anzapfungen können sich
+nie gleichzeitig verbinden; das macht die Verdrahtung, nicht die Software.
 
 ```
 Lüfter U1 ── K2 COM
-   K2 NC ── Anzapfung 4 (66 V)      K2 NO ── K3 COM
-   K3 NC ── Anzapfung 3 (105 V)     K3 NO ── K4 COM
-   K4 NC ── Anzapfung 2 (163 V)     K4 NO ── K5 COM
-   K5 NC ── Anzapfung 1 (198 V)     K5 NO ── K6 COM
-   K6 NC ── L_sw (230 V direkt)     K6 NO ── frei (nicht beschaltet)
+   K2 NO ── Anzapfung 3 (105 V)     K2 NC ── K3 COM
+   K3 NO ── Anzapfung 2 (163 V)     K3 NC ── K4 COM
+   K4 NO ── Anzapfung 1 (198 V)     K4 NC ── K5 COM
+   K5 NO ── L_sw (230 V direkt)     K5 NC ── K6 COM
+   K6 NO ── frei (nicht beschaltet) K6 NC ── Anzapfung 4 (66 V)
 ```
+
+| Relais | GPIO (ULN INx) | COM | NC | NO | Rolle |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| K1 Master | GPIO25 / IN1 | nach F1 (L) | frei | `L_sw` | Ein/Aus (Primärseite) |
+| K2 | GPIO26 / IN2 | Lüfter U1 | K3 COM | Anzapfung 3 (105 V) | 105 V |
+| K3 | GPIO27 / IN3 | K2 NC | K4 COM | Anzapfung 2 (163 V) | 163 V |
+| K4 | GPIO32 / IN4 | K3 NC | K5 COM | Anzapfung 1 (198 V) | 198 V |
+| K5 | GPIO33 / IN5 | K4 NC | K6 COM | `L_sw` (230 V) | 230 V direkt |
+| K6 | GPIO13 / IN6 | K5 NC | Anzapfung 4 (66 V) | frei | Kettenende (66 V) |
+
+**Ein Relais pro Spannung** (kein Präfix nötig):
+
+| Lüfter bekommt | angezogenes Kettenrelais |
+| :--- | :--- |
+| 66 V (Anzapfung 4) | keins — Kette läuft bis K6 NC durch |
+| 105 V (Anzapfung 3) | K2 |
+| 163 V (Anzapfung 2) | K3 |
+| 198 V (Anzapfung 1) | K4 |
+| 230 V direkt (`L_sw`) | K5 |
+| offen | K6 (nicht verwendet) |
 
 Der Umschalter unterbricht beim Schalten von selbst (break-before-make) — der
 Lüfter wird für wenige Millisekunden stromlos und läuft auf der neuen Stufe
 wieder an. Keine Schaltpausen in der Software nötig.
 
-| Relais | GPIO (ULN INx) | COM | NC | NO | Rolle |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| K1 Master | GPIO25 / IN1 | nach F1 (L) | frei | `L_sw` | Ein/Aus (Primärseite) |
-| K2 Schritt 1 | GPIO26 / IN2 | Lüfter U1 | Anzapfung 4 (66 V) | K3 COM | Kette |
-| K3 Schritt 2 | GPIO27 / IN3 | K2 NO | Anzapfung 3 (105 V) | K4 COM | Kette |
-| K4 Schritt 3 | GPIO32 / IN4 | K3 NO | Anzapfung 2 (163 V) | K5 COM | Kette |
-| K5 Schritt 4 | GPIO33 / IN5 | K4 NO | Anzapfung 1 (198 V) | K6 COM | Kette |
-| K6 Schritt 5 | GPIO13 / IN6 | K5 NO | `L_sw` (230 V) | frei | Kette |
-
-**Unäre Ansteuerung** (n = Anzahl angezogener Kettenrelais):
-
-| n | angezogen | Lüfter bekommt |
-| :-: | :--- | :--- |
-| 0 | – | 66 V (Anzapfung 4) |
-| 1 | K2 | 105 V (Anzapfung 3) |
-| 2 | K2, K3 | 163 V (Anzapfung 2) |
-| 3 | K2, K3, K4 | 198 V (Anzapfung 1) |
-| 4 | K2, K3, K4, K5 | 230 V direkt (`L_sw`) |
-| 5 | K2 … K6 | offen (nicht verwendet, Software begrenzt auf 4) |
-
 - **Stufen der Regelung** (`PowerConfig` in `packages/bathvent_logic.yaml`):
-  vorläufiges Test-Mapping LOW → 0 Schritte (66 V), MID → 1 Schritt (105 V),
-  FULL → 2 Schritte (163 V); endgültige Zuordnung auf K1…K5 nach den Tests.
-  Alle drei Werte sind frei 0…4 wählbar (66/105/163/198/230 V); die Zuordnung
-  ist eine reine Funktion in `power_stage.cpp`. LOW = 66 V ist geprüft: der
-  Lüfter läuft an und läuft durch.
-- Aus = K1 offen (Spulen alle aus). Bei Spulenausfall bleibt die Kette auf der
-  niedrigsten Stufe (66 V) stehen — nie auf „offen“ oder 230 V.
-- 230 V ist die direkte Netzphase (`L_sw`) am Kettenende, keine Anzapfung.
+  vorläufiges Test-Mapping LOW → 0 = nur Master (66 V), MID → 1 = K2 (105 V),
+  FULL → 2 = K3 (163 V); endgültige Zuordnung auf K1…K5 nach den Tests.
+  Frei wählbar 0…4: 0 = 66 V (kein Kettenrelais), 1 = K2 (105 V),
+  2 = K3 (163 V), 3 = K4 (198 V), 4 = K5 (230 V). Zuordnung ist eine reine
+  Funktion in `power_stage.cpp`. LOW = 66 V ist geprüft: der Lüfter läuft an
+  und läuft durch.
+- Aus = K1 offen (Spulen alle aus). Bei Spulenausfall fällt die Kette auf
+  K6 NC = 66 V (niedrigste Stufe) — nie auf 230 V.
+- 230 V ist die direkte Netzphase (`L_sw`), keine Anzapfung.
 
 ## Trafo (Spender SCNR5)
 
@@ -78,10 +81,10 @@ Last); unter Last sinkt sie.
 | :--- | :--- |
 | L | `L_sw` (nach K1) |
 | N | N |
-| 1 | K5 NC (198 V) |
-| 2 | K4 NC (163 V) |
-| 3 | K3 NC (105 V) |
-| 4 | K2 NC (66 V) |
+| 1 | K4 NO (198 V) |
+| 2 | K3 NO (163 V) |
+| 3 | K2 NO (105 V) |
+| 4 | K6 NC (66 V) |
 
 Spartrafo (keine Trennung). Typenschild des Spenders: Sacchetti Mario &
 C. SNC, Cod. 5248000114, 16 VA 50 Hz. Daten und Belastungsgrenzen:

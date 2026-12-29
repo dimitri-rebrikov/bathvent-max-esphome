@@ -1,10 +1,10 @@
 // =============================================================================
 // power_stage_test.cpp — host tests for the relay mask.
 //
-// The winding short is excluded by the changeover chain wiring; the software
-// only has to produce a valid unary prefix: master on for every stage != off,
-// and chain relays closed as a contiguous run starting at K2 (no gaps, never
-// more than 4 = 230 V, so the "open" position K6 NO is never selected).
+// The winding short is excluded by the priority chain wiring; the software
+// only has to pick the right relay: master on for every stage != off, at most
+// one chain relay (K2..K5) closed, K6 (only used for its NC = 66 V) never
+// energized.
 //
 // Build & run (from the repo root):
 //   g++ -std=c++17 -Wall -Wextra -DBATHVENT_HOST_TEST -I. -o
@@ -32,12 +32,13 @@ void check(bool ok, const char *what, int line) {
 #define CHECK(cond) check((cond), #cond, __LINE__)
 
 constexpr uint8_t kMaster = static_cast<uint8_t>(Relay::kMaster);
-constexpr uint8_t kStep1 = static_cast<uint8_t>(Relay::kStep1);
-constexpr uint8_t kStep5 = static_cast<uint8_t>(Relay::kStep5);
+constexpr uint8_t kChain1 = static_cast<uint8_t>(Relay::kChain1);
+constexpr uint8_t kChain4 = static_cast<uint8_t>(Relay::kChain4);
+constexpr uint8_t kChain5 = static_cast<uint8_t>(Relay::kChain5);
 
-int step_count(const PowerOutputs &o) {
+int chain_count(const PowerOutputs &o) {
   int n = 0;
-  for (uint8_t i = kStep1; i <= kStep5; ++i) {
+  for (uint8_t i = kChain1; i <= kChain5; ++i) {
     if (o.relay[i]) {
       ++n;
     }
@@ -45,65 +46,55 @@ int step_count(const PowerOutputs &o) {
   return n;
 }
 
-// Chain relays must form a prefix K2..K_{2+count-1}: no gap, nothing after.
-bool is_prefix(const PowerOutputs &o) {
-  bool gap = false;
-  for (uint8_t i = kStep1; i <= kStep5; ++i) {
-    if (o.relay[i] && gap) {
-      return false;
-    }
-    if (!o.relay[i]) {
-      gap = true;
-    }
-  }
-  return true;
-}
-
 void test_off() {
   PowerConfig cfg;
   const PowerOutputs o = power_stage(Stage::kOff, cfg);
   CHECK(!o.relay[kMaster]);
-  CHECK(step_count(o) == 0);
+  CHECK(chain_count(o) == 0);
 }
 
 void test_defaults() {
-  PowerConfig cfg;  // Test-Mapping: low=0 (66 V), mid=1 (105 V), full=2 (163 V)
+  PowerConfig cfg;  // low=0 (66 V), mid=1 (K2, 105 V), full=2 (K3, 163 V)
 
   PowerOutputs o = power_stage(Stage::kLow, cfg);
   CHECK(o.relay[kMaster]);
-  CHECK(step_count(o) == 0);  // all-off chain = 66 V
+  CHECK(chain_count(o) == 0);  // no chain relay = K6 NC = 66 V
 
   o = power_stage(Stage::kMid, cfg);
   CHECK(o.relay[kMaster]);
-  CHECK(o.relay[kStep1]);
-  CHECK(step_count(o) == 1);
+  CHECK(o.relay[kChain1]);  // K2
+  CHECK(chain_count(o) == 1);
 
   o = power_stage(Stage::kFull, cfg);
   CHECK(o.relay[kMaster]);
-  CHECK(o.relay[kStep1]);
-  CHECK(o.relay[kStep1 + 1]);
-  CHECK(!o.relay[kStep1 + 2]);
-  CHECK(step_count(o) == 2);
+  CHECK(o.relay[kChain1 + 1]);  // K3
+  CHECK(!o.relay[kChain1]);     // K2 stays off
+  CHECK(chain_count(o) == 1);
 }
 
-void test_prefix_invariant_all_steps() {
-  // For every stage and every configured step count: master on, chain is a
-  // contiguous prefix, count == min(steps, 4).
-  for (uint8_t steps = 0; steps <= 6; ++steps) {
+void test_one_hot_invariant() {
+  // Every configurable value for every stage: master on, exactly one chain
+  // relay (or none for 0), K6 never energized, values > 4 clamped to K5.
+  for (uint8_t sel = 0; sel <= 6; ++sel) {
     PowerConfig cfg;
-    cfg.low_steps = steps;
-    cfg.mid_steps = steps;
-    cfg.full_steps = steps;
+    cfg.low_relay = sel;
+    cfg.mid_relay = sel;
+    cfg.full_relay = sel;
     const Stage stages[] = {Stage::kLow, Stage::kMid, Stage::kFull};
     for (Stage s : stages) {
       const PowerOutputs o = power_stage(s, cfg);
-      const uint8_t expected = steps > 4 ? 4 : steps;
+      const uint8_t want_sel = sel > 4 ? 4 : sel;
       ++g_checks;
-      if (!o.relay[kMaster] || !is_prefix(o) || step_count(o) != expected) {
+      if (!o.relay[kMaster] || o.relay[kChain5] ||
+          chain_count(o) != (want_sel == 0 ? 0 : 1)) {
         ++g_failures;
-        std::printf("  FAIL: stage=%u steps=%u -> count=%d prefix=%d\n",
-                    static_cast<unsigned>(s), steps, step_count(o),
-                    is_prefix(o) ? 1 : 0);
+        std::printf("  FAIL: stage=%u sel=%u count=%d\n",
+                    static_cast<unsigned>(s), sel, chain_count(o));
+      }
+      if (want_sel >= 1 && !o.relay[kChain1 + (want_sel - 1)]) {
+        ++g_failures;
+        std::printf("  FAIL: stage=%u sel=%u wrong relay\n",
+                    static_cast<unsigned>(s), sel);
       }
     }
   }
@@ -111,24 +102,15 @@ void test_prefix_invariant_all_steps() {
 
 void test_custom_mapping() {
   PowerConfig cfg;
-  cfg.low_steps = 1;  // 105 V
-  cfg.mid_steps = 3;  // 198 V
-  cfg.full_steps = 4;
+  cfg.low_relay = 1;   // K2 = 105 V
+  cfg.mid_relay = 3;   // K4 = 198 V
+  cfg.full_relay = 4;  // K5 = 230 V
   PowerOutputs o = power_stage(Stage::kLow, cfg);
-  CHECK(step_count(o) == 1);
+  CHECK(o.relay[kChain1]);
   o = power_stage(Stage::kMid, cfg);
-  CHECK(step_count(o) == 3);
-}
-
-void test_clamp() {
-  PowerConfig cfg;
-  cfg.low_steps = 9;   // clamped to 4 = 230 V, never the open position
-  cfg.mid_steps = 255;
-  PowerOutputs o = power_stage(Stage::kLow, cfg);
-  CHECK(step_count(o) == 4);
-  CHECK(!o.relay[kStep5]);
-  o = power_stage(Stage::kMid, cfg);
-  CHECK(step_count(o) == 4);
+  CHECK(o.relay[kChain1 + 2]);  // K4
+  o = power_stage(Stage::kFull, cfg);
+  CHECK(o.relay[kChain4]);      // K5
 }
 
 }  // namespace
@@ -136,9 +118,8 @@ void test_clamp() {
 int main() {
   test_off();
   test_defaults();
-  test_prefix_invariant_all_steps();
+  test_one_hot_invariant();
   test_custom_mapping();
-  test_clamp();
 
   std::printf("%d checks, %d failures\n", g_checks, g_failures);
   return g_failures == 0 ? 0 : 1;

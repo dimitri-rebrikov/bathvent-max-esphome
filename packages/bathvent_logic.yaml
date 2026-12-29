@@ -3,7 +3,7 @@
 # =============================================================================
 # Die Regelung (bathvent.h/.cpp) ist hardwareunabhängig; ihre Beschreibung
 # steht in docs/state-machine.md. Dieses Paket verdrahtet die ESPHome-Entitäten
-# mit bathvent_tick() und setzt die Stufe über power_tick() (power_stage.h/.cpp)
+# mit bathvent_tick() und setzt die Stufe über power_stage() (power_stage.h/.cpp)
 # in die sechs Relais um. Verdrahtung: docs/wiring.md.
 
 # ---- Sensoren ----
@@ -119,9 +119,9 @@ text_sensor:
 # ---- Relaisausgänge (HF41F über ULN2803A) ----
 # GPIO -> ULN2803A IN1..IN6; ULN-Ausgänge ziehen die Spulen nach GND.
 # ALWAYS_OFF: beim Boot ist alles aus.
-# Verdrahtung als Wechsler-Kette (K2..K6): der Lüfter hängt unabhängig von der
-# Software immer an genau einem Abgriff (Details power_stage.h, docs/wiring.md).
-# Die Software setzt nur den unären Präfix (K2..K_{n+1}), keine Zeiten.
+# Verdrahtung als Prioritätskette (K2..K6): jedes Relais unterbricht die Kette
+# und legt seine eigene Spannung auf den Lüfter; es wird immer nur EIN
+# Kettenrelais angezogen. Details power_stage.h, docs/wiring.md.
 
 switch:
   - platform: gpio
@@ -132,32 +132,32 @@ switch:
 
   - platform: gpio
     pin: GPIO26
-    id: relay_step1
-    name: "Relay Step 1"
+    id: relay_chain1
+    name: "Relay Chain 1"
     restore_mode: ALWAYS_OFF
 
   - platform: gpio
     pin: GPIO27
-    id: relay_step2
-    name: "Relay Step 2"
+    id: relay_chain2
+    name: "Relay Chain 2"
     restore_mode: ALWAYS_OFF
 
   - platform: gpio
     pin: GPIO32
-    id: relay_step3
-    name: "Relay Step 3"
+    id: relay_chain3
+    name: "Relay Chain 3"
     restore_mode: ALWAYS_OFF
 
   - platform: gpio
     pin: GPIO33
-    id: relay_step4
-    name: "Relay Step 4"
+    id: relay_chain4
+    name: "Relay Chain 4"
     restore_mode: ALWAYS_OFF
 
   - platform: gpio
     pin: GPIO13
-    id: relay_step5
-    name: "Relay Step 5"
+    id: relay_chain5
+    name: "Relay Chain 5"
     restore_mode: ALWAYS_OFF
 
 # ---- Konfigurierbare Parameter via MQTT ----
@@ -311,16 +311,16 @@ interval:
 
           const BathventResult result = bathvent_tick(inputs, config);
 
-          // Stufe -> Relais (Wechsler-Kette): Master + unärer Präfix.
-          // steps: 0 = 66 V (Anzapfung 4), 1 = 105 V, 2 = 163 V, 3 = 198 V,
-          // 4 = 230 V direkt. Vorläufiges Test-Mapping LOW/MID/FULL auf
-          // K1/K2/K3 (66/105/163 V); endgültige Zuordnung nach den Tests.
-          // Der Windungskurzschluss ist durch die Verdrahtung ausgeschlossen;
-          // die Software braucht keine Zeiten.
+          // Stufe -> Relais (Prioritätskette): Master + EIN Kettenrelais.
+          // 0 = kein Kettenrelais (K6 NC = 66 V), 1 = K2 (105 V),
+          // 2 = K3 (163 V), 3 = K4 (198 V), 4 = K5 (230 V direkt).
+          // Vorläufiges Test-Mapping LOW/MID/FULL auf K1/K2/K3; endgültige
+          // Zuordnung nach den Tests. Der Windungskurzschluss ist durch die
+          // Verdrahtung ausgeschlossen; die Software braucht keine Zeiten.
           PowerConfig pcfg;
-          pcfg.low_steps = 0;    // LOW  = 66 V
-          pcfg.mid_steps = 1;    // MID  = 105 V
-          pcfg.full_steps = 2;   // FULL = 163 V (vorläufig, Test)
+          pcfg.low_relay = 0;    // LOW  = 66 V (nur Master)
+          pcfg.mid_relay = 1;    // MID  = K2, 105 V
+          pcfg.full_relay = 2;   // FULL = K3, 163 V (vorläufig, Test)
           const PowerOutputs out = power_stage(result.stage, pcfg);
 
           uint8_t mask = 0;
@@ -339,11 +339,11 @@ interval:
               }
             };
             set_sw(id(relay_master), mask & (1u << 0));
-            set_sw(id(relay_step1), mask & (1u << 1));
-            set_sw(id(relay_step2), mask & (1u << 2));
-            set_sw(id(relay_step3), mask & (1u << 3));
-            set_sw(id(relay_step4), mask & (1u << 4));
-            set_sw(id(relay_step5), mask & (1u << 5));
+            set_sw(id(relay_chain1), mask & (1u << 1));
+            set_sw(id(relay_chain2), mask & (1u << 2));
+            set_sw(id(relay_chain3), mask & (1u << 3));
+            set_sw(id(relay_chain4), mask & (1u << 4));
+            set_sw(id(relay_chain5), mask & (1u << 5));
             last_mask = mask;
           }
 
