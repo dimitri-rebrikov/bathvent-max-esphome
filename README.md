@@ -43,16 +43,20 @@ Quellen: `docs/research.md`.
 
 ## Pinbelegung (ESP32 D1 Mini)
 
-| Funktion | GPIO | Pfad |
-| :--- | :--- | :--- |
-| K1 Master | GPIO25 | ULN IN1 → OUT1 |
-| K2 Stufe 1 (LOW) | GPIO26 | ULN IN2 → OUT2 |
-| K3 Stufe 2 (MID) | GPIO27 | ULN IN3 → OUT3 |
-| K4 Stufe 3 (Reserve) | GPIO32 | ULN IN4 → OUT4 |
-| K5 Stufe 4 (Reserve) | GPIO33 | ULN IN5 → OUT5 |
-| K6 Voll (230 V) | GPIO13 | ULN IN6 → OUT6 |
-| Licht-Optokoppler (optional) | GPIO14 | INPUT_PULLUP, invertiert |
-| I2C SDA / SCL | GPIO21 / GPIO22 | AHT20 (0x38) |
+| Funktion | GPIO | Aufdruck Rückseite | Pfad |
+| :--- | :--- | :--- | :--- |
+| K1 Master | GPIO25 | IO25 | ULN IN1 → OUT1 |
+| K2 Stufe 1 (LOW) | GPIO26 | IO26 | ULN IN2 → OUT2 |
+| K3 Stufe 2 (MID) | GPIO27 | IO27 | ULN IN3 → OUT3 |
+| K4 Stufe 3 (Reserve) | GPIO32 | IO32 | ULN IN4 → OUT4 |
+| K5 Stufe 4 (Reserve) | GPIO33 | IO33 | ULN IN5 → OUT5 |
+| K6 Voll (230 V) | GPIO13 | **TCK** | ULN IN6 → OUT6 |
+| Licht-Optokoppler (optional) | GPIO14 | **TMS** | INPUT_PULLUP, invertiert |
+| I2C SDA / SCL | GPIO21 / GPIO22 | IO21 / IO22 | AHT20 (0x38) |
+
+GPIO13/14 sind auf diesem Board nicht als „IO13/IO14" gedruckt, sondern mit
+ihrer JTAG-Funktion **TCK** bzw. **TMS** (GPIO12 = TDI, GPIO15 = TDO, nicht
+verwenden: GPIO12 ist ein Strapping-Pin).
 
 ULN2803A: COM an +5 V, GND an GND, 10 kΩ Pull-down je Eingang.
 

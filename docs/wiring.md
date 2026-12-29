@@ -74,7 +74,8 @@ zum Motor U1–U2.
 
 - **ULN2803A**: IN1…IN6 ← GPIO25/26/27/32/33/13; OUT1…OUT6 → Spule „−" des
   jeweiligen Relais; COM → +5 V (Freilaufdioden intern); GND → GND.
-  Eingänge sind 3,3-V-tauglich.
+  Eingänge sind 3,3-V-tauglich. Boardaufdruck: IO25, IO26, IO27, IO32, IO33,
+  **TCK** (= GPIO13).
 - **10 kΩ** von jedem ULN-Eingang (IN1…IN6) nach GND: hält die Relais beim Boot
   aus, solange die GPIOs noch hochohmig sind.
 - I2C: SDA GPIO21, SCL GPIO22 (AHT20, 0x38).
