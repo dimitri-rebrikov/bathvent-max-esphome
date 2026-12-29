@@ -1,0 +1,1951 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d_out",
+    "expression": "275.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "5.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "depth",
+    "expression": "175.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_fil",
+    "expression": "12.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ring_y0",
+    "expression": "159.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ring_t",
+    "expression": "15.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pocket_y",
+    "expression": "167.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pocket_d",
+    "expression": "249.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_d",
+    "expression": "248.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_t",
+    "expression": "6.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "inlet_d",
+    "expression": "147.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "open_d",
+    "expression": "232.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "scr_r",
+    "expression": "120.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fan_r",
+    "expression": "95.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fan_h",
+    "expression": "68.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fan_bc",
+    "expression": "58.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mouth_d",
+    "expression": "132.8 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fan_x",
+    "expression": "137.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fan_z",
+    "expression": "137.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fan_y0",
+    "expression": "96.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "out_x",
+    "expression": "105.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "out_z",
+    "expression": "111.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "164.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sk_d",
+    "expression": "158.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "st_len",
+    "expression": "45.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "st_bore",
+    "expression": "112.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "st_od",
+    "expression": "118.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "teller_t",
+    "expression": "3.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_z",
+    "expression": "47.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_id",
+    "expression": "11.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_od",
+    "expression": "15.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_dia",
+    "expression": "4.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_dep",
+    "expression": "5.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_clr",
+    "expression": "3.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_cs",
+    "expression": "1.7 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_cb",
+    "expression": "6.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m4_clr",
+    "expression": "4.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m4_cbd",
+    "expression": "8.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "scnr_w",
+    "expression": "120.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "scnr_t",
+    "expression": "55.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "scnr_h",
+    "expression": "120.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_t",
+    "expression": "8.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_y0",
+    "expression": "85.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hub_hx",
+    "expression": "30.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hub_hz",
+    "expression": "38.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arm_w",
+    "expression": "18.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eye_r",
+    "expression": "9.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_d",
+    "expression": "10.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_y1",
+    "expression": "85.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ped_d",
+    "expression": "14.0 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "137.5 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      137.5,
+      0.0
+     ],
+     [
+      275.0,
+      0.0
+     ],
+     [
+      275.0,
+      163.0
+     ]
+    ],
+    "closed": false
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     263.0,
+     163.0
+    ],
+    "start": [
+     275.0,
+     163.0
+    ],
+    "sweep": 90.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      263.0,
+      175.0
+     ],
+     [
+      262.0,
+      175.0
+     ],
+     [
+      262.0,
+      167.5
+     ],
+     [
+      253.5,
+      167.5
+     ],
+     [
+      253.5,
+      159.5
+     ],
+     [
+      270.0,
+      143.0
+     ],
+     [
+      270.0,
+      5.0
+     ],
+     [
+      137.5,
+      5.0
+     ],
+     [
+      137.5,
+      0.0
+     ]
+    ],
+    "closed": false
+   }
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": {
+     "origin": [
+      137.5,
+      0.0,
+      137.5
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "name": "GehaeuseRohling"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body1",
+    "name": "Gehaeuse"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "7.0 mm",
+    "base": [
+     105.0,
+     -1.0,
+     111.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "Wandloch"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "4.0 mm",
+    "name": "BeinBasis1"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     137.49999999999997,
+     -22.75
+    ],
+    "major": [
+     137.49999999999997,
+     -34.84375
+    ],
+    "minor_radius": 5.00625
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "85.0 mm",
+    "name": "BeinKopf1"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     137.49999999999997,
+     -32.5
+    ],
+    "diameter": "9.0 mm"
+   }
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "BeinBasis1"
+     },
+     {
+      "sketch": "BeinKopf1"
+     }
+    ],
+    "operation": "join",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "Bein1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "4.0 mm",
+    "name": "BeinBasis2"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     47.05658014470069,
+     -190.8384270941509
+    ],
+    "major": [
+     47.05658014470069,
+     -199.8946770941509
+    ],
+    "minor_radius": 6.525
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "85.0 mm",
+    "name": "BeinKopf2"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     47.05658014470069,
+     -190.8384270941509
+    ],
+    "diameter": "9.0 mm"
+   }
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "BeinBasis2"
+     },
+     {
+      "sketch": "BeinKopf2"
+     }
+    ],
+    "operation": "join",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "Bein2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "4.0 mm",
+    "name": "BeinBasis3"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     227.94341985529934,
+     -190.8384270941509
+    ],
+    "major": [
+     227.94341985529934,
+     -199.8946770941509
+    ],
+    "minor_radius": 6.525
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "85.0 mm",
+    "name": "BeinKopf3"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     227.94341985529934,
+     -190.8384270941509
+    ],
+    "diameter": "9.0 mm"
+   }
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "BeinBasis3"
+     },
+     {
+      "sketch": "BeinKopf3"
+     }
+    ],
+    "operation": "join",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "Bein3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_dia",
+    "height": "5.5 mm",
+    "base": [
+     137.49999999999997,
+     80.0,
+     32.5
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "BeinEinsatz1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_dia",
+    "height": "5.5 mm",
+    "base": [
+     47.05658014470069,
+     80.0,
+     190.8384270941509
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "BeinEinsatz2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_dia",
+    "height": "5.5 mm",
+    "base": [
+     227.94341985529934,
+     80.0,
+     190.8384270941509
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "BeinEinsatz3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_dia",
+    "height": "5.5 mm",
+    "base": [
+     137.5,
+     162.5,
+     257.5
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "RingEinsatz1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_dia",
+    "height": "5.5 mm",
+    "base": [
+     33.576951545867374,
+     162.5,
+     77.49999999999999
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "RingEinsatz2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_dia",
+    "height": "5.5 mm",
+    "base": [
+     241.4230484541326,
+     162.5,
+     77.49999999999994
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "RingEinsatz3"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "168.5 mm"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     137.5,
+     -137.5
+    ],
+    "diameter": "lid_d"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "lid_t",
+    "name": "DeckelRohling"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body2",
+    "name": "Deckel"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "inlet_d",
+    "height": "12.0 mm",
+    "base": [
+     137.5,
+     165.5,
+     137.5
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Einlass"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "8.0 mm",
+    "base": [
+     137.5,
+     167.5,
+     257.5
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelLoch1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_cb",
+    "height": "2.7 mm",
+    "base": [
+     137.5,
+     172.8,
+     257.5
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelSenk1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "8.0 mm",
+    "base": [
+     33.576951545867374,
+     167.5,
+     77.49999999999999
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelLoch2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_cb",
+    "height": "2.7 mm",
+    "base": [
+     33.576951545867374,
+     172.8,
+     77.49999999999999
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelSenk2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "8.0 mm",
+    "base": [
+     241.4230484541326,
+     167.5,
+     77.49999999999994
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelLoch3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_cb",
+    "height": "2.7 mm",
+    "base": [
+     241.4230484541326,
+     172.8,
+     77.49999999999994
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelSenk3"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "85.0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      107.5,
+      -99.5
+     ],
+     [
+      167.5,
+      -99.5
+     ],
+     [
+      167.5,
+      -175.5
+     ],
+     [
+      107.5,
+      -175.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "plate_t",
+    "name": "Nabe"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body3",
+    "name": "Platte"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "85.0 mm"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     137.49999999999997,
+     -32.5
+    ],
+    "start": [
+     128.7140579203444,
+     -30.548789664608762
+    ],
+    "sweep": -154.95756359103012
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      146.28594207965554,
+      -30.548789664608755
+     ],
+     [
+      163.0423900609249,
+      -106.0
+     ],
+     [
+      111.9576099390751,
+      -106.0
+     ],
+     [
+      128.7140579203444,
+      -30.548789664608762
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "plate_t",
+    "operation": "join",
+    "targets": [
+     "Platte"
+    ],
+    "name": "Arm1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "85.0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      107.5,
+      -144.74378637907222
+     ],
+     [
+      42.484714965202045,
+      -183.08613396369665
+     ],
+     [
+      46.2559950614645,
+      -199.80274879322548
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     47.05658014470069,
+     -190.8384270941509
+    ],
+    "start": [
+     42.484714965202045,
+     -183.08613396369665
+    ],
+    "sweep": 144.36686561652635
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      46.2559950614645,
+      -199.80274879322548
+     ],
+     [
+      176.96627661117589,
+      -211.47621446604973
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     177.5,
+     -205.5
+    ],
+    "start": [
+     176.96627661117589,
+     -211.47621446604973
+    ],
+    "sweep": 18.036239700773905
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      178.8428497387777,
+      -211.34779912266697
+     ],
+     [
+      229.95769446346588,
+      -199.61012577815134
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     227.94341985529934,
+     -190.8384270941509
+    ],
+    "start": [
+     229.95769446346588,
+     -199.61012577815134
+    ],
+    "sweep": 136.5374828828314
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      232.51528503479798,
+      -183.08613396369665
+     ],
+     [
+      167.5,
+      -144.7437863790722
+     ],
+     [
+      166.0,
+      -144.7437863790722
+     ],
+     [
+      166.0,
+      -165.0
+     ],
+     [
+      109.0,
+      -165.0
+     ],
+     [
+      109.0,
+      -144.74378637907222
+     ],
+     [
+      107.5,
+      -144.74378637907222
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "plate_t",
+    "operation": "join",
+    "targets": [
+     "Platte"
+    ],
+    "name": "Oberteil"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "85.0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      137.5,
+      -75.5
+     ],
+     [
+      177.5,
+      -75.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     177.5,
+     -69.5
+    ],
+    "start": [
+     177.5,
+     -75.5
+    ],
+    "sweep": 180.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      177.5,
+      -63.5
+     ],
+     [
+      137.5,
+      -63.5
+     ],
+     [
+      137.5,
+      -75.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "plate_t",
+    "operation": "join",
+    "targets": [
+     "Platte"
+    ],
+    "name": "Lasche2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "85.0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      107.5,
+      -99.5
+     ],
+     [
+      107.5,
+      -126.07179955335668
+     ],
+     [
+      113.40115088949987,
+      -99.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "plate_t",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "NabeneckeL"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "85.0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      167.5,
+      -99.5
+     ],
+     [
+      167.5,
+      -126.07179955335667
+     ],
+     [
+      161.5988491105001,
+      -99.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "plate_t",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "NabeneckeR"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      107.5,
+      89.0,
+      126.07179955335668
+     ],
+     [
+      167.5,
+      89.0,
+      126.07179955335667
+     ]
+    ],
+    "radius": "10.0 mm",
+    "body": "Platte",
+    "name": "FilletNabenecke"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      107.5,
+      89.0,
+      144.74378637907222
+     ],
+     [
+      167.5,
+      89.0,
+      144.7437863790722
+     ]
+    ],
+    "radius": "5.0 mm",
+    "body": "Platte",
+    "name": "FilletOberteilNabe"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      156.26885175508554,
+      89.0,
+      75.5
+     ],
+     [
+      153.60385307737823,
+      89.0,
+      63.5
+     ]
+    ],
+    "radius": "3.0 mm",
+    "body": "Platte",
+    "name": "FilletLasche"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "92.5 mm"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     158.00609665440987,
+     -158.00609665440987
+    ],
+    "diameter": "ped_d"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "3.5 mm",
+    "operation": "join",
+    "targets": [
+     "Platte"
+    ],
+    "name": "Podest1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "92.5 mm"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     116.99390334559013,
+     -158.00609665440987
+    ],
+    "diameter": "ped_d"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "3.5 mm",
+    "operation": "join",
+    "targets": [
+     "Platte"
+    ],
+    "name": "Podest2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "92.5 mm"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     116.99390334559013,
+     -116.99390334559013
+    ],
+    "diameter": "ped_d"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "3.5 mm",
+    "operation": "join",
+    "targets": [
+     "Platte"
+    ],
+    "name": "Podest3"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "92.5 mm"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     158.00609665440987,
+     -116.99390334559013
+    ],
+    "diameter": "ped_d"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "3.5 mm",
+    "operation": "join",
+    "targets": [
+     "Platte"
+    ],
+    "name": "Podest4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m4_clr",
+    "height": "15.0 mm",
+    "base": [
+     158.00609665440987,
+     84.0,
+     158.00609665440987
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "FanLoch1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m4_cbd",
+    "height": "3.5 mm",
+    "base": [
+     158.00609665440987,
+     84.0,
+     158.00609665440987
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "FanSenk1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m4_clr",
+    "height": "15.0 mm",
+    "base": [
+     116.99390334559013,
+     84.0,
+     158.00609665440987
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "FanLoch2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m4_cbd",
+    "height": "3.5 mm",
+    "base": [
+     116.99390334559013,
+     84.0,
+     158.00609665440987
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "FanSenk2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m4_clr",
+    "height": "15.0 mm",
+    "base": [
+     116.99390334559013,
+     84.0,
+     116.99390334559013
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "FanLoch3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m4_cbd",
+    "height": "3.5 mm",
+    "base": [
+     116.99390334559013,
+     84.0,
+     116.99390334559013
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "FanSenk3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m4_clr",
+    "height": "15.0 mm",
+    "base": [
+     158.00609665440987,
+     84.0,
+     116.99390334559013
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "FanLoch4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m4_cbd",
+    "height": "3.5 mm",
+    "base": [
+     158.00609665440987,
+     84.0,
+     116.99390334559013
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "FanSenk4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_dia",
+    "height": "5.5 mm",
+    "base": [
+     177.5,
+     85.0,
+     205.5
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "SCNREinsatz1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_dia",
+    "height": "5.5 mm",
+    "base": [
+     177.5,
+     85.0,
+     69.5
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "SCNREinsatz2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "11.0 mm",
+    "base": [
+     137.49999999999997,
+     84.0,
+     32.5
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "PlatteLoch1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_cb",
+    "height": "2.7 mm",
+    "base": [
+     137.49999999999997,
+     91.3,
+     32.5
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "PlatteSenk1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "11.0 mm",
+    "base": [
+     47.05658014470069,
+     84.0,
+     190.8384270941509
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "PlatteLoch2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_cb",
+    "height": "2.7 mm",
+    "base": [
+     47.05658014470069,
+     91.3,
+     190.8384270941509
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "PlatteSenk2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "11.0 mm",
+    "base": [
+     227.94341985529934,
+     84.0,
+     190.8384270941509
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "PlatteLoch3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_cb",
+    "height": "2.7 mm",
+    "base": [
+     227.94341985529934,
+     91.3,
+     190.8384270941509
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Platte"
+    ],
+    "name": "PlatteSenk3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "sk_d",
+    "height": "teller_t",
+    "base": [
+     105.0,
+     0.0,
+     111.0
+    ],
+    "axis": "Y",
+    "name": "StutzenRohling"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body4",
+    "name": "Stutzen"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "st_od",
+    "height": "st_len",
+    "base": [
+     105.0,
+     -45.0,
+     111.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Stutzen"
+    ],
+    "name": "Luftrohr"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cb_od",
+    "height": "st_len",
+    "base": [
+     105.0,
+     -45.0,
+     47.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Stutzen"
+    ],
+    "name": "KabelRohr"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "st_bore",
+    "height": "50.0 mm",
+    "base": [
+     105.0,
+     -46.0,
+     111.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Stutzen"
+    ],
+    "name": "LuftBohrung"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cb_id",
+    "height": "50.0 mm",
+    "base": [
+     105.0,
+     -46.0,
+     47.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Stutzen"
+    ],
+    "name": "KabelBohrung"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "190.0 mm",
+    "height": "fan_h",
+    "base": [
+     137.5,
+     96.0,
+     137.5
+    ],
+    "axis": "Y",
+    "name": "Rad"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body5",
+    "name": "Luefter"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "mouth_d",
+    "height": "21 mm",
+    "base": [
+     137.5,
+     144.5,
+     137.5
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Luefter"
+    ],
+    "name": "LuefterMund"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "30.0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      177.5,
+      -222.3528137423857
+     ],
+     [
+      262.3528137423857,
+      -137.5
+     ],
+     [
+      177.5,
+      -52.64718625761431
+     ],
+     [
+      92.64718625761431,
+      -137.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "scnr_t",
+    "name": "SCNRPlatz"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body6",
+    "name": "SCNR5"
+   }
+  }
+ ]
+}

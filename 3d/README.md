@@ -64,11 +64,14 @@ Zwischenergebnisse und gehören nicht ins Repo (siehe `.gitignore` in `3d/`).
   stl/druck/      Drucklage je Teil (zmin = 0), ohne Platzhalter
   stl/montiert/   Montagelage (CAD), inkl. Lüfter-Platzhalter
   archive/2026-12-28_gedruckt/   gedruckte Gehäuse-STL, Grundriss-Schablone, NOTE.md
+  archive/v53/                   alte runde Fassung (275×275): Generator, .sc/.step, STL, Zeichnung, Previews
   zeichnung_v2.png
 ```
 
-Die alte runde Fassung v53 (nicht gedruckt, Stromausfall bei ~88 g) liegt nur im Share
-`\\files.frbk.de\hermes_exchange\3d\badlueftung\archiv_v53`.
+Die alte runde Fassung **v53** (275 × 275) ist `archive/v53/` (Kopie von
+`\\files.frbk.de\hermes_exchange\3d\badlueftung\archiv_v53`). Sie wurde **nicht** gedruckt:
+das Gehäuse brach bei ~88 g ab (Stromausfall), danach wurde auf v2 umgebaut.
+v53-Preview-Bilder liegen in `archive/v53/preview/`.
 
 ## Regeln (aus Fehlern gelernt)
 
