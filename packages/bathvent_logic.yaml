@@ -313,12 +313,14 @@ interval:
 
           // Stufe -> Relais (Wechsler-Kette): Master + unärer Präfix.
           // steps: 0 = 66 V (Anzapfung 4), 1 = 105 V, 2 = 163 V, 3 = 198 V,
-          // 4 = 230 V direkt. Der Windungskurzschluss ist durch die Verdrahtung
-          // ausgeschlossen; die Software braucht keine Zeiten.
+          // 4 = 230 V direkt. Vorläufiges Test-Mapping LOW/MID/FULL auf
+          // K1/K2/K3 (66/105/163 V); endgültige Zuordnung nach den Tests.
+          // Der Windungskurzschluss ist durch die Verdrahtung ausgeschlossen;
+          // die Software braucht keine Zeiten.
           PowerConfig pcfg;
           pcfg.low_steps = 0;    // LOW  = 66 V
-          pcfg.mid_steps = 2;    // MID  = 163 V (nach Messung anpassbar)
-          pcfg.full_steps = 4;   // FULL = 230 V direkt
+          pcfg.mid_steps = 1;    // MID  = 105 V
+          pcfg.full_steps = 2;   // FULL = 163 V (vorläufig, Test)
           const PowerOutputs out = power_stage(result.stage, pcfg);
 
           uint8_t mask = 0;

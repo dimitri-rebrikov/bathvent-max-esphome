@@ -67,7 +67,7 @@ void test_off() {
 }
 
 void test_defaults() {
-  PowerConfig cfg;  // low=0 (66 V), mid=2 (163 V), full=4 (230 V)
+  PowerConfig cfg;  // Test-Mapping: low=0 (66 V), mid=1 (105 V), full=2 (163 V)
 
   PowerOutputs o = power_stage(Stage::kLow, cfg);
   CHECK(o.relay[kMaster]);
@@ -76,13 +76,14 @@ void test_defaults() {
   o = power_stage(Stage::kMid, cfg);
   CHECK(o.relay[kMaster]);
   CHECK(o.relay[kStep1]);
-  CHECK(step_count(o) == 2);
+  CHECK(step_count(o) == 1);
 
   o = power_stage(Stage::kFull, cfg);
   CHECK(o.relay[kMaster]);
-  CHECK(o.relay[kStep5 - 1]);  // K5
-  CHECK(!o.relay[kStep5]);     // K6 off = 230 V position
-  CHECK(step_count(o) == 4);
+  CHECK(o.relay[kStep1]);
+  CHECK(o.relay[kStep1 + 1]);
+  CHECK(!o.relay[kStep1 + 2]);
+  CHECK(step_count(o) == 2);
 }
 
 void test_prefix_invariant_all_steps() {

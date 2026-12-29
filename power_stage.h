@@ -39,9 +39,12 @@ enum class Relay : uint8_t {
 };
 
 struct PowerConfig {
+  // Vorläufiges Test-Mapping: LOW/MID/FULL auf die ersten drei Positionen
+  // (K1 / K2 / K3) = 66 / 105 / 163 V. Endgültige Zuordnung nach den Tests
+  // (0..4 = 66/105/163/198/230 V).
   uint8_t low_steps = 0;   // 0 = tap 4 (66 V)
-  uint8_t mid_steps = 2;   // 2 = tap 2 (163 V)
-  uint8_t full_steps = 4;  // 4 = 230 V direct
+  uint8_t mid_steps = 1;   // 1 = tap 3 (105 V)
+  uint8_t full_steps = 2;  // 2 = tap 2 (163 V)
 };
 
 struct PowerOutputs {

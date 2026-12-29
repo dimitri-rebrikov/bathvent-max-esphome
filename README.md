@@ -33,9 +33,11 @@ SCNR5-Spender) mit sechs Relais.
   **Windungskurzschluss ist durch die Verdrahtung ausgeschlossen**, auch bei
   klebendem Relais oder Softwarefehler. Der Umschalter trennt von selbst
   (break-before-make), also keine Schaltpausen in der Software.
-- **Stufen** (unär, n = angezogene Kettenrelais): LOW = 0 → 66 V,
-  MID = 2 → 163 V, FULL = 4 → 230 V; frei einstellbar über `PowerConfig`
-  (`low_steps`/`mid_steps`/`full_steps`, 0…4 = 66/105/163/198/230 V).
+- **Stufen** (unär, n = angezogene Kettenrelais): **vorläufiges Test-Mapping**
+  LOW = 0 → 66 V (K1), MID = 1 → 105 V (K2), FULL = 2 → 163 V (K3). Die
+  endgültige Zuordnung auf K1…K5 (0…4 = 66/105/163/198/230 V) folgt nach den
+  Tests; umgestellt wird über `low_steps`/`mid_steps`/`full_steps` in
+  `packages/bathvent_logic.yaml` (und die Defaults in `power_stage.h`).
   Aus = K1 offen.
 - **Sensorik**: AHT20 für Feuchte/Temperatur; Licht-Optokoppler und SGP40
   (VOC) sind optional (SGP40 in der YAML auskommentiert).
