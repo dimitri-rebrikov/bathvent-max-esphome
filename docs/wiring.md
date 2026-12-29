@@ -1,4 +1,4 @@
-# Verdrahtung — bathvent-max (Stufentrafo)
+# Verdrahtung — bathvent-max (Stufentrafo, Wechsler-Kette)
 
 Alle 230-V-Verbindungen: 0,75 mm², Aderendhülsen, Lüsterklemmen. Arbeiten an
 230 V nur durch Fachpersonal; vor dem Umbau allpolig abschalten.
@@ -7,43 +7,79 @@ Alle 230-V-Verbindungen: 0,75 mm², Aderendhülsen, Lüsterklemmen. Arbeiten an
 
 ```
 L ──[F1]──┬── K1 COM
-          │   K1 NO ── L_sw ──┬── Trafo L (Wickelkopf, 230 V)
-          │                   ├── K6 COM
-          │                   └── (K6 NO → Lüfter U1 = 230 V direkt)
+          │   K1 NO ── L_sw ── Trafo L (Wickelkopf, 230 V) + K6 NC
           └── Netzteil 5 V L
 
-N ──┬── Trafo N
+N ──┬── Trafo N (Wickelanfang)
     ├── Lüfter U2 (schwarz)
     └── Netzteil 5 V N
 
 PE ─── Lüfter PE (grün/gelb); Netzteil-Ausgang GND bleibt getrennt von PE.
 ```
 
-## Relais (6× HF41F/5-ZS, Kontakt NO)
+## Wechsler-Kette (K2…K6) — Windungskurzschluss ausgeschlossen
 
-| Relais | GPIO (über ULN INx) | COM | NO | Funktion |
-| :--- | :--- | :--- | :--- | :--- |
-| K1 Master | GPIO25 / IN1 | nach F1 (L) | `L_sw` | Trafo + Direktzweig unter Spannung |
-| K2 Stufe 1 (LOW) | GPIO26 / IN2 | Trafo-Anzapfung 1 | Lüfter U1 | Trafo-Stufe 1 |
-| K3 Stufe 2 (MID) | GPIO27 / IN3 | Trafo-Anzapfung 2 | Lüfter U1 | Trafo-Stufe 2 |
-| K4 Stufe 3 (Reserve) | GPIO32 / IN4 | Trafo-Anzapfung 3 | Lüfter U1 | frei |
-| K5 Stufe 4 (Reserve) | GPIO33 / IN5 | Trafo-Anzapfung 4 | Lüfter U1 | frei |
-| K6 Voll | GPIO13 / IN6 | `L_sw` | Lüfter U1 | 230 V direkt am Trafo vorbei |
+Jedes Relais ist ein Umschalter (1C, Z-Typ). Der Lüfter hängt am COM von K2
+und folgt immer **genau einem** Weg durch die Kette — unabhängig davon, welche
+Spulen angezogen sind. Zwei Anzapfungen können sich nie gleichzeitig
+verbinden; das macht die Verdrahtung, nicht die Software.
 
-- NC-Kontakte bleiben unbeschaltet (NO hält 3×10⁴ Schaltungen, NC nur 1×10⁴).
-- **Welche Anzapfung welche Spannung hat, steht nicht auf dem Trafo** (nur
-  Klemmen 1–4). Einmal messen (Multimeter gegen N) und im Kopf der Tabelle
-  notieren; die Logik nutzt LOW = Anzapfung 1, MID = Anzapfung 2
-  (`pcfg.low_tap`/`pcfg.mid_tap` in `packages/bathvent_logic.yaml`).
-- Die Stufe „230 V" des SCNR5 ist die direkte Netzphase (K6), keine Anzapfung.
+```
+Lüfter U1 ── K2 COM
+   K2 NC ── Anzapfung 4 (66 V)      K2 NO ── K3 COM
+   K3 NC ── Anzapfung 3 (105 V)     K3 NO ── K4 COM
+   K4 NC ── Anzapfung 2 (163 V)     K4 NO ── K5 COM
+   K5 NC ── Anzapfung 1 (198 V)     K5 NO ── K6 COM
+   K6 NC ── L_sw (230 V direkt)     K6 NO ── frei (nicht beschaltet)
+```
+
+Der Umschalter unterbricht beim Schalten von selbst (break-before-make) — der
+Lüfter wird für wenige Millisekunden stromlos und läuft auf der neuen Stufe
+wieder an. Keine Schaltpausen in der Software nötig.
+
+| Relais | GPIO (ULN INx) | COM | NC | NO | Rolle |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| K1 Master | GPIO25 / IN1 | nach F1 (L) | frei | `L_sw` | Ein/Aus (Primärseite) |
+| K2 Schritt 1 | GPIO26 / IN2 | Lüfter U1 | Anzapfung 4 (66 V) | K3 COM | Kette |
+| K3 Schritt 2 | GPIO27 / IN3 | K2 NO | Anzapfung 3 (105 V) | K4 COM | Kette |
+| K4 Schritt 3 | GPIO32 / IN4 | K3 NO | Anzapfung 2 (163 V) | K5 COM | Kette |
+| K5 Schritt 4 | GPIO33 / IN5 | K4 NO | Anzapfung 1 (198 V) | K6 COM | Kette |
+| K6 Schritt 5 | GPIO13 / IN6 | K5 NO | `L_sw` (230 V) | frei | Kette |
+
+**Unäre Ansteuerung** (n = Anzahl angezogener Kettenrelais):
+
+| n | angezogen | Lüfter bekommt |
+| :-: | :--- | :--- |
+| 0 | – | 66 V (Anzapfung 4) |
+| 1 | K2 | 105 V (Anzapfung 3) |
+| 2 | K2, K3 | 163 V (Anzapfung 2) |
+| 3 | K2, K3, K4 | 198 V (Anzapfung 1) |
+| 4 | K2, K3, K4, K5 | 230 V direkt (`L_sw`) |
+| 5 | K2 … K6 | offen (nicht verwendet, Software begrenzt auf 4) |
+
+- **Stufen der Regelung** (`PowerConfig` in `packages/bathvent_logic.yaml`):
+  LOW → 0 Schritte (66 V), MID → 2 Schritte (163 V), FULL → 4 Schritte
+  (230 V). Alle drei Werte sind frei 0…4 wählbar; die Zuordnung ist eine reine
+  Funktion in `power_stage.cpp`.
+- Aus = K1 offen (Spulen alle aus). Bei Spulenausfall bleibt die Kette auf der
+  niedrigsten Stufe (66 V) stehen — nie auf „offen“ oder 230 V.
+- 230 V ist die direkte Netzphase (`L_sw`) am Kettenende, keine Anzapfung.
 
 ## Trafo (Spender SCNR5)
+
+Gemessen ohne Last (Klemmen gegen N): **Anzapfung 1 = 198 V, 2 = 163 V,
+3 = 105 V, 4 = 66 V** — die Nummerierung läuft also von hoch nach niedrig.
+Leerlaufspannung liegt über der Nennstufe (SCNR5: 70/110/140/170/230 V unter
+Last); unter Last sinkt sie.
 
 | Klemme | Anschluss |
 | :--- | :--- |
 | L | `L_sw` (nach K1) |
 | N | N |
-| 1 … 4 | K2 … K5 COM (Anzapfungen) |
+| 1 | K5 NC (198 V) |
+| 2 | K4 NC (163 V) |
+| 3 | K3 NC (105 V) |
+| 4 | K2 NC (66 V) |
 
 Spartrafo (keine Trennung). Typenschild des Spenders: Sacchetti Mario &
 C. SNC, Cod. 5248000114, 16 VA 50 Hz. Daten und Belastungsgrenzen:
@@ -53,7 +89,7 @@ C. SNC, Cod. 5248000114, 16 VA 50 Hz. Daten und Belastungsgrenzen:
 
 | Ader | Farbe | Anschluss |
 | :--- | :--- | :--- |
-| U1 | blau | Stufenrelais K2…K6 (NO), Snubber |
+| U1 | blau | K2 COM (Ketteneingang), Snubber |
 | U2 | schwarz | N, Snubber |
 | Z | braun | Betriebskondensator **1,5 µF / 400 V AC** (MIFLEX MKSP-8) an U1 (blau) |
 | PE | grün/gelb | PE |
@@ -79,17 +115,8 @@ zum Motor U1–U2.
 - **10 kΩ** von jedem ULN-Eingang (IN1…IN6) nach GND: hält die Relais beim Boot
   aus, solange die GPIOs noch hochohmig sind.
 - I2C: SDA GPIO21, SCL GPIO22 (AHT20, 0x38).
-- Licht-Optokoppler (optional): Ausgang → GPIO14, `INPUT_PULLUP`, invertiert.
-
-## Reihenfolge (in `power_stage.cpp`)
-
-1. Einschalten: K1 zu, nach `settle_ms` Stufenrelais zu.
-2. Umschalten: altes Stufenrelais auf, nach `break_ms` neues zu — **nie zwei
-   Anzapfungen gleichzeitig** (Windungskurzschluss).
-3. Ausschalten: Stufenrelais auf, nach `break_ms` K1 auf.
-
-Der Tick läuft 1×/s; mit `break_ms = 500` und `settle_ms = 200` ist die Pause
-also ein Tick (1 s).
+- Licht-Optokoppler (optional): Ausgang → GPIO14 (`TMS`), `INPUT_PULLUP`,
+  invertiert.
 
 ## Sicherheit
 

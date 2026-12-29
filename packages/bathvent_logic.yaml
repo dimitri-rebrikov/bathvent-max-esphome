@@ -118,8 +118,10 @@ text_sensor:
 
 # ---- Relaisausgänge (HF41F über ULN2803A) ----
 # GPIO -> ULN2803A IN1..IN6; ULN-Ausgänge ziehen die Spulen nach GND.
-# ALWAYS_OFF: beim Boot ist alles aus, die Reihenfolge macht power_tick().
-# Nie zwei Stufenrelais gleichzeitig (Windungskurzschluss) -> power_stage.cpp.
+# ALWAYS_OFF: beim Boot ist alles aus.
+# Verdrahtung als Wechsler-Kette (K2..K6): der Lüfter hängt unabhängig von der
+# Software immer an genau einem Abgriff (Details power_stage.h, docs/wiring.md).
+# Die Software setzt nur den unären Präfix (K2..K_{n+1}), keine Zeiten.
 
 switch:
   - platform: gpio
@@ -130,32 +132,32 @@ switch:
 
   - platform: gpio
     pin: GPIO26
-    id: relay_tap1
-    name: "Relay Tap 1"
+    id: relay_step1
+    name: "Relay Step 1"
     restore_mode: ALWAYS_OFF
 
   - platform: gpio
     pin: GPIO27
-    id: relay_tap2
-    name: "Relay Tap 2"
+    id: relay_step2
+    name: "Relay Step 2"
     restore_mode: ALWAYS_OFF
 
   - platform: gpio
     pin: GPIO32
-    id: relay_tap3
-    name: "Relay Tap 3"
+    id: relay_step3
+    name: "Relay Step 3"
     restore_mode: ALWAYS_OFF
 
   - platform: gpio
     pin: GPIO33
-    id: relay_tap4
-    name: "Relay Tap 4"
+    id: relay_step4
+    name: "Relay Step 4"
     restore_mode: ALWAYS_OFF
 
   - platform: gpio
     pin: GPIO13
-    id: relay_full
-    name: "Relay Full"
+    id: relay_step5
+    name: "Relay Step 5"
     restore_mode: ALWAYS_OFF
 
 # ---- Konfigurierbare Parameter via MQTT ----
@@ -309,13 +311,15 @@ interval:
 
           const BathventResult result = bathvent_tick(inputs, config);
 
-          // Stufe -> Relaisfolge (Master zuerst, Umbruch mit Pause).
-          // low_tap/mid_tap: welche Anzapfung die Stufen LOW/MID nutzen
-          // (1..4 = K2..K5); Stufe FULL schaltet K6 (230 V direkt).
+          // Stufe -> Relais (Wechsler-Kette): Master + unärer Präfix.
+          // steps: 0 = 66 V (Anzapfung 4), 1 = 105 V, 2 = 163 V, 3 = 198 V,
+          // 4 = 230 V direkt. Der Windungskurzschluss ist durch die Verdrahtung
+          // ausgeschlossen; die Software braucht keine Zeiten.
           PowerConfig pcfg;
-          pcfg.low_tap = 1;
-          pcfg.mid_tap = 2;
-          const PowerOutputs out = power_tick(result.stage, millis(), pcfg);
+          pcfg.low_steps = 0;    // LOW  = 66 V
+          pcfg.mid_steps = 2;    // MID  = 163 V (nach Messung anpassbar)
+          pcfg.full_steps = 4;   // FULL = 230 V direkt
+          const PowerOutputs out = power_stage(result.stage, pcfg);
 
           uint8_t mask = 0;
           for (uint8_t i = 0; i < static_cast<uint8_t>(Relay::kCount); i++) {
@@ -333,11 +337,11 @@ interval:
               }
             };
             set_sw(id(relay_master), mask & (1u << 0));
-            set_sw(id(relay_tap1), mask & (1u << 1));
-            set_sw(id(relay_tap2), mask & (1u << 2));
-            set_sw(id(relay_tap3), mask & (1u << 3));
-            set_sw(id(relay_tap4), mask & (1u << 4));
-            set_sw(id(relay_full), mask & (1u << 5));
+            set_sw(id(relay_step1), mask & (1u << 1));
+            set_sw(id(relay_step2), mask & (1u << 2));
+            set_sw(id(relay_step3), mask & (1u << 3));
+            set_sw(id(relay_step4), mask & (1u << 4));
+            set_sw(id(relay_step5), mask & (1u << 5));
             last_mask = mask;
           }
 

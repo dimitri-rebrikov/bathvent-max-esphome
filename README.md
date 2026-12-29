@@ -24,14 +24,19 @@ SCNR5-Spender) mit sechs Relais.
 ## Aufbau
 
 - **Leistung**: L → Feinsicherung → K1 (Master) → `L_sw`. `L_sw` speist den
-  Wickelkopf des Trafos und K6 (230 V direkt). Die Anzapfungen 1–4 gehen über
-  K2–K5 auf den Lüfter U1 (blau). N direkt an Lüfter U2 (schwarz), PE direkt.
-- **Stufen**: LOW = Anzapfung 1 (K2), MID = Anzapfung 2 (K3), FULL = 230 V
-  direkt (K6). K4/K5 (Anzapfungen 3/4) sind Reserve.
-- **Reihenfolge** (`power_stage.cpp`): Master zuerst, Stufe nach `settle_ms`;
-  beim Umschalten altes Stufenrelais auf und nach `break_ms` neues zu; beim
-  Aus Stufe auf, Master nach. Nie zwei Anzapfungen gleichzeitig
-  (Windungskurzschluss).
+  Wickelkopf des Trafos (230 V) und den Kettenanfang (K6 NC). N direkt an
+  Lüfter U2 (schwarz), PE direkt.
+- **Wechsler-Kette** (`power_stage.h`, `docs/wiring.md`): Lüfter U1 hängt am
+  COM von K2; K2…K6 sind Umschalter, die nacheinander den nächsten Abgriff
+  durchschalten (K2 NC = 66 V, K3 NC = 105 V, K4 NC = 163 V, K5 NC = 198 V,
+  K6 NC = 230 V, K6 NO = frei). Der Lüfter folgt immer genau einem Weg —
+  **Windungskurzschluss ist durch die Verdrahtung ausgeschlossen**, auch bei
+  klebendem Relais oder Softwarefehler. Der Umschalter trennt von selbst
+  (break-before-make), also keine Schaltpausen in der Software.
+- **Stufen** (unär, n = angezogene Kettenrelais): LOW = 0 → 66 V,
+  MID = 2 → 163 V, FULL = 4 → 230 V; frei einstellbar über `PowerConfig`
+  (`low_steps`/`mid_steps`/`full_steps`, 0…4 = 66/105/163/198/230 V).
+  Aus = K1 offen.
 - **Sensorik**: AHT20 für Feuchte/Temperatur; Licht-Optokoppler und SGP40
   (VOC) sind optional (SGP40 in der YAML auskommentiert).
 - **Regelung**: unverändert aus bathvent-esphome übernommen
@@ -46,11 +51,11 @@ Quellen: `docs/research.md`.
 | Funktion | GPIO | Aufdruck Rückseite | Pfad |
 | :--- | :--- | :--- | :--- |
 | K1 Master | GPIO25 | IO25 | ULN IN1 → OUT1 |
-| K2 Stufe 1 (LOW) | GPIO26 | IO26 | ULN IN2 → OUT2 |
-| K3 Stufe 2 (MID) | GPIO27 | IO27 | ULN IN3 → OUT3 |
-| K4 Stufe 3 (Reserve) | GPIO32 | IO32 | ULN IN4 → OUT4 |
-| K5 Stufe 4 (Reserve) | GPIO33 | IO33 | ULN IN5 → OUT5 |
-| K6 Voll (230 V) | GPIO13 | **TCK** | ULN IN6 → OUT6 |
+| K2 Schritt 1 | GPIO26 | IO26 | ULN IN2 → OUT2 |
+| K3 Schritt 2 | GPIO27 | IO27 | ULN IN3 → OUT3 |
+| K4 Schritt 3 | GPIO32 | IO32 | ULN IN4 → OUT4 |
+| K5 Schritt 4 | GPIO33 | IO33 | ULN IN5 → OUT5 |
+| K6 Schritt 5 | GPIO13 | **TCK** | ULN IN6 → OUT6 |
 | Licht-Optokoppler (optional) | GPIO14 | **TMS** | INPUT_PULLUP, invertiert |
 | I2C SDA / SCL | GPIO21 / GPIO22 | IO21 / IO22 | AHT20 (0x38) |
 
@@ -89,8 +94,8 @@ Geräts, damit beide parallel laufen können).
 ## Tests
 
 Die Regelung ist hardwareunabhängig und läuft auf dem PC gegen synthetische
-Messwerte und eine synthetische Uhr; die Relaisfolge wird mit einer
-synthetischen `millis()`-Uhr geprüft (nie zwei Stufenrelais, Master vor Stufe):
+Messwerte und eine synthetische Uhr; die Relaiszuordnung wird geprüft
+(Master aus bei OFF, Kettenpräfix ohne Lücke, nie mehr als 4 Schritte):
 
 ```
 g++ -std=c++17 -Wall -Wextra -DBATHVENT_HOST_TEST -I. -o tests/bathvent_test tests/bathvent_test.cpp bathvent.cpp
@@ -102,8 +107,9 @@ g++ -std=c++17 -Wall -Wextra -DBATHVENT_HOST_TEST -I. -o tests/power_stage_test 
 
 ## Offene Punkte
 
-- Spannungen der Trafo-Anzapfungen 1–4 messen (keine Aufschrift) und die
-  niedrigste sicher anlaufende Stufe als LOW eintragen.
+- Anzapfspannungen sind gemessen (Leerlauf: 1 = 198 V, 2 = 163 V, 3 = 105 V,
+  4 = 66 V) — offen ist, ob der Lüfter auf 66 V (LOW) sicher anläuft; sonst
+  `low_steps` auf 1 (105 V) setzen und MID/FULL passend wählen.
 - Ausgangsspannung des Shai3c-Moduls messen (5 V erwartet).
 - An jeder genutzten Stufe: Anlauf, Strom, Trafo- und Motortemperatur prüfen
   (ebm-papst verlangt die Prüfung der Motorerwärmung bei Spannungssteuerung).

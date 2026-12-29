@@ -1,10 +1,10 @@
 // =============================================================================
-// power_stage_test.cpp — host tests for the relay sequencing.
+// power_stage_test.cpp — host tests for the relay mask.
 //
-// Drives power_tick() with a synthetic millis() clock and checks the two
-// hardware rules on every tick:
-//   1. at most one of K2..K6 (tap/full) is closed,
-//   2. no tap/full relay is closed while the master is open.
+// The winding short is excluded by the changeover chain wiring; the software
+// only has to produce a valid unary prefix: master on for every stage != off,
+// and chain relays closed as a contiguous run starting at K2 (no gaps, never
+// more than 4 = 230 V, so the "open" position K6 NO is never selected).
 //
 // Build & run (from the repo root):
 //   g++ -std=c++17 -Wall -Wextra -DBATHVENT_HOST_TEST -I. -o
@@ -32,13 +32,12 @@ void check(bool ok, const char *what, int line) {
 #define CHECK(cond) check((cond), #cond, __LINE__)
 
 constexpr uint8_t kMaster = static_cast<uint8_t>(Relay::kMaster);
-constexpr uint8_t kTap1 = static_cast<uint8_t>(Relay::kTap1);
-constexpr uint8_t kTap2 = static_cast<uint8_t>(Relay::kTap2);
-constexpr uint8_t kFull = static_cast<uint8_t>(Relay::kFull);
+constexpr uint8_t kStep1 = static_cast<uint8_t>(Relay::kStep1);
+constexpr uint8_t kStep5 = static_cast<uint8_t>(Relay::kStep5);
 
-int closed_taps(const PowerOutputs &o) {
+int step_count(const PowerOutputs &o) {
   int n = 0;
-  for (uint8_t i = kTap1; i <= kFull; ++i) {
+  for (uint8_t i = kStep1; i <= kStep5; ++i) {
     if (o.relay[i]) {
       ++n;
     }
@@ -46,149 +45,99 @@ int closed_taps(const PowerOutputs &o) {
   return n;
 }
 
-// Check the invariants AND return the outputs for further assertions.
-PowerOutputs tick(Stage desired, uint32_t now, const PowerConfig &cfg,
-                  const char *ctx) {
-  const PowerOutputs o = power_tick(desired, now, cfg);
-  ++g_checks;
-  if (closed_taps(o) > 1) {
-    ++g_failures;
-    std::printf("  FAIL: more than one tap closed at %s (t=%u)\n", ctx, now);
+// Chain relays must form a prefix K2..K_{2+count-1}: no gap, nothing after.
+bool is_prefix(const PowerOutputs &o) {
+  bool gap = false;
+  for (uint8_t i = kStep1; i <= kStep5; ++i) {
+    if (o.relay[i] && gap) {
+      return false;
+    }
+    if (!o.relay[i]) {
+      gap = true;
+    }
   }
-  ++g_checks;
-  if (!o.relay[kMaster] && closed_taps(o) > 0) {
-    ++g_failures;
-    std::printf("  FAIL: tap closed while master open at %s (t=%u)\n", ctx,
-                now);
+  return true;
+}
+
+void test_off() {
+  PowerConfig cfg;
+  const PowerOutputs o = power_stage(Stage::kOff, cfg);
+  CHECK(!o.relay[kMaster]);
+  CHECK(step_count(o) == 0);
+}
+
+void test_defaults() {
+  PowerConfig cfg;  // low=0 (66 V), mid=2 (163 V), full=4 (230 V)
+
+  PowerOutputs o = power_stage(Stage::kLow, cfg);
+  CHECK(o.relay[kMaster]);
+  CHECK(step_count(o) == 0);  // all-off chain = 66 V
+
+  o = power_stage(Stage::kMid, cfg);
+  CHECK(o.relay[kMaster]);
+  CHECK(o.relay[kStep1]);
+  CHECK(step_count(o) == 2);
+
+  o = power_stage(Stage::kFull, cfg);
+  CHECK(o.relay[kMaster]);
+  CHECK(o.relay[kStep5 - 1]);  // K5
+  CHECK(!o.relay[kStep5]);     // K6 off = 230 V position
+  CHECK(step_count(o) == 4);
+}
+
+void test_prefix_invariant_all_steps() {
+  // For every stage and every configured step count: master on, chain is a
+  // contiguous prefix, count == min(steps, 4).
+  for (uint8_t steps = 0; steps <= 6; ++steps) {
+    PowerConfig cfg;
+    cfg.low_steps = steps;
+    cfg.mid_steps = steps;
+    cfg.full_steps = steps;
+    const Stage stages[] = {Stage::kLow, Stage::kMid, Stage::kFull};
+    for (Stage s : stages) {
+      const PowerOutputs o = power_stage(s, cfg);
+      const uint8_t expected = steps > 4 ? 4 : steps;
+      ++g_checks;
+      if (!o.relay[kMaster] || !is_prefix(o) || step_count(o) != expected) {
+        ++g_failures;
+        std::printf("  FAIL: stage=%u steps=%u -> count=%d prefix=%d\n",
+                    static_cast<unsigned>(s), steps, step_count(o),
+                    is_prefix(o) ? 1 : 0);
+      }
+    }
   }
-  return o;
 }
 
-void test_boot_off() {
-  power_reset();
+void test_custom_mapping() {
   PowerConfig cfg;
-  const PowerOutputs o = tick(Stage::kOff, 0, cfg, "boot");
-  CHECK(!o.relay[kMaster]);
-  CHECK(closed_taps(o) == 0);
+  cfg.low_steps = 1;  // 105 V
+  cfg.mid_steps = 3;  // 198 V
+  cfg.full_steps = 4;
+  PowerOutputs o = power_stage(Stage::kLow, cfg);
+  CHECK(step_count(o) == 1);
+  o = power_stage(Stage::kMid, cfg);
+  CHECK(step_count(o) == 3);
 }
 
-void test_start_sequence() {
-  power_reset();
-  PowerConfig cfg;  // low_tap=1, mid_tap=2, break=500, settle=200
-
-  // t=0: master closes, no tap yet.
-  PowerOutputs o = tick(Stage::kLow, 0, cfg, "start");
-  CHECK(o.relay[kMaster]);
-  CHECK(closed_taps(o) == 0);
-
-  // t=1000: tap 1 closes (settle elapsed).
-  o = tick(Stage::kLow, 1000, cfg, "start+settle");
-  CHECK(o.relay[kMaster]);
-  CHECK(o.relay[kTap1]);
-  CHECK(!o.relay[kTap2]);
-
-  // steady state keeps the same combination.
-  o = tick(Stage::kLow, 2000, cfg, "steady");
-  CHECK(o.relay[kMaster]);
-  CHECK(o.relay[kTap1]);
-}
-
-void test_change_is_break_before_make() {
-  power_reset();
+void test_clamp() {
   PowerConfig cfg;
-  tick(Stage::kLow, 0, cfg, "change/start");
-  tick(Stage::kLow, 1000, cfg, "change/low");
-
-  // Switching LOW -> MID at t=2000 opens tap 1, does NOT close tap 2.
-  PowerOutputs o = tick(Stage::kMid, 2000, cfg, "change/off");
-  CHECK(o.relay[kMaster]);
-  CHECK(closed_taps(o) == 0);
-
-  // 300 ms later is still inside break_ms (500): still no tap.
-  o = tick(Stage::kMid, 2300, cfg, "change/break");
-  CHECK(closed_taps(o) == 0);
-
-  // After break_ms tap 2 closes, master stays on the whole time.
-  o = tick(Stage::kMid, 2500, cfg, "change/on");
-  CHECK(o.relay[kMaster]);
-  CHECK(o.relay[kTap2]);
-  CHECK(!o.relay[kTap1]);
-}
-
-void test_full_bypasses_transformer() {
-  power_reset();
-  PowerConfig cfg;
-  tick(Stage::kFull, 0, cfg, "full/start");
-  PowerOutputs o = tick(Stage::kFull, 1000, cfg, "full/on");
-  CHECK(o.relay[kMaster]);
-  CHECK(o.relay[kFull]);
-  CHECK(closed_taps(o) == 1);
-}
-
-void test_stop_sequence() {
-  power_reset();
-  PowerConfig cfg;
-  tick(Stage::kMid, 0, cfg, "stop/start");
-  tick(Stage::kMid, 1000, cfg, "stop/mid");
-
-  // Off: tap opens first, master stays closed during the break.
-  PowerOutputs o = tick(Stage::kOff, 2000, cfg, "stop/open-tap");
-  CHECK(o.relay[kMaster]);
-  CHECK(closed_taps(o) == 0);
-
-  // Inside break_ms the master must still be closed.
-  o = tick(Stage::kOff, 2200, cfg, "stop/break");
-  CHECK(o.relay[kMaster]);
-
-  // After break_ms the master opens.
-  o = tick(Stage::kOff, 2500, cfg, "stop/master-off");
-  CHECK(!o.relay[kMaster]);
-  CHECK(closed_taps(o) == 0);
-}
-
-void test_tap_mapping_and_clamp() {
-  power_reset();
-  PowerConfig cfg;
-  cfg.low_tap = 3;
-  cfg.mid_tap = 4;
-  tick(Stage::kLow, 0, cfg, "map/start");
-  PowerOutputs o = tick(Stage::kLow, 1000, cfg, "map/low");
-  CHECK(o.relay[static_cast<uint8_t>(Relay::kTap3)]);
-
-  // Out-of-range tap numbers are clamped to 1..4.
-  power_reset();
-  cfg.low_tap = 0;
-  cfg.mid_tap = 9;
-  tick(Stage::kLow, 0, cfg, "clamp/start");
-  o = tick(Stage::kLow, 1000, cfg, "clamp/low");
-  CHECK(o.relay[kTap1]);
-  power_reset();
-  tick(Stage::kMid, 0, cfg, "clamp/start2");
-  o = tick(Stage::kMid, 1000, cfg, "clamp/mid");
-  CHECK(o.relay[static_cast<uint8_t>(Relay::kTap4)]);
-}
-
-void test_millis_overflow() {
-  power_reset();
-  PowerConfig cfg;
-  const uint32_t base = 0xFFFFFF00u;  // wraps 256 ms later
-  tick(Stage::kLow, base, cfg, "wrap/start");
-  // t = base + 300 (wrap over 0) -> settle elapsed -> tap 1 closes.
-  PowerOutputs o = tick(Stage::kLow, base + 300u, cfg, "wrap/settle");
-  CHECK(o.relay[kMaster]);
-  CHECK(o.relay[kTap1]);
+  cfg.low_steps = 9;   // clamped to 4 = 230 V, never the open position
+  cfg.mid_steps = 255;
+  PowerOutputs o = power_stage(Stage::kLow, cfg);
+  CHECK(step_count(o) == 4);
+  CHECK(!o.relay[kStep5]);
+  o = power_stage(Stage::kMid, cfg);
+  CHECK(step_count(o) == 4);
 }
 
 }  // namespace
 
 int main() {
-  test_boot_off();
-  test_start_sequence();
-  test_change_is_break_before_make();
-  test_full_bypasses_transformer();
-  test_stop_sequence();
-  test_tap_mapping_and_clamp();
-  test_millis_overflow();
+  test_off();
+  test_defaults();
+  test_prefix_invariant_all_steps();
+  test_custom_mapping();
+  test_clamp();
 
   std::printf("%d checks, %d failures\n", g_checks, g_failures);
   return g_failures == 0 ? 0 : 1;

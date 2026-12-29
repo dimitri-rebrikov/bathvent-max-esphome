@@ -1,25 +1,24 @@
 // =============================================================================
-// power_stage.h — relay sequencing for the transformer power stage.
+// power_stage.h — transformer power stage: relay mask from the control stage.
 //
-// Six HF41F relays behind a ULN2803A:
-//   K1 master  : L -> fuse -> K1 -> L_sw (trafo winding top, 230 V = L_sw)
-//   K2..K5 taps: transformer taps 1..4 -> fan U1
-//   K6 full    : L_sw (230 V, trafo bypassed) -> fan U1
+// Wiring is a changeover chain (Wechsler-Kette): K1 = master on the primary,
+// K2..K6 = chain. The fan U1 is the common of K2 and always follows exactly
+// one path through the chain, no matter which coils are energized:
 //
-// Two rules the hardware cannot forgive:
-//   1. Never two tap relays at once — they would short a section of the
-//      transformer winding (blown fuse, welded contacts).
-//   2. The master must be closed before any tap/full relay and must open only
-//      after all tap relays are open.
+//   U1 ← K2 COM
+//   K2 NC → tap 4 (66 V)     K2 NO → K3 COM
+//   K3 NC → tap 3 (105 V)    K3 NO → K4 COM
+//   K4 NC → tap 2 (163 V)    K4 NO → K5 COM
+//   K5 NC → tap 1 (198 V)    K5 NO → K6 COM
+//   K6 NC → L_sw (230 V)     K6 NO → open
 //
-// power_tick() is called once per second from the same interval lambda as
-// bathvent_tick() (packages/bathvent_logic.yaml). It enforces both rules with
-// a break-before-make delay (break_ms) and a settle delay after the master
-// closes (settle_ms). Driven by millis() timestamps, so the host test can use
-// a synthetic clock.
+// Two taps can therefore never be connected at the same time — a shorted
+// winding section is excluded by the wiring, not by software. The selection
+// is unary: n energized chain relays select the n-th voltage
+// (0 = 66 V, 1 = 105 V, 2 = 163 V, 3 = 198 V, 4 = 230 V, 5 = open).
 //
-// Note: the interval ticks once per second, so the effective delays are the
-// next tick after break_ms / settle_ms (i.e. 1 s with the default settings).
+// power_stage() is a pure function: control stage in, relay mask out. No
+// timers, no state — the changeover contacts do the break-before-make.
 // =============================================================================
 
 #pragma once
@@ -30,28 +29,24 @@
 
 // One bit per relay; the index is the bit position in PowerOutputs::relay.
 enum class Relay : uint8_t {
-  kMaster = 0,
-  kTap1 = 1,
-  kTap2 = 2,
-  kTap3 = 3,
-  kTap4 = 4,
-  kFull = 5,
+  kMaster = 0,  // K1
+  kStep1 = 1,   // K2
+  kStep2 = 2,   // K3
+  kStep3 = 3,   // K4
+  kStep4 = 4,   // K5
+  kStep5 = 5,   // K6
   kCount = 6
 };
 
 struct PowerConfig {
-  uint8_t low_tap = 1;       // 1..4: tap relay used for Stage::kLow
-  uint8_t mid_tap = 2;       // 1..4: tap relay used for Stage::kMid
-  uint32_t break_ms = 500;   // all taps off -> next tap on
-  uint32_t settle_ms = 200;  // master on -> tap on
+  uint8_t low_steps = 0;   // 0 = tap 4 (66 V)
+  uint8_t mid_steps = 2;   // 2 = tap 2 (163 V)
+  uint8_t full_steps = 4;  // 4 = 230 V direct
 };
 
 struct PowerOutputs {
   bool relay[static_cast<uint8_t>(Relay::kCount)] = {};
 };
 
-// Advance the relay sequence towards the desired stage.
-PowerOutputs power_tick(Stage desired, uint32_t now_ms, const PowerConfig &cfg);
-
-// Drop the internal state (host tests / explicit reset) — all relays off.
-void power_reset();
+// Map the control stage to the relay mask (master + unary chain prefix).
+PowerOutputs power_stage(Stage stage, const PowerConfig &cfg);
