@@ -1,7 +1,7 @@
 # Projektlokaler ESPHome-Aufruf.
-#   .\build.ps1 compile ac-dimmer-test.yaml
-#   .\build.ps1 run ac-dimmer-test.yaml
-#   .\build.ps1 logs ac-dimmer-test.yaml
+#   .\build.ps1 compile bathvent-max.yaml
+#   .\build.ps1 run bathvent-max.yaml
+#   .\build.ps1 logs bathvent-max.yaml
 #
 # Setzt alles, was sonst maschinenweit gelten wuerde, nur fuer diesen Prozess:
 #   - IDF-Framework/Toolchain in .esphome\idf (2,5 GB, gitignored)

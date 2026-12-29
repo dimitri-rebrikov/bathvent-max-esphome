@@ -1,0 +1,98 @@
+# Recherche — Bauteile und Datenblätter
+
+Stand 29.12.2026. Jede Zahl mit Quelle; Annahmen sind als solche markiert.
+
+## ebm-papst R2E190-RA26-05
+
+Datenblatt (Produktdatenblatt / Betriebsanleitung R2E190RA2605):
+
+- Motor M2E068-BF, 1~, 230 V, 50 Hz
+- Drehzahl 2350 min⁻¹ (50 Hz), Leistungsaufnahme 52 W, Strom 0,23 A,
+  Anlaufstrom 0,37 A (50 Hz)
+- Betriebskondensator 1,5 µF / 400 V (S0 CE)
+- Schutzart IP44, Isolationsklasse B, Temperatur -25 … +65 °C, 1,3 kg
+- Anschluss: 4 Adern — U1 blau, Z braun, U2 schwarz, PE grün/gelb
+- Anschlussbild: L an U1, N an U2, Kondensator zwischen U1 und Z
+- Drehzahlsteuerung per Spannungssteuerung (Stufentrafo) ist zulässig;
+  die Betriebsanleitung verlangt: „Die Erwärmung des Motors bei Einsatz einer
+  Spannungssteuerung ist vom Kunden in der Einbausituation im Endgerät zu
+  prüfen." Außerdem kann der Strom bei Spannungssteuerung über dem Nennstrom
+  liegen.
+
+## SCNR5 (Vortice) — Spender
+
+- 5-Stufen-Drehzahlsteuerung für Deckenventilatoren, 230 V / 50 Hz
+- Maximallast 100 W bzw. 0,45 A (Vortice-Datenblatt; ältere Anleitung:
+  „Max. anwendbare Last 0,5 A")
+- Abgriffstufen je Charge: 70/110/140/170/230 V **oder** 75/110/150/180/230 V;
+  SCNR5-CA (Rohr-/Wandlüfter) hat andere Stufen (z. B. 110/125/150/180/230 V)
+- Tauchimprägnierter Spartrafo nach VDE 0550, 2-poliger beleuchteter
+  Ein-/Aus-Schalter
+- Die Stufe „230 V" ist die direkte Netzphase (Wickelkopf), keine Anzapfung
+
+Im Spender verbaut (Fotos `media/scnr5-trafo.jpg`, `media/scnr5-gehaeuse.jpg`):
+
+- Trafo **Sacchetti Mario & C. SNC, Cod. 5248000114, 16 VA 50 Hz, Date 07/26**
+- 4 Anzapfungen (Klemmen 1–4, rot) + L / N (schwarz / weiß)
+- Glas-Sicherung mit Halter im Deckel (Wert nicht lesbar — ablesen)
+- Keramik-Drehschalter mit 5 Stufen, roter beleuchteter Wippschalter
+- Gehäuse-Etikett 0044436375, 782 / C2G
+
+**16 VA vs. 100 W Geräte-Nennlast:** Beim Spartrafo ist die Trafo-Bemessung
+die *Bauleistung* P_B = P_Last × (1 − U_Anzapfung / 230 V), nicht die
+Lastleistung. Mit 16 VA erlaubt das bei 140 V rund 41 W, bei 170 V rund 61 W
+Last. Der Lüfter nimmt bei reduzierter Spannung deutlich weniger als 52 W auf
+(Lüfterlast fällt mit der Drehzahl), deshalb passt das zusammen — Grenze bleibt
+die Angabe des Geräts (100 W / 0,45 A). Trotzdem gilt: an jeder genutzten Stufe
+Strom, Anlauf und Temperatur von Trafo und Motor messen.
+
+## Hongfa HF41F/5-ZS
+
+Datenblatt HF41F (Hongfa):
+
+- Spule 5 V DC, 147 Ω, 34 mA, 170 mW, Anzug ≤ 3,75 V, Abfall ≥ 0,25 V
+- Kontakt 1 Umschalter (1C / Z), 6 A 250 V AC / 6 A 30 V DC,
+  max. Schaltspannung 400 V AC, max. Schaltleistung 1500 VA
+- Spule–Kontakt 4 kV, Surge 6 kV, VDE 0700/0631
+- Lebensdauer Z-Typ: 3×10⁴ Schaltungen NO, 1×10⁴ NC (6 A 250 V AC, ohmsch)
+- Mindestlast (unvergütet) 5 V DC 100 mA — für 230 V / 0,23 A ohne Belang
+
+## ULN2803A (ST)
+
+- 8 Darlington-Treiber, 50 V, 500 mA je Kanal, Eingangswiderstand 2,7 kΩ,
+  Eingangsschwelle typ. 1,3 V (3,3-V-GPIO reicht), V_CE(sat) ca. 0,7–0,9 V
+- Freilaufdioden von OUT nach COM (COM an +5 V der Spulenversorgung)
+- 6 von 8 Kanälen belegt; bei 5-V-Spulen bleiben ca. 4,1–4,3 V an der Spule
+  (Anzug 3,75 V) — Versorgung muss stabil 5 V liefern
+
+## Netzteil-Modul „Shai3c SKU 011012"
+
+- Rückseite: „晒邦 SKU:011012", `shai3c.com`, Klemmen `L IN N` (Eingang),
+  `OUT+ VCC GND` (Ausgang); Aufdruck `DC310V` an den ±-Lötpunkten des
+  Primär-Elkos = 310-V-Zwischenkreis, **keine** Ausgangsspannungsangabe
+- Bestückung: EE-Kerntrafo (Isolierung), HongX-Folienkondensator 400 V,
+  Ausgangs-Elko 390 µF / 6,3 V
+- Shai3c (晒邦) verkauft in derselben Bauform ein isoliertes AC-DC-Modul
+  **220 V → 5 V, 700 mA, 3,5 W** (1688-Listings); eine Datenblattseite zur
+  SKU 011012 war nicht zu finden. Der 6,3-V-Ausgangselko passt zu 5 V.
+- **Vor dem Einsatz messen** (Ausgangsspannung, Polarität) und unter Last
+  prüfen. Falls es kein 5-V-Modul ist: anderes isoliertes 5-V-Netzteil
+  (≥ 1 A empfohlen).
+- Leistungsbedarf: ESP32 D1 Mini (Spitzen ca. 350–500 mA bei WLAN-Sendung) +
+  höchstens 2 Spulen gleichzeitig (K1 + eine Stufe = 2 × 34 mA = 68 mA) ≈
+  570 mA. 700 mA reichen damit knapp; alle 6 Spulen gleichzeitig (204 mA)
+  darf die Firmware nie einschalten.
+
+## AHT20
+
+- I2C, Adresse 0x38, 3,3 V; ESPHome `aht10` mit `variant: AHT20`
+
+## Quellen
+
+- ebm-papst Betriebsanleitung R2E190RA2605 (PDF, Art.-Nr. 10891-5-9970)
+- ebm-papst Produktdatenblatt R2E190-RA26-05 (52 W, 0,23 A, 1,5 µF)
+- Vortice SCNR5: Produktseite 12955, Betriebsanleitung, Händlerangaben
+  (Casafan, Creoven)
+- Hongfa HF41F Datenblatt; HF41F/5-ZST (147 Ω, 34 mA, 3,75 V, 1C, 6 A 250 VAC)
+- ST ULN2803A Datenblatt
+- Shai3c (晒邦) 1688-Listings 5 V/700 mA/3,5 W isoliert

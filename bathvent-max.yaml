@@ -1,0 +1,31 @@
+# =============================================================================
+# bathvent-max.yaml — Badlüftung, Leistungsstufe mit Stufentrafo
+# =============================================================================
+# Board: AZ-Delivery ESP32 D1 Mini (ESP32-WROOM-32, 4 MB)
+# Leistung: 6x HF41F (5 V Spule) über ULN2803A, Stufentrafo aus SCNR5-Spender
+# Sensorik: AHT20 (I2C), Licht-Optokoppler optional
+# Verdrahtung: docs/wiring.md · Regelung: docs/state-machine.md
+# =============================================================================
+
+substitutions:
+  device_name: "bathvent-max"
+  friendly_name: "Bathroom Ventilation Max"
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+  includes:
+    - bathvent.h
+    - bathvent.cpp
+    - power_stage.h
+    - power_stage.cpp
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+packages:
+  wifi_mqtt: !include common/wifi_mqtt.yaml
+  base: !include common/base_esp32.yaml
+  logic: !include packages/bathvent_logic.yaml

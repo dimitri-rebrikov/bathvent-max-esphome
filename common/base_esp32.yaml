@@ -1,0 +1,7 @@
+# Basis ESP32: I2C-Bus (AHT20, optional SGP40)
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+  frequency: 100kHz
