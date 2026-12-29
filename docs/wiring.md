@@ -55,7 +55,7 @@ C. SNC, Cod. 5248000114, 16 VA 50 Hz. Daten und Belastungsgrenzen:
 | :--- | :--- | :--- |
 | U1 | blau | Stufenrelais K2…K6 (NO), Snubber |
 | U2 | schwarz | N, Snubber |
-| Z | braun | Betriebskondensator **1,5 µF / 400 V** an U1 (blau) |
+| Z | braun | Betriebskondensator **1,5 µF / 400 V AC** (MIFLEX MKSP-8) an U1 (blau) |
 | PE | grün/gelb | PE |
 
 Betriebskondensator zwischen U1 (blau) und Z (braun) — wie im Anschlussbild der

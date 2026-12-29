@@ -12,12 +12,22 @@ Datenblatt (Produktdatenblatt / Betriebsanleitung R2E190RA2605):
 - Betriebskondensator 1,5 µF / 400 V (S0 CE)
 - Schutzart IP44, Isolationsklasse B, Temperatur -25 … +65 °C, 1,3 kg
 - Anschluss: 4 Adern — U1 blau, Z braun, U2 schwarz, PE grün/gelb
+- Typenschild des verbauten Lüfters (`media/luefter-typschild-*.jpg`):
+  `ebm-papst R2E190-RA26-05`, `230 V~ 50/60 Hz 0,23/0,29 A 52/65 W
+  2350/2500 min⁻¹`, `1,5 µF 400 VDB`, `Ins Cl. B`, `TOP` (Thermoschalter),
+  CE / EAC
 - Anschlussbild: L an U1, N an U2, Kondensator zwischen U1 und Z
 - Drehzahlsteuerung per Spannungssteuerung (Stufentrafo) ist zulässig;
   die Betriebsanleitung verlangt: „Die Erwärmung des Motors bei Einsatz einer
   Spannungssteuerung ist vom Kunden in der Einbausituation im Endgerät zu
   prüfen." Außerdem kann der Strom bei Spannungssteuerung über dem Nennstrom
   liegen.
+
+## Betriebskondensator
+
+- MIFLEX Solutions **MKSP-8 1,5 µF ±10 %**, 400 V AC (25/85/21, kI.C),
+  450 V AC (25/70/21, kI.D), EN 60252-1 U4 — Motor-Betriebskondensator,
+  passt zur Lüfterangabe 1,5 µF / 400 VDB (`media/kondensator-miflex-mksp8.jpg`)
 
 ## SCNR5 (Vortice) — Spender
 
