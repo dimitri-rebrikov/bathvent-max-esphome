@@ -794,39 +794,54 @@ def _container_finish():
     cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_} mm", operation="join",
         targets=["KontGehaeuse"], name="KH_ArcWand")
 
-    # 2c) Ecken fuellen (keine Saeulen!): damit die Kegelspitzen IM Eckmaterial enden
-    #     freie Ecken: Eckrundung r3 mit D 6,4 fuellen -> Innenecke 90 Grad, 1,7 cm3 je Ecke
-    #     Wand-Ecken: Ringsektor r 18,8..22,2 um (250|36) bzw. (250|194) -> Eckbogen innen 6,2 mm dick
-    for i, (ccx, ccz) in enumerate(((216.0, 17.0), (216.0, 213.0))):
-        cmd("solid.cylinder", diameter="6.4 mm", height=f"{CN_Y1_ - CN_Y0_} mm",
-            base=[ccx, CN_Y0_, ccz], axis="Y", operation="join", targets=["KontGehaeuse"],
-            name=f"KH_EckFill{i + 1}")
-    for i, (ccx, ccz, a0, a1) in enumerate(((250.0, 36.0, -90.0, 0.0), (250.0, 194.0, 0.0, 90.0))):
-        pts = []
-        for k in range(25):
-            a = math.radians(a0 + (a1 - a0) * k / 24.0)
-            pts.append((ccx + 22.2 * math.cos(a), ccz + 22.2 * math.sin(a)))
-        for k in range(25):
-            a = math.radians(a1 + (a0 - a1) * k / 24.0)
-            pts.append((ccx + 18.8 * math.cos(a), ccz + 18.8 * math.sin(a)))
-        poly_xz(pts, CN_Y0_, CN_Y1_ - CN_Y0_, f"KH_EckRing{i + 1}", "KontGehaeuse", op="join")
-        cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_} mm", operation="join",
-            targets=["KontGehaeuse"], name=f"KH_EckRing{i + 1}")
+    # 3) 4 Eck-Schraubvorsprünge ("Ohr"/Plattform, Grundriss = Spiegel der Eckkontur), obere Flaeche
+    #    buendig mit der oberen Kante (y=70), darunter 45-Grad-Fase die voellig auf 0 in den
+    #    Eckwaenden/Eckrundung auslaeuft (kein Balkon, kein Freihaenger, keine Saeule, keine Verdickung)
+    #    freie Ecken: Plattform D 11,8 um (216|17)/(216|213), Faecher 45 Grad Richtung Eckknoten (213|14)/(213|216)
+    #    Wand-Ecken:  Plattform D 11,6 um (263,44|22,56)/(263,44|207,44), Fase = Kegel parallel zum Eckbogen
+    def _cut_prism(plane, offset, pts, depth, name, target):
+        cmd("sketch.create", plane=plane, offset=f"{offset} mm", name=name + "S")
+        for k in range(len(pts)):
+            a, b = pts[k], pts[(k + 1) % len(pts)]
+            cmd("sketch.line", closed=False, points=[[a[0], a[1]], [b[0], b[1]]])
+        cmd("solid.extrude", distance=f"{depth} mm", operation="cut", targets=[target], name=name)
 
-    # 3) 4 spitze Kegel bis 0, Spitze im Eckmaterial verankert (kein Freihaenger, kein Balkon),
-    #    ohne Stuetze druckbar, so klein wie moeglich; Ueberhang 23 Grad:
-    #    freie Ecke: D 11,8, y 70..56 (14 tief), Achse (216|17) bzw. (216|213)
-    #    Wand-Ecke: D 11,7, y 70..56, Achse 19,0 mm auf der Diagonale: (263,44|22,56) bzw. (263,44|207,44)
-    _nubdef = [((216.0, 17.0), "11.8", "14"), ((216.0, 213.0), "11.8", "14"),
-               ((263.44, 22.56), "11.7", "14"), ((263.44, 207.44), "11.7", "14")]
-    for i, ((nx, nz), dd0, hh) in enumerate(_nubdef):
-        cmd("solid.cone", diameter=f"{dd0} mm", top_diameter="0 mm", height=f"-{hh} mm",
-            base=[nx, CN_Y1_, nz], axis="Y", operation="join", targets=["KontGehaeuse"],
-            name=f"KH_Nock{i + 1}")
-        _boss.append((nx, nz))
+    # --- freie Ecken A (unten) und B (oben): Plattform + zwei 45-Grad-Schnitte zum Eckknoten
+    for tag, nz_, sz_ in (("A", 17.0, 1.0), ("B", 213.0, -1.0)):
+        L = 11.5
+        bname = f"Nock{tag}"
+        cmd("solid.cylinder", diameter="11.8 mm", height=f"{L} mm",
+            base=[216.0, CN_Y1_ - L, nz_], axis="Y", body_name=bname)
+        # Schnitt in x: alles x > 213 + L - (70 - y)  (45 Grad, Faecher zur linken Wand x=213)
+        _cut_prism("XY", 0.0, [(213.0, 70.0 - L), (213.0 + L, 70.0), (330.0, 70.0), (330.0, 70.0 - L)],
+                   250.0, f"KH_Nock{tag}_CutX", bname)
+        # Schnitt in z: Faecher zur Wand z=14 (unten) bzw. z=216 (oben)
+        if sz_ > 0:
+            _cut_prism("YZ", 0.0, [(70.0 - L, 14.0), (70.0, 14.0 + L), (70.0, 40.0), (70.0 - L, 40.0)],
+                       320.0, f"KH_Nock{tag}_CutZ", bname)
+        else:
+            _cut_prism("YZ", 0.0, [(70.0 - L, 216.0), (70.0, 216.0 - L), (70.0, 190.0), (70.0 - L, 190.0)],
+                       320.0, f"KH_Nock{tag}_CutZ", bname)
+        cmd("solid.combine", target="KontGehaeuse", tools=[bname])
+        _boss.append((216.0, nz_))
         cmd("solid.cylinder", diameter="ins_d", height=f"{INS_DEP_ + 0.3} mm",
-            base=[nx, CN_Y1_ - INS_DEP_ - 0.1, nz], axis="Y", operation="cut",
-            targets=["KontGehaeuse"], name=f"KH_NockEinsatz{i + 1}")
+            base=[216.0, CN_Y1_ - INS_DEP_ - 0.1, nz_], axis="Y", operation="cut",
+            targets=["KontGehaeuse"], name=f"KH_NockEinsatz{tag}")
+
+    # --- Wand-Ecken C (unten) und D (oben): Plattform + 45-Grad-Kegel parallel zum Eckbogen (r22)
+    for tag, nz_, ccz_ in (("C", 22.56, 36.0), ("D", 207.44, 194.0)):
+        L = 11.4
+        bname = f"Nock{tag}"
+        cmd("solid.cylinder", diameter="11.6 mm", height=f"{L} mm",
+            base=[263.44, CN_Y1_ - L, nz_], axis="Y", body_name=bname)
+        cmd("solid.cone", diameter=f"{2 * 22.0} mm", top_diameter=f"{2 * (22.0 - L)} mm",
+            height=f"{L} mm", base=[250.0, CN_Y1_ - L, ccz_], axis="Y", operation="cut",
+            targets=[bname], name=f"KH_Nock{tag}_Fase")
+        cmd("solid.combine", target="KontGehaeuse", tools=[bname])
+        _boss.append((263.44, nz_))
+        cmd("solid.cylinder", diameter="ins_d", height=f"{INS_DEP_ + 0.3} mm",
+            base=[263.44, CN_Y1_ - INS_DEP_ - 0.1, nz_], axis="Y", operation="cut",
+            targets=["KontGehaeuse"], name=f"KH_NockEinsatz{tag}")
 
     # 4) 2 Senkkopfschrauben von innen durch die Rueckwand in die Gehaeuse-Podeste
     for i, (px, pz) in enumerate(EP_PAD_):
