@@ -794,12 +794,16 @@ def _container_finish():
     cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_} mm", operation="join",
         targets=["KontGehaeuse"], name="KH_ArcWand")
 
-    # 3) 4 runde Eck-Nocken: Zylinder D14, y 52..70, ueber die ganze Tiefe 1,2 mm in die Waende
-    #    hinein (volle Anbindung; Kegel haette sich hinten von der Wand geloest)
-    _nub = [(218.8, 19.8), (218.8, 210.2), (261.67, 24.33), (261.67, 205.67)]
-    for i, (nx, nz) in enumerate(_nub):
-        cmd("solid.cylinder", diameter="14 mm", height="18 mm",
-            base=[nx, CN_Y1_ - 18.0, nz], axis="Y", operation="join", targets=["KontGehaeuse"],
+    # 3) 4 konische Eck-Nocken, zur Haelfte oder mehr in die Ecke eingeschmolzen, nie ueber aussen:
+    #    freie Seite (Eckrundung r6/r3 um (216|17) bzw. (216|213)): Kegel konzentrisch zur Ecke,
+    #    D 11,8 -> 6,2 (y 52..70): 74 % des Querschnitts stecken in der Eckwand, er fuellt die
+    #    Innen-Eckrundung r3 aus; Wandseite (r25/r22 um (250|36) bzw. (250|194)): Kegel D 11,5 -> 8,2
+    #    an den Aussenbogen geschoben (r max 24,75 < 25), ueberlappt die 3-mm-Wand 2,75 -> 1,1 mm
+    _nubdef = [((216.0, 17.0), "11.8", "6.2"), ((216.0, 213.0), "11.8", "6.2"),
+               ((263.43, 22.57), "11.5", "8.2"), ((263.43, 207.43), "11.5", "8.2")]
+    for i, ((nx, nz), dd0, dd1) in enumerate(_nubdef):
+        cmd("solid.cone", diameter=f"{dd0} mm", top_diameter=f"{dd1} mm", height="-18 mm",
+            base=[nx, CN_Y1_, nz], axis="Y", operation="join", targets=["KontGehaeuse"],
             name=f"KH_Nock{i + 1}")
         _boss.append((nx, nz))
         cmd("solid.cylinder", diameter="ins_d", height=f"{INS_DEP_ + 0.3} mm",
@@ -820,9 +824,9 @@ def _container_finish():
     T2 = 1.5
     outer = [(10.0, 11.0), (22.5, 11.0), (26.75, 15.25), (22.5, 19.5), (10.0, 19.5)]
     inner = [(11.5, 12.5), (22.5, 12.5), (25.25, 15.25), (22.5, 18.0), (11.5, 18.0)]
-    AX0_, AX1_ = 190.0, 211.0
+    AX0_, AX1_ = 190.0, 216.5
     for nm, pts, x0, dep in (("AHT_Aussen", outer, AX0_, AX1_ - AX0_),
-                             ("AHT_Innen", inner, AX0_ + T2, 22.5)):
+                             ("AHT_Innen", inner, AX0_ + T2, 26.5)):
         cmd("sketch.create", plane="YZ", offset=f"{x0} mm", name=nm + "S")
         for k in range(len(pts)):
             a, b = pts[k], pts[(k + 1) % len(pts)]

@@ -66,9 +66,9 @@ d.line([P(210, 115), P(285, 115)], fill=GRAY, width=1)
 d.text((P(116, 217)[0] + 6, P(116, 217)[1] + 20), "Luefterachse (115|115)", fill=GRAY, font=f15)
 
 # runde Eck-Nocken D14 + Einsatz D4,4
-for lb, (sx_, sz_) in zip("ABCD", [(218.8, 19.8), (218.8, 210.2), (261.67, 24.33), (261.67, 205.67)]):
+for lb, (sx_, sz_, rr_) in zip("ABCD", [(216.0, 17.0, 5.9), (216.0, 213.0, 5.9), (263.43, 22.57, 5.75), (263.43, 207.43, 5.75)]):
     c = P(sx_, sz_)
-    r = 7 * S
+    r = rr_ * S
     d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], outline=GREEN, width=2)
     rb = 2.2 * S
     d.ellipse([c[0] - rb, c[1] - rb, c[0] + rb, c[1] + rb], outline=GREEN, width=2)
@@ -86,8 +86,8 @@ for zc in (165, 155):
 d.text((P(222, 160)[0] - 90, P(222, 160)[1] - 78), "2x Kabel D6 (y=19, z=165 und 155)", fill=BLUE, font=f15)
 
 # AHT-Kasten unter dem Boden (Frontansicht: x 214..237, z 2,5..11,5)
-d.rectangle([P(190, 11)[0], P(211, 19.5)[1], P(211, 11)[0], P(190, 19.5)[1]], outline=BLACK, width=2)
-d.text((P(190, 11)[0] - 10, P(190, 11)[1] + 14), "AHT-Kasten buendig an der rechten Wand\nx 190..211, z 11..19,5 (Unterkante = Containerboden), y 10..26,75", fill=BLACK, font=f15)
+d.rectangle([P(190, 11)[0], P(216.5, 19.5)[1], P(216.5, 11)[0], P(190, 19.5)[1]], outline=BLACK, width=2)
+d.text((P(190, 11)[0] - 10, P(190, 11)[1] + 14), "AHT-Kasten x 190..216,5 (7 mm in den Container), z 11..19,5, y 10..26,75", fill=BLACK, font=f15)
 
 ext(OX, P(210, 219)[1], OX, OZ - 78)
 hdim(P(210, 219)[0], P(275, 219)[0], OZ - 78, "65")
@@ -138,16 +138,16 @@ lines = [
     ("Aussen 65 breit (x 210..275) x 208 hoch (z 11..219) x 60 tief (y 10..70) + Deckel 3 (y 70..73); Waende/Rueckwand 3.", f17, BLACK),
     ("Hoehe 208: Mund im Gehaeuse 260 x 210 (z 10..220) -> 1 mm Luft; von oben absenken, dann 5 mm nach links schieben.", f17, BLACK),
     ("Mulde: Scheibe r 115 um die Luefterachse (115|115), durchgehend y 10..70, Wand 3 folgt dem Bogen (20 mm Abstand).", f17, BLACK),
-    ("4 runde Eck-Nocken D14, Zylinder y 52..70, 1,2 mm in den Waenden (durchgehend angebunden); Einsatz D4,4x5 bei", f17, BLACK),
-    ("   A 218,8|19,8   B 218,8|210,2   C 261,7|24,3   D 261,7|205,7   (Deckelschrauben M3 Senkkopf D3,4 / D6,6)", f17, BLACK),
+    ("4 Kegel-Nocken y 52..70, halb in der Ecke: freie Seite D 11,8->6,2 konzentrisch zur Eckrundung (74 % in der Wand),", f17, BLACK),
+    ("   A 216|17   B 216|213   C 263,4|22,6   D 263,4|207,4   (Deckelschrauben M3 Senkkopf D3,4 / D6,6, Einsatz D4,4x5)", f17, BLACK),
     ("Container am Gehaeuse: 2x M3 Senkkopf durch die Rueckwand bei 242,5|19 und 242,5|211 in Podeste 65 x 14 x 5.", f17, BLACK),
     ("Gehaeuse-Podeste Luesterklemmen (20 x 30 x 5, Einsatz mittig): oben 20x30 CAD 140|200 = Raum 140|30;", f17, BLACK),
     ("   unten 30x20 (90 Grad gedreht) CAD 203|120 = Raum 77|110 (Podestkante x 218 ragt 8 mm unter den Container).", f17, BLACK),
     ("Kabel: 2x D6 in der rechten Wand bei y=19, z=165 und z=155 im Muldenbereich; grosses D11 entfallen.", f17, BLACK),
-    ("AHT-Kasten buendig an der rechten Wand, auf Hoehe der unteren Wand (nicht darunter): x 190..211, y 10..26,75, z 11..19,5,", f17, BLACK),
-    ("   Wand 1,5, Zeltprofil (10|11)-(22,5|11)-(26,75|15,25)-(22,5|19,5)-(10|19,5); Zugang Fenster in der rechten Wand (z 12,5..18);", f17, BLACK),
+    ("AHT-Kasten an der rechten Wand auf Hoehe der unteren Wand, 7 mm in den Container gefahren (Eck-Spalt zu): x 190..216,5, y 10..26,75, z 11..19,5,", f17, BLACK),
+    ("   Wand 1,5, Zeltprofil (10|11)-(22,5|11)-(26,75|15,25)-(22,5|19,5)-(10|19,5); Fenster in der rechten Wand (z 12,5..18), Innen bis x 217,5;", f17, BLACK),
     ("   Breakout 16,5 x 10,5 liegt flach (z 12,5..18); je Seite 4 Loecher D2 (Boden-/Deckelwand, 2 Dachseiten, Rueckwand, Stirnwand).", f17, BLACK),
-    ("Druck: liegend auf der Rueckwand (y=10 auf dem Bett, +y = Druckrichtung); Nocken-Unterseite (y=52) ist eine 14-mm-Bruecke zwischen den Waenden, Zelt 45 Grad.", f17, BLACK),
+    ("Druck: liegend auf der Rueckwand (y=10 auf dem Bett, +y = Druckrichtung); Nocken-Kegel 9,5 Grad Ueberhang, Zelt 45 Grad -> ohne Stuetzen.", f17, BLACK),
 ]
 for i, (t, fo, c) in enumerate(lines):
     d.text((tx, ty + i * 32), t, fill=c, font=fo)

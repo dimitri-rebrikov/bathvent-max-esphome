@@ -2633,14 +2633,15 @@
    }
   },
   {
-   "command": "solid.cylinder",
+   "command": "solid.cone",
    "params": {
-    "diameter": "14 mm",
-    "height": "18 mm",
+    "diameter": "11.8 mm",
+    "top_diameter": "6.2 mm",
+    "height": "-18 mm",
     "base": [
-     218.8,
-     52.0,
-     19.8
+     216.0,
+     70.0,
+     17.0
     ],
     "axis": "Y",
     "operation": "join",
@@ -2656,9 +2657,9 @@
     "diameter": "ins_d",
     "height": "5.3 mm",
     "base": [
-     218.8,
+     216.0,
      64.9,
-     19.8
+     17.0
     ],
     "axis": "Y",
     "operation": "cut",
@@ -2669,14 +2670,15 @@
    }
   },
   {
-   "command": "solid.cylinder",
+   "command": "solid.cone",
    "params": {
-    "diameter": "14 mm",
-    "height": "18 mm",
+    "diameter": "11.8 mm",
+    "top_diameter": "6.2 mm",
+    "height": "-18 mm",
     "base": [
-     218.8,
-     52.0,
-     210.2
+     216.0,
+     70.0,
+     213.0
     ],
     "axis": "Y",
     "operation": "join",
@@ -2692,9 +2694,9 @@
     "diameter": "ins_d",
     "height": "5.3 mm",
     "base": [
-     218.8,
+     216.0,
      64.9,
-     210.2
+     213.0
     ],
     "axis": "Y",
     "operation": "cut",
@@ -2705,14 +2707,15 @@
    }
   },
   {
-   "command": "solid.cylinder",
+   "command": "solid.cone",
    "params": {
-    "diameter": "14 mm",
-    "height": "18 mm",
+    "diameter": "11.5 mm",
+    "top_diameter": "8.2 mm",
+    "height": "-18 mm",
     "base": [
-     261.67,
-     52.0,
-     24.33
+     263.43,
+     70.0,
+     22.57
     ],
     "axis": "Y",
     "operation": "join",
@@ -2728,9 +2731,9 @@
     "diameter": "ins_d",
     "height": "5.3 mm",
     "base": [
-     261.67,
+     263.43,
      64.9,
-     24.33
+     22.57
     ],
     "axis": "Y",
     "operation": "cut",
@@ -2741,14 +2744,15 @@
    }
   },
   {
-   "command": "solid.cylinder",
+   "command": "solid.cone",
    "params": {
-    "diameter": "14 mm",
-    "height": "18 mm",
+    "diameter": "11.5 mm",
+    "top_diameter": "8.2 mm",
+    "height": "-18 mm",
     "base": [
-     261.67,
-     52.0,
-     205.67
+     263.43,
+     70.0,
+     207.43
     ],
     "axis": "Y",
     "operation": "join",
@@ -2764,9 +2768,9 @@
     "diameter": "ins_d",
     "height": "5.3 mm",
     "base": [
-     261.67,
+     263.43,
      64.9,
-     205.67
+     207.43
     ],
     "axis": "Y",
     "operation": "cut",
@@ -2941,7 +2945,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": "21.0 mm",
+    "distance": "26.5 mm",
     "operation": "join",
     "targets": [
      "KontGehaeuse"
@@ -3040,7 +3044,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": "22.5 mm",
+    "distance": "26.5 mm",
     "operation": "cut",
     "targets": [
      "KontGehaeuse"
@@ -4040,9 +4044,9 @@
     "diameter": "m3_clr",
     "height": "7.0 mm",
     "base": [
-     218.8,
+     216.0,
      68.0,
-     19.8
+     17.0
     ],
     "axis": "Y",
     "operation": "cut",
@@ -4059,9 +4063,9 @@
     "top_diameter": "3 mm",
     "height": "-2.8 mm",
     "base": [
-     218.8,
+     216.0,
      74.0,
-     19.8
+     17.0
     ],
     "axis": "Y",
     "operation": "cut",
@@ -4077,9 +4081,9 @@
     "diameter": "m3_clr",
     "height": "7.0 mm",
     "base": [
-     218.8,
+     216.0,
      68.0,
-     210.2
+     213.0
     ],
     "axis": "Y",
     "operation": "cut",
@@ -4096,9 +4100,9 @@
     "top_diameter": "3 mm",
     "height": "-2.8 mm",
     "base": [
-     218.8,
+     216.0,
      74.0,
-     210.2
+     213.0
     ],
     "axis": "Y",
     "operation": "cut",
@@ -4114,9 +4118,9 @@
     "diameter": "m3_clr",
     "height": "7.0 mm",
     "base": [
-     261.67,
+     263.43,
      68.0,
-     24.33
+     22.57
     ],
     "axis": "Y",
     "operation": "cut",
@@ -4133,9 +4137,9 @@
     "top_diameter": "3 mm",
     "height": "-2.8 mm",
     "base": [
-     261.67,
+     263.43,
      74.0,
-     24.33
+     22.57
     ],
     "axis": "Y",
     "operation": "cut",
@@ -4151,9 +4155,9 @@
     "diameter": "m3_clr",
     "height": "7.0 mm",
     "base": [
-     261.67,
+     263.43,
      68.0,
-     205.67
+     207.43
     ],
     "axis": "Y",
     "operation": "cut",
@@ -4170,9 +4174,9 @@
     "top_diameter": "3 mm",
     "height": "-2.8 mm",
     "base": [
-     261.67,
+     263.43,
      74.0,
-     205.67
+     207.43
     ],
     "axis": "Y",
     "operation": "cut",
