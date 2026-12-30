@@ -224,14 +224,14 @@ def _slot_rects():
 # + linke Wand + halbe obere/untere Wand (x >= 242.5); Schale vorne = Front (y 65..70) +
 # rechte Wand + andere Haelfte (x <= 242.5).
 CN_X0_, CN_X1_ = 210.0, 275.0
-CN_Z0_, CN_Z1_ = 5.0, 220.0          # 5 mm kuerzer als der obere Deckelrahmen (Gehaeuse-Innenkante z=225)
+CN_Z0_, CN_Z1_ = 11.0, 219.0        # Mund (260x210, z 10..220) -> 1 mm Luft oben/unten, vertikal einsetzbar
 CN_Y0_, CN_Y1_ = 10.0, 70.0
 CN_T_ = 3.0                       # Wandstaerke (duenne Waende, druckt als 7-8 Linien vertikal)
 CN_H_ = CN_Z1_ - CN_Z0_           # 215
 CN_XM_ = 242.5                     # Teilung obere/untere Wand zwischen den Schalen
 CN_XL_ = 270.0                     # linke Wand innen (Band 270..275)
 # 2 laengliche Podeste statt 3 runder: Mitte = die 2 oberen/unteren Einschraubpunkte
-EP_PAD_ = [(242.5, 13.0), (242.5, 212.0)]   # Mitte der Containerbreite (210..275), 8 mm von unten/oben
+EP_PAD_ = [(242.5, 19.0), (242.5, 211.0)]   # Mitte der Containerbreite, 8 mm von den Enden (z 11..219)
 EP_PAD_L_, EP_PAD_W_ = 65.0, 14.0   # so breit wie das Container-Gehaeuse (65)
 EP_SCR = EP_PAD_                   # Einsaetze/Loecher nur noch an diesen 2 Punkten
 # Runde Eindellung der rechten Wand: Bogen r = 95 + 20 um die Luefterachse (115,115)
@@ -245,8 +245,8 @@ CN_SHELF_Z0_ = 112.0               # Lasche der vorderen Schale (Boden der Einde
 CN_BLK_Z0_ = CN_SHELF_Z0_ + CN_T_  # 117 Block der hinteren Schale darueber
 # AHT20-Kasten: Teil der hinteren Schale, ragt nach rechts (raum) heraus, offen zum Container
 AHT_X0_, AHT_X1_ = 190.0, 210.0
-AHT_Y0_, AHT_Y1_ = 10.0, 30.5     # Zeltdach bis y=30,5
-AHT_Z0_, AHT_Z1_ = 5.0, 16.0
+AHT_Y0_, AHT_Y1_ = 10.0, 28.0     # Zeltspitze y=28 (reines Zelt)
+AHT_Z0_, AHT_Z1_ = 11.0, 47.0
 AHT_T_, AHT_HOLE_ = 2.0, 2.0
 
 EP_GRID_BOT, EP_GRID_UP = _slot_rects()
@@ -498,12 +498,24 @@ def _loop_pts(y):
 cmd("solid.fillet", edges=_loop_pts(D_), radius="r_edge_f", body="Gehaeuse",
     name="FilletFront")
 # Wandseite (y = 0) bleibt scharf: kein Fillet an der Rueckkante.
+# 2 Podeste fuer Luesterklemmen (20 x 30, laengere Kante vertikal, 5 hoch), je 1 Einsatz mittig
+KLEM_POD = ((193.0, 120.0), (100.0, 200.0))
+for i, (kx, kz) in enumerate(KLEM_POD):
+    cmd("sketch.create", plane="XZ", offset=f"{WALL_ - 0.5} mm", name=f"KlemPOD{i+1}S")
+    cmd("sketch.rectangle.rounded", p0=[kx - 10.0, -(kz + 15.0)], p1=[kx + 10.0, -(kz - 15.0)], radius="3 mm")
+    cmd("solid.extrude", distance=f"{EP_BOSS_H_ + 0.5} mm", operation="join",
+        targets=["Gehaeuse"], name=f"KlemPOD{i+1}")
+for i, (kx, kz) in enumerate(KLEM_POD):
+    cmd("solid.cylinder", diameter="ins_d", height=f"{INS_CUT_ + 0.2} mm",
+        base=[kx, EP_Y0_ - INS_CUT_, kz], axis="Y", operation="cut",
+        targets=["Gehaeuse"], name=f"KlemPODEinsatz{i+1}")
+
 # 4 Beine (20 hoch) auf der Rueckwand
 for i, (lx, lz) in enumerate(LEGS):
     cmd("solid.cylinder", diameter="leg_d", height=f"{LEG_H_ + 0.5} mm",
         base=[lx, WALL_ - 0.5, lz], axis="Y", operation="join", targets=["Gehaeuse"],
         name=f"Bein{i+1}")
-# 2 laengliche Podeste fuer den Elektronik-Container (5 hoch, 40 x 14, runde Enden)
+# 2 laengliche Podeste fuer den Elektronik-Container (5 hoch, 65 x 14, runde Enden)
 for i, (bx, bz) in enumerate(EP_PAD_):
     cmd("sketch.create", plane="XZ", offset=f"{WALL_ - 0.5} mm", name=f"ElekPodestS{i+1}")
     cmd("sketch.rectangle.rounded", p0=[bx - EP_PAD_L_ / 2.0, -(bz + EP_PAD_W_ / 2.0)],
@@ -702,36 +714,57 @@ for i, (sx, sz) in enumerate(LIDSCR):
 
 
 
+def _clip_tri(poly, tri):
+    """Sutherland-Hodgman: Polygon gegen konvexes Dreieck (CCW) klippen."""
+    out = list(poly)
+    for k in range(3):
+        a, b = tri[k], tri[(k + 1) % 3]
+        ex, ez = b[0] - a[0], b[1] - a[1]
+
+        def side(pt):
+            return ex * (pt[1] - a[1]) - ez * (pt[0] - a[0])
+        inp, out = out, []
+        if not inp:
+            break
+        for i in range(len(inp)):
+            p1, p2 = inp[i], inp[(i + 1) % len(inp)]
+            s1, s2 = side(p1), side(p2)
+            if s1 >= 0:
+                out.append(p1)
+            if (s1 > 0) != (s2 > 0):
+                t = s1 / (s1 - s2)
+                out.append((p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1])))
+    return out
+
+
 def _container_finish():
-    """Container 65 x 215 x 60 (+Deckel 3): Gehaeuse mit Mulde, 4 Eck-Vorsprunge, AHT-Zeltkasten, Deckel vorn."""
+    """Container 65 x 208 x 60 (+Deckel 3): Gehaeuse mit Mulde, 4 Eck-Nocken (45 Grad), AHT-Zelt, Deckel vorn."""
     T_ = CN_T_
     INN = _plate_profile(EP_X0_ + T_, CN_Z0_ + T_, EP_W_ - 2 * T_, CN_H_ - 2 * T_,
-                         EP_RL_ - T_, EP_RR_ - T_)              # 213..272 / 8..217, r3/r22
+                         EP_RL_ - T_, EP_RR_ - T_)              # 213..272 / 14..216, r3/r22
     _arc = lambda z: 115.0 + math.sqrt(max(0.0, DIMPLE_R_ ** 2 - (z - 115.0) ** 2))
-    # 4 Eck-Vorsprunge (Wuerfel 18), Deckelschrauben; L/B-Sonderfall: liegt ueber der AHT-Tuer (z 8..14)
-    _posts = [((213, 16, 231, 34), (219.0, 22.0)),
-              ((213, 199, 231, 217), (219.0, 211.0)),
-              ((254, 8, 272, 26), (266.0, 14.0)),
-              ((254, 199, 272, 217), (266.0, 211.0))]
-    _boss = [c for _, c in _posts]
+    # 4 Eck-Nocken: Dreieck 16 x 16 (45 Grad) an der Ecke, von y=54 bis y=70, Front y=70
+    _corners = [((213.0, 14.0), 1, 1), ((213.0, 216.0), 1, -1),
+                ((272.0, 14.0), -1, 1), ((272.0, 216.0), -1, -1)]
+    _boss = []
 
     def box_xz(x0, z0, x1, z1, y, depth, name, body, op="join"):
         cmd("sketch.create", plane="XZ", offset=f"{y} mm", name=name + "S")
         cmd("sketch.rectangle.two_point", p0=[x0, -z1], p1=[x1, -z0])
         cmd("solid.extrude", distance=f"{depth} mm", operation=op, targets=[body], name=name)
 
-    def poly_xz(pts, y, depth, name, body, op="join"):
+    def poly_xz(pts, y, depth, name, body, op="join", closed=True):
         q = []
         for pt in pts:
             if not q or math.hypot(pt[0] - q[-1][0], pt[1] - q[-1][1]) > 1e-4:
                 q.append(pt)
-        if math.hypot(q[0][0] - q[-1][0], q[0][1] - q[-1][1]) < 1e-4:
+        if closed and len(q) > 1 and math.hypot(q[0][0] - q[-1][0], q[0][1] - q[-1][1]) < 1e-4:
             q.pop()
         cmd("sketch.create", plane="XZ", offset=f"{y} mm", name=name + "S")
-        for k in range(len(q)):
+        n = len(q) if closed else len(q) - 1
+        for k in range(n):
             a, b = q[k], q[(k + 1) % len(q)]
             cmd("sketch.line", closed=False, points=[[a[0], -a[1]], [b[0], -b[1]]])
-        cmd("solid.extrude", distance=f"{depth} mm", operation=op, targets=[body], name=name)
 
     def draw_profile(segs):
         for seg in segs:
@@ -753,21 +786,58 @@ def _container_finish():
     # 2b) Muldenwand (Band 3 mm) wieder ansetzen
     cmd("sketch.create", plane="XZ", offset=f"{CN_Y0_} mm", name="KH_ArcS")
     cmd("sketch.arc.center_point", center=[FX_, -FZ_], start=[CN_X0_, -DIMPLE_Z0_], sweep=-DIMPLE_SW_)
-    cmd("sketch.line", closed=False, points=[[CN_X0_, -DIMPLE_Z1_], [CN_X0_ + T_, -DIMPLE_Z1_]])
-    cmd("sketch.arc.center_point", center=[FX_ + T_, -FZ_], start=[CN_X0_ + T_, -DIMPLE_Z1_],
+    cmd("sketch.line", closed=False, points=[[CN_X0_, -DIMPLE_Z1_], [CN_X0_ + T_ + 0.2, -DIMPLE_Z1_]])
+    cmd("sketch.arc.center_point", center=[FX_ + T_ + 0.2, -FZ_], start=[CN_X0_ + T_ + 0.2, -DIMPLE_Z1_],
         sweep=DIMPLE_SW_)
-    cmd("sketch.line", closed=False, points=[[CN_X0_ + T_, -DIMPLE_Z0_], [CN_X0_, -DIMPLE_Z0_]])
+    cmd("sketch.line", closed=False, points=[[CN_X0_ + T_ + 0.2, -DIMPLE_Z0_], [CN_X0_, -DIMPLE_Z0_]])
     cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_} mm", operation="join",
         targets=["KontGehaeuse"], name="KH_ArcWand")
 
-    # 3) 4 Eck-Vorsprunge fuer die Deckelschrauben (sauber aus der Ecke, 0,5 in die Wand, nie ueber aussen)
+    # 3) 4 Eck-Nocken fuer die Deckelschrauben: 18x18-Ecke (am Profil geklippt), Ruecken mit zwei
+    #    45-Grad-Schnitten (Druck ohne Stuetze), nie ueber die Aussenwand; Front y=70 buendig
     pts_exp = _plate_points(EP_X0_ + T_ - 0.5, CN_Z0_ + T_ - 0.5, EP_W_ - 2 * T_ + 1.0,
                             CN_H_ - 2 * T_ + 1.0, EP_RL_ - T_ + 0.5, EP_RR_ - T_ + 0.5, n=10)
-    for i, ((px0, pz0, px1, pz1), (cx, cz)) in enumerate(_posts):
-        poly = _poly_clip(pts_exp, px0, pz0, px1, pz1)
-        poly_xz(poly, CN_Y0_, CN_Y1_ - CN_Y0_, f"KH_Nock{i + 1}", "KontGehaeuse")
+    Lg = 18.0
+    _nubdef = [((213.0, 14.0), 1, 1, (217.4, 18.4)), ((213.0, 216.0), 1, -1, (217.4, 211.6)),
+               ((272.0, 14.0), -1, 1, (263.0, 23.0)), ((272.0, 216.0), -1, -1, (263.0, 207.0))]
+    for i, ((xw, zw), sx, sz, (bx_, bz_)) in enumerate(_nubdef):
+        xa, xb = sorted((xw - sx * 0.5, xw - sx * 0.5 + sx * Lg))
+        za, zb = sorted((zw - sz * 0.5, zw - sz * 0.5 + sz * Lg))
+        P = _clip_tri  # noqa (nur Doku)
+        poly = _poly_clip(pts_exp, xa, za, xb, zb)
+        q = []
+        for pt in poly:
+            if not q or math.hypot(pt[0] - q[-1][0], pt[1] - q[-1][1]) > 1e-4:
+                q.append(pt)
+        if len(q) > 1 and math.hypot(q[0][0] - q[-1][0], q[0][1] - q[-1][1]) < 1e-4:
+            q.pop()
+        cmd("sketch.create", plane="XZ", offset=f"{CN_Y1_ - 16.0} mm", name=f"KH_Nock{i + 1}S")
+        for k in range(len(q)):
+            a, b = q[k], q[(k + 1) % len(q)]
+            cmd("sketch.line", closed=False, points=[[a[0], -a[1]], [b[0], -b[1]]])
+        cmd("solid.extrude", distance="16 mm", operation="join", targets=["KontGehaeuse"],
+            name=f"KH_Nock{i + 1}")
+        # 45-Grad-Ruecken: Schnitt in x-Richtung (XY-Ebene, entlang z extrudiert)
+        ptsA = [(xw + sx * (Lg - 18.0), CN_Y1_ - 18.0), (xw + sx * 45.0, CN_Y1_ - 18.0),
+                (xw + sx * 45.0, CN_Y1_ + 2.0), (xw + sx * (Lg + 2.0), CN_Y1_ + 2.0)]
+        cmd("sketch.create", plane="XY", offset=f"{za - 1.0} mm", name=f"KH_NockA{i + 1}S")
+        for k in range(len(ptsA)):
+            a, b = ptsA[k], ptsA[(k + 1) % len(ptsA)]
+            cmd("sketch.line", closed=False, points=[[a[0], a[1]], [b[0], b[1]]])
+        cmd("solid.extrude", distance=f"{zb - za + 2.0} mm", operation="cut",
+            targets=["KontGehaeuse"], name=f"KH_NockA{i + 1}")
+        # 45-Grad-Ruecken: Schnitt in z-Richtung (YZ-Ebene: u=y, v=z, entlang x extrudiert)
+        ptsB = [(CN_Y1_ - 18.0, zw + sz * (Lg - 18.0)), (CN_Y1_ - 18.0, zw + sz * 45.0),
+                (CN_Y1_ + 2.0, zw + sz * 45.0), (CN_Y1_ + 2.0, zw + sz * (Lg + 2.0))]
+        cmd("sketch.create", plane="YZ", offset=f"{xa - 1.0} mm", name=f"KH_NockB{i + 1}S")
+        for k in range(len(ptsB)):
+            a, b = ptsB[k], ptsB[(k + 1) % len(ptsB)]
+            cmd("sketch.line", closed=False, points=[[a[0], a[1]], [b[0], b[1]]])
+        cmd("solid.extrude", distance=f"{xb - xa + 2.0} mm", operation="cut",
+            targets=["KontGehaeuse"], name=f"KH_NockB{i + 1}")
+        _boss.append((bx_, bz_))
         cmd("solid.cylinder", diameter="ins_d", height=f"{INS_DEP_ + 0.3} mm",
-            base=[cx, CN_Y1_ - INS_DEP_ - 0.1, cz], axis="Y", operation="cut",
+            base=[bx_, CN_Y1_ - INS_DEP_ - 0.1, bz_], axis="Y", operation="cut",
             targets=["KontGehaeuse"], name=f"KH_NockEinsatz{i + 1}")
 
     # 4) 2 Senkkopfschrauben von innen durch die Rueckwand in die Gehaeuse-Podeste
@@ -779,64 +849,58 @@ def _container_finish():
             height=f"{-M3_CSK_TOOL_H_ - 1.0} mm", base=[px, CN_Y0_ + T_ + 1.0, pz], axis="Y",
             operation="cut", targets=["KontGehaeuse"], name=f"KH_Senk{i + 1}")
 
-    # 5) AHT20-Kasten mit Zeltdach (45 Grad von beiden Seiten, y bis 30,5), Brett 16,5 x 10,5 flach:
-    #    Innen x 192..210, y 13..(Dach), z 8..14; vom Container durch die rechte Wand erreichbar
-    outer = [(10.0, 5.0), (25.0, 5.0), (30.5, 10.5), (25.0, 16.0), (10.0, 16.0)]
-    inner = [(12.5, 7.7), (24.0, 7.7), (26.6, 10.4), (23.3, 14.3), (12.5, 14.3)]
-    for nm, pts, x0, dep, op, tg in (("AHT_Aussen", outer, AHT_X0_, 21.0, "join", "KontGehaeuse"),
-                                     ("AHT_Innen", inner, AHT_X0_ + 2.0, 26.0, "cut", "KontGehaeuse")):
+    # 5) AHT20-Kasten = Zelt: Dreieck in (y,z), x 190..211; Spitze y=28 bei z=29; Innen 18 x 11 (z) x ~10 (y)
+    #    Brett 16,5 x 10,5 steht hochkant (z 23,75..34,25), vom Container durch die rechte Wand erreichbar
+    outer = [(10.0, 11.0), (28.0, 29.0), (10.0, 47.0)]
+    inner = [(12.7, 16.53), (25.17, 29.0), (12.7, 41.47)]
+    for nm, pts, x0, dep, op in (("AHT_Zelt", outer, AHT_X0_, 21.0, "join"),
+                                 ("AHT_Innen", inner, AHT_X0_ + 2.0, 26.0, "cut")):
         cmd("sketch.create", plane="YZ", offset=f"{x0} mm", name=nm + "S")
-        q = pts
-        for k in range(len(q)):
-            a, b = q[k], q[(k + 1) % len(q)]
+        for k in range(len(pts)):
+            a, b = pts[k], pts[(k + 1) % len(pts)]
             cmd("sketch.line", closed=False, points=[[a[0], a[1]], [b[0], b[1]]])
-        cmd("solid.extrude", distance=f"{dep} mm", operation=op, targets=[tg], name=nm)
-    # Luftloecher D2: Dach (2), Stirnwand (2), z-Waende (2+2)
-    for i, (hx, hz) in enumerate(((197.0, 10.0), (204.0, 10.0))):
-        cmd("solid.cylinder", diameter=f"{AHT_HOLE_} mm", height="22 mm",
-            base=[hx, 18.0, hz], axis="Y", operation="cut",
+        cmd("solid.extrude", distance=f"{dep} mm", operation=op, targets=["KontGehaeuse"], name=nm)
+    # Luftloecher D2: beide Dachseiten (je 2), Stirnwand (2), Boden (2)
+    for i, (hx, hz) in enumerate(((197.0, 18.0), (204.0, 18.0), (197.0, 40.0), (204.0, 40.0))):
+        cmd("solid.cylinder", diameter=f"{AHT_HOLE_} mm", height="11 mm",
+            base=[hx, 11.0, hz], axis="Y", operation="cut",
             targets=["KontGehaeuse"], name=f"AHT_LochD{i + 1}")
-    for i, (hy, hz) in enumerate(((15.0, 10.0), (20.0, 9.5))):
+    for i, (hy, hz) in enumerate(((15.0, 24.0), (16.0, 34.0))):
         cmd("solid.cylinder", diameter=f"{AHT_HOLE_} mm", height=f"{AHT_T_ + 2} mm",
             base=[AHT_X0_ - 1.0, hy, hz], axis="X", operation="cut",
             targets=["KontGehaeuse"], name=f"AHT_LochE{i + 1}")
-    for i, hx in enumerate((198.0, 205.0)):
-        cmd("solid.cylinder", diameter=f"{AHT_HOLE_} mm", height=f"{T_ + 3} mm",
-            base=[hx, 16.0, 4.0], axis="Z", operation="cut",
-            targets=["KontGehaeuse"], name=f"AHT_LochZ0{i + 1}")
-        cmd("solid.cylinder", diameter=f"{AHT_HOLE_} mm", height=f"{AHT_T_ + 2} mm",
-            base=[hx, 16.0, 13.0], axis="Z", operation="cut",
-            targets=["KontGehaeuse"], name=f"AHT_LochZ1{i + 1}")
+    for i, (hx, hz) in enumerate(((198.0, 20.0), (203.0, 38.0))):
+        cmd("solid.cylinder", diameter=f"{AHT_HOLE_} mm", height=f"{T_ + 4} mm",
+            base=[hx, CN_Y0_ - 2.0, hz], axis="Y", operation="cut",
+            targets=["KontGehaeuse"], name=f"AHT_LochB{i + 1}")
 
-    # 6) Kabelloecher: D11 oben (y 22, z 196), D6 im Muldenbereich (y 19, z 165)
-    for i, (dz_, dd, dy) in enumerate(((196.0, 11.0, 22.0), (165.0, 6.0, 19.0))):
-        cmd("solid.cylinder", diameter=f"{dd} mm", height="26 mm",
-            base=[CN_X0_ - 2.0, dy, dz_], axis="X", operation="cut",
+    # 6) Kabelloecher: zwei D6 im Muldenbereich (y=19, z=165 und z=155 = 1 cm tiefer)
+    for i, dz_ in enumerate((165.0, 155.0)):
+        cmd("solid.cylinder", diameter="6 mm", height="26 mm",
+            base=[CN_X0_ - 2.0, 19.0, dz_], axis="X", operation="cut",
             targets=["KontGehaeuse"], name=f"KH_Kabel{i + 1}")
 
     # ------------------------------------------------ Deckel VORN auf der Frontkante (y 70..73)
     def xl_out(z_):
-        if z_ < 11.0:
-            xm = (CN_X0_ + EP_RL_) - math.sqrt(max(0.0, EP_RL_ ** 2 - (11.0 - z_) ** 2))
-        elif z_ > 214.0:
-            xm = (CN_X0_ + EP_RL_) - math.sqrt(max(0.0, EP_RL_ ** 2 - (z_ - 214.0) ** 2))
+        if z_ < 17.0:
+            xm = (CN_X0_ + EP_RL_) - math.sqrt(max(0.0, EP_RL_ ** 2 - (17.0 - z_) ** 2))
+        elif z_ > 213.0:
+            xm = (CN_X0_ + EP_RL_) - math.sqrt(max(0.0, EP_RL_ ** 2 - (z_ - 213.0) ** 2))
         else:
             xm = CN_X0_
         return max(xm, _arc(z_) if abs(z_ - 115.0) < DIMPLE_HZ_ else 0.0)
 
     def xr_out(z_):
-        if z_ < 30.0:
-            return 250.0 + math.sqrt(max(0.0, 625.0 - (30.0 - z_) ** 2))
-        if z_ > 195.0:
-            return 250.0 + math.sqrt(max(0.0, 625.0 - (z_ - 195.0) ** 2))
+        if z_ < 36.0:
+            return 250.0 + math.sqrt(max(0.0, 625.0 - (36.0 - z_) ** 2))
+        if z_ > 194.0:
+            return 250.0 + math.sqrt(max(0.0, 625.0 - (z_ - 194.0) ** 2))
         return 275.0
 
     q = [(xl_out(z_), z_) for z_ in
-         [5.0, 7.0, 9.0, 11.0, 50.19, 70.0, 95.0, 115.0, 135.0, 160.0, 179.81, 190.0, 205.0, 214.0, 216.5, 218.5, 220.0]]
-    for z_ in [220.0, 218.5, 216.0, 211.0, 203.0, 195.0, 100.0, 30.0, 25.0, 18.0, 11.0, 8.0, 6.0, 5.0]:
+         [11.0, 13.0, 15.0, 17.0, 50.19, 70.0, 95.0, 115.0, 135.0, 160.0, 179.81, 190.0, 205.0, 213.0, 215.5, 217.5, 219.0]]
+    for z_ in [219.0, 217.5, 215.0, 210.0, 202.0, 194.0, 100.0, 36.0, 31.0, 24.0, 17.0, 14.0, 12.0, 11.0]:
         q.append((xr_out(z_), z_))
-    poly_xz(q, CN_Y1_, T_, "KD_Platte", None) if False else None
-    # Deckel als eigenes Teil (Body8)
     qq = [q[0]]
     for pt in q[1:]:
         if math.hypot(pt[0] - qq[-1][0], pt[1] - qq[-1][1]) > 1e-3:
