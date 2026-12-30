@@ -2633,15 +2633,14 @@
    }
   },
   {
-   "command": "solid.cone",
+   "command": "solid.cylinder",
    "params": {
     "diameter": "14 mm",
-    "top_diameter": "2 mm",
-    "height": "-18.2 mm",
+    "height": "18 mm",
     "base": [
-     219.5,
-     70.0,
-     20.5
+     218.8,
+     52.0,
+     19.8
     ],
     "axis": "Y",
     "operation": "join",
@@ -2657,9 +2656,9 @@
     "diameter": "ins_d",
     "height": "5.3 mm",
     "base": [
-     219.5,
+     218.8,
      64.9,
-     20.5
+     19.8
     ],
     "axis": "Y",
     "operation": "cut",
@@ -2670,15 +2669,14 @@
    }
   },
   {
-   "command": "solid.cone",
+   "command": "solid.cylinder",
    "params": {
     "diameter": "14 mm",
-    "top_diameter": "2 mm",
-    "height": "-18.2 mm",
+    "height": "18 mm",
     "base": [
-     219.5,
-     70.0,
-     209.5
+     218.8,
+     52.0,
+     210.2
     ],
     "axis": "Y",
     "operation": "join",
@@ -2694,9 +2692,9 @@
     "diameter": "ins_d",
     "height": "5.3 mm",
     "base": [
-     219.5,
+     218.8,
      64.9,
-     209.5
+     210.2
     ],
     "axis": "Y",
     "operation": "cut",
@@ -2707,14 +2705,13 @@
    }
   },
   {
-   "command": "solid.cone",
+   "command": "solid.cylinder",
    "params": {
     "diameter": "14 mm",
-    "top_diameter": "2 mm",
-    "height": "-18.2 mm",
+    "height": "18 mm",
     "base": [
      261.67,
-     70.0,
+     52.0,
      24.33
     ],
     "axis": "Y",
@@ -2744,14 +2741,13 @@
    }
   },
   {
-   "command": "solid.cone",
+   "command": "solid.cylinder",
    "params": {
     "diameter": "14 mm",
-    "top_diameter": "2 mm",
-    "height": "-18.2 mm",
+    "height": "18 mm",
     "base": [
      261.67,
-     70.0,
+     52.0,
      205.67
     ],
     "axis": "Y",
@@ -2858,7 +2854,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "YZ",
-    "offset": "214.0 mm",
+    "offset": "190.0 mm",
     "name": "AHT_AussenS"
    }
   },
@@ -2869,11 +2865,11 @@
     "points": [
      [
       10.0,
-      2.5
+      11.0
      ],
      [
       22.5,
-      2.5
+      11.0
      ]
     ]
    }
@@ -2885,11 +2881,11 @@
     "points": [
      [
       22.5,
-      2.5
+      11.0
      ],
      [
-      27.0,
-      7.0
+      26.75,
+      15.25
      ]
     ]
    }
@@ -2900,12 +2896,12 @@
     "closed": false,
     "points": [
      [
-      27.0,
-      7.0
+      26.75,
+      15.25
      ],
      [
       22.5,
-      11.5
+      19.5
      ]
     ]
    }
@@ -2917,11 +2913,11 @@
     "points": [
      [
       22.5,
-      11.5
+      19.5
      ],
      [
       10.0,
-      11.5
+      19.5
      ]
     ]
    }
@@ -2933,11 +2929,11 @@
     "points": [
      [
       10.0,
-      11.5
+      19.5
      ],
      [
       10.0,
-      2.5
+      11.0
      ]
     ]
    }
@@ -2945,7 +2941,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": "23.0 mm",
+    "distance": "21.0 mm",
     "operation": "join",
     "targets": [
      "KontGehaeuse"
@@ -2957,7 +2953,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "YZ",
-    "offset": "215.5 mm",
+    "offset": "191.5 mm",
     "name": "AHT_InnenS"
    }
   },
@@ -2968,11 +2964,11 @@
     "points": [
      [
       11.5,
-      4.0
+      12.5
      ],
      [
       22.5,
-      4.0
+      12.5
      ]
     ]
    }
@@ -2984,11 +2980,11 @@
     "points": [
      [
       22.5,
-      4.0
+      12.5
      ],
      [
-      25.5,
-      7.0
+      25.25,
+      15.25
      ]
     ]
    }
@@ -2999,28 +2995,12 @@
     "closed": false,
     "points": [
      [
-      25.5,
-      7.0
+      25.25,
+      15.25
      ],
      [
       22.5,
-      10.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      22.5,
-      10.0
-     ],
-     [
-      22.5,
-      15.5
+      18.0
      ]
     ]
    }
@@ -3032,11 +3012,11 @@
     "points": [
      [
       22.5,
-      15.5
+      18.0
      ],
      [
       11.5,
-      15.5
+      18.0
      ]
     ]
    }
@@ -3048,11 +3028,11 @@
     "points": [
      [
       11.5,
-      15.5
+      18.0
      ],
      [
       11.5,
-      4.0
+      12.5
      ]
     ]
    }
@@ -3060,7 +3040,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": "20.0 mm",
+    "distance": "22.5 mm",
     "operation": "cut",
     "targets": [
      "KontGehaeuse"
@@ -3072,11 +3052,47 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     194.0,
+     16.0,
+     9.5
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochZ01"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     194.0,
+     16.0,
+     17.4
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochZ11"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
     "height": "12 mm",
     "base": [
-     218.5,
-     19.0,
-     5.0
+     194.0,
+     20.0,
+     13.0
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3092,9 +3108,9 @@
     "diameter": "2.0 mm",
     "height": "12 mm",
     "base": [
-     218.5,
-     19.0,
-     8.5
+     194.0,
+     20.0,
+     17.5
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3110,27 +3126,9 @@
     "diameter": "2.0 mm",
     "height": "3.5 mm",
     "base": [
-     218.5,
-     15.0,
-     1.5
-    ],
-    "axis": "Z",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "AHT_LochB1"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "2.0 mm",
-    "height": "3.5 mm",
-    "base": [
-     218.5,
+     194.0,
      9.0,
-     6.0
+     15.25
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3144,11 +3142,47 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     199.0,
+     16.0,
+     9.5
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochZ02"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     199.0,
+     16.0,
+     17.4
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochZ12"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
     "height": "12 mm",
     "base": [
-     223.0,
-     19.0,
-     5.0
+     199.0,
+     20.0,
+     13.0
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3164,9 +3198,9 @@
     "diameter": "2.0 mm",
     "height": "12 mm",
     "base": [
-     223.0,
-     19.0,
-     8.5
+     199.0,
+     20.0,
+     17.5
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3182,27 +3216,9 @@
     "diameter": "2.0 mm",
     "height": "3.5 mm",
     "base": [
-     223.0,
-     15.0,
-     1.5
-    ],
-    "axis": "Z",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "AHT_LochB2"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "2.0 mm",
-    "height": "3.5 mm",
-    "base": [
-     223.0,
+     199.0,
      9.0,
-     6.0
+     15.25
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3216,11 +3232,47 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     204.0,
+     16.0,
+     9.5
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochZ03"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     204.0,
+     16.0,
+     17.4
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochZ13"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
     "height": "12 mm",
     "base": [
-     227.5,
-     19.0,
-     5.0
+     204.0,
+     20.0,
+     13.0
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3236,9 +3288,9 @@
     "diameter": "2.0 mm",
     "height": "12 mm",
     "base": [
-     227.5,
-     19.0,
-     8.5
+     204.0,
+     20.0,
+     17.5
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3254,27 +3306,9 @@
     "diameter": "2.0 mm",
     "height": "3.5 mm",
     "base": [
-     227.5,
-     15.0,
-     1.5
-    ],
-    "axis": "Z",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "AHT_LochB3"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "2.0 mm",
-    "height": "3.5 mm",
-    "base": [
-     227.5,
+     204.0,
      9.0,
-     6.0
+     15.25
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3288,11 +3322,47 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     208.5,
+     16.0,
+     9.5
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochZ04"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     208.5,
+     16.0,
+     17.4
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochZ14"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
     "height": "12 mm",
     "base": [
-     232.0,
-     19.0,
-     5.0
+     208.5,
+     20.0,
+     13.0
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3308,9 +3378,9 @@
     "diameter": "2.0 mm",
     "height": "12 mm",
     "base": [
-     232.0,
-     19.0,
-     8.5
+     208.5,
+     20.0,
+     17.5
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3326,27 +3396,9 @@
     "diameter": "2.0 mm",
     "height": "3.5 mm",
     "base": [
-     232.0,
-     15.0,
-     1.5
-    ],
-    "axis": "Z",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "AHT_LochB4"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "2.0 mm",
-    "height": "3.5 mm",
-    "base": [
-     232.0,
+     208.5,
      9.0,
-     6.0
+     15.25
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3362,16 +3414,16 @@
     "diameter": "2.0 mm",
     "height": "3.5 mm",
     "base": [
-     214.0,
-     14.0,
-     7.0
+     189.0,
+     13.0,
+     14.0
     ],
     "axis": "X",
     "operation": "cut",
     "targets": [
      "KontGehaeuse"
     ],
-    "name": "AHT_LochXL1"
+    "name": "AHT_LochE1"
    }
   },
   {
@@ -3380,16 +3432,16 @@
     "diameter": "2.0 mm",
     "height": "3.5 mm",
     "base": [
-     233.0,
-     14.0,
-     7.0
+     189.0,
+     13.0,
+     17.5
     ],
     "axis": "X",
     "operation": "cut",
     "targets": [
      "KontGehaeuse"
     ],
-    "name": "AHT_LochXR1"
+    "name": "AHT_LochE2"
    }
   },
   {
@@ -3398,16 +3450,16 @@
     "diameter": "2.0 mm",
     "height": "3.5 mm",
     "base": [
-     214.0,
-     17.5,
-     7.0
+     189.0,
+     20.0,
+     14.0
     ],
     "axis": "X",
     "operation": "cut",
     "targets": [
      "KontGehaeuse"
     ],
-    "name": "AHT_LochXL2"
+    "name": "AHT_LochE3"
    }
   },
   {
@@ -3416,88 +3468,16 @@
     "diameter": "2.0 mm",
     "height": "3.5 mm",
     "base": [
-     233.0,
-     17.5,
-     7.0
+     189.0,
+     20.0,
+     17.5
     ],
     "axis": "X",
     "operation": "cut",
     "targets": [
      "KontGehaeuse"
     ],
-    "name": "AHT_LochXR2"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "2.0 mm",
-    "height": "3.5 mm",
-    "base": [
-     214.0,
-     21.0,
-     7.0
-    ],
-    "axis": "X",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "AHT_LochXL3"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "2.0 mm",
-    "height": "3.5 mm",
-    "base": [
-     233.0,
-     21.0,
-     7.0
-    ],
-    "axis": "X",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "AHT_LochXR3"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "2.0 mm",
-    "height": "3.5 mm",
-    "base": [
-     214.0,
-     14.0,
-     4.5
-    ],
-    "axis": "X",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "AHT_LochXL4"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "2.0 mm",
-    "height": "3.5 mm",
-    "base": [
-     233.0,
-     14.0,
-     4.5
-    ],
-    "axis": "X",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "AHT_LochXR4"
+    "name": "AHT_LochE4"
    }
   },
   {
@@ -4060,9 +4040,9 @@
     "diameter": "m3_clr",
     "height": "7.0 mm",
     "base": [
-     219.5,
+     218.8,
      68.0,
-     20.5
+     19.8
     ],
     "axis": "Y",
     "operation": "cut",
@@ -4079,9 +4059,9 @@
     "top_diameter": "3 mm",
     "height": "-2.8 mm",
     "base": [
-     219.5,
+     218.8,
      74.0,
-     20.5
+     19.8
     ],
     "axis": "Y",
     "operation": "cut",
@@ -4097,9 +4077,9 @@
     "diameter": "m3_clr",
     "height": "7.0 mm",
     "base": [
-     219.5,
+     218.8,
      68.0,
-     209.5
+     210.2
     ],
     "axis": "Y",
     "operation": "cut",
@@ -4116,9 +4096,9 @@
     "top_diameter": "3 mm",
     "height": "-2.8 mm",
     "base": [
-     219.5,
+     218.8,
      74.0,
-     209.5
+     210.2
     ],
     "axis": "Y",
     "operation": "cut",

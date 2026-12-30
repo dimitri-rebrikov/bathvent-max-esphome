@@ -66,7 +66,7 @@ d.line([P(210, 115), P(285, 115)], fill=GRAY, width=1)
 d.text((P(116, 217)[0] + 6, P(116, 217)[1] + 20), "Luefterachse (115|115)", fill=GRAY, font=f15)
 
 # runde Eck-Nocken D14 + Einsatz D4,4
-for lb, (sx_, sz_) in zip("ABCD", [(219.5, 20.5), (219.5, 209.5), (261.67, 24.33), (261.67, 205.67)]):
+for lb, (sx_, sz_) in zip("ABCD", [(218.8, 19.8), (218.8, 210.2), (261.67, 24.33), (261.67, 205.67)]):
     c = P(sx_, sz_)
     r = 7 * S
     d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], outline=GREEN, width=2)
@@ -86,9 +86,8 @@ for zc in (165, 155):
 d.text((P(222, 160)[0] - 90, P(222, 160)[1] - 78), "2x Kabel D6 (y=19, z=165 und 155)", fill=BLUE, font=f15)
 
 # AHT-Kasten unter dem Boden (Frontansicht: x 214..237, z 2,5..11,5)
-d.rectangle([P(214, 2.5)[0], P(237, 11.5)[1], P(237, 2.5)[0], P(214, 2.5)[1]], outline=BLACK, width=2)
-d.line([P(214, 7.0)[0], P(237, 7.0)[1]] if False else [P(214, 7.0), P(237, 7.0)], fill=GRAY, width=1)
-d.text((P(238, 7)[0] + 6, P(238, 7)[1] - 10), "AHT-Kasten flach unter dem Boden\nx 214..237, z 2,5..11,5, y 10..27", fill=BLACK, font=f15)
+d.rectangle([P(190, 11)[0], P(211, 19.5)[1], P(211, 11)[0], P(190, 19.5)[1]], outline=BLACK, width=2)
+d.text((P(190, 11)[0] - 10, P(190, 11)[1] + 14), "AHT-Kasten buendig an der rechten Wand\nx 190..211, z 11..19,5 (Unterkante = Containerboden), y 10..26,75", fill=BLACK, font=f15)
 
 ext(OX, P(210, 219)[1], OX, OZ - 78)
 hdim(P(210, 219)[0], P(275, 219)[0], OZ - 78, "65")
@@ -108,14 +107,14 @@ d.line([Q(10, 11), Q(10, 219), Q(70, 219), Q(70, 73), Q(73, 73), Q(73, 11), Q(10
 d.line([Q(70, 11), Q(70, 219)], fill=RED, width=2)
 d.text((Q(71.2, 205)[0], Q(71.2, 205)[1] + 10), "Deckel\n3 dick", fill=RED, font=f15)
 # AHT-Kasten (Zeltprofil in y,z) unter dem Boden
-outer = [(10, 2.5), (22.5, 2.5), (27.0, 7.0), (22.5, 11.5), (10, 11.5)]
-inner = [(11.5, 4.0), (22.5, 4.0), (25.5, 7.0), (22.5, 10.0), (22.5, 15.5), (11.5, 15.5)]
+outer = [(10, 11.0), (22.5, 11.0), (26.75, 15.25), (22.5, 19.5), (10, 19.5)]
+inner = [(11.5, 12.5), (22.5, 12.5), (25.25, 15.25), (22.5, 18.0), (11.5, 18.0)]
 d.line([Q(y, z) for y, z in outer + [outer[0]]], fill=BLACK, width=3)
 d.line([Q(y, z) for y, z in inner + [inner[0]]], fill=GREEN, width=2)
-d.text((Q(28.5, 6)[0] + 10, Q(28.5, 6)[1] - 6), "AHT-Kasten: Zelt, Wand 1,5\nSpitze y=27 bei z=7", fill=GREEN, font=f15)
+d.text((Q(27.5, 15.25)[0] + 10, Q(27.5, 15.25)[1] - 8), "AHT-Kasten: Zelt, Wand 1,5\nSpitze y=26,75 bei z=15,25", fill=GREEN, font=f15)
 hdim(Q(10, 219)[0], Q(70, 219)[0], OZ2 - 78, "Tiefe 60 (y 10..70)")
 vdim(OX2 - 45, OZ2, Q(10, 11)[1], "208")
-vdim(OX2 - 75, Q(10, 11)[1], Q(10, 2.5)[1], "8,5")
+vdim(OX2 - 75, Q(10, 19.5)[1], Q(10, 11)[1], "8,5")
 hdim(Q(70, 11)[0], Q(73, 11)[0], Q(70, 11)[1] + 95, "3", col=RED)
 d.text((OX2 - 30, OZ2 - 150), "SEITENANSICHT (y Tiefe, z Hoehe)", fill=BLACK, font=fb20)
 
@@ -139,16 +138,16 @@ lines = [
     ("Aussen 65 breit (x 210..275) x 208 hoch (z 11..219) x 60 tief (y 10..70) + Deckel 3 (y 70..73); Waende/Rueckwand 3.", f17, BLACK),
     ("Hoehe 208: Mund im Gehaeuse 260 x 210 (z 10..220) -> 1 mm Luft; von oben absenken, dann 5 mm nach links schieben.", f17, BLACK),
     ("Mulde: Scheibe r 115 um die Luefterachse (115|115), durchgehend y 10..70, Wand 3 folgt dem Bogen (20 mm Abstand).", f17, BLACK),
-    ("4 runde Eck-Nocken D14 (Kegel auf D2 nach hinten, y 54..70), Front y=70 buendig; Einsatz D4,4x5 bei", f17, BLACK),
-    ("   A 219,5|20,5   B 219,5|209,5   C 261,7|24,3   D 261,7|205,7   (Deckelschrauben M3 Senkkopf D3,4 / D6,6)", f17, BLACK),
+    ("4 runde Eck-Nocken D14, Zylinder y 52..70, 1,2 mm in den Waenden (durchgehend angebunden); Einsatz D4,4x5 bei", f17, BLACK),
+    ("   A 218,8|19,8   B 218,8|210,2   C 261,7|24,3   D 261,7|205,7   (Deckelschrauben M3 Senkkopf D3,4 / D6,6)", f17, BLACK),
     ("Container am Gehaeuse: 2x M3 Senkkopf durch die Rueckwand bei 242,5|19 und 242,5|211 in Podeste 65 x 14 x 5.", f17, BLACK),
     ("Gehaeuse-Podeste Luesterklemmen (20 x 30 x 5, Einsatz mittig): oben 20x30 CAD 140|200 = Raum 140|30;", f17, BLACK),
     ("   unten 30x20 (90 Grad gedreht) CAD 203|120 = Raum 77|110 (Podestkante x 218 ragt 8 mm unter den Container).", f17, BLACK),
     ("Kabel: 2x D6 in der rechten Wand bei y=19, z=165 und z=155 im Muldenbereich; grosses D11 entfallen.", f17, BLACK),
-    ("AHT-Kasten jetzt UNTER dem Container (kein Kreuz-Konflikt): x 214..237, y 10..27, z 2,5..11,5, Wand 1,5, Zeltprofil", f17, BLACK),
-    ("   (10|2,5)-(22,5|2,5)-(27|7)-(22,5|11,5)-(10|11,5); Zugang vom Container durch Fenster im Boden (x 215,5..235,5, y 11,5..22,5);", f17, BLACK),
-    ("   Breakout 16,5 x 10,5 liegt flach (z 4..10); je Seite 4 Loecher D2 (2 Dachseiten, Boden, Rueckwand, beide Stirnwaende).", f17, BLACK),
-    ("Druck: liegend auf der Rueckwand (y=10 auf dem Bett, +y = Druckrichtung): Nocken-Kegel und Zelt 45 Grad -> keine Stuetzen.", f17, BLACK),
+    ("AHT-Kasten buendig an der rechten Wand, auf Hoehe der unteren Wand (nicht darunter): x 190..211, y 10..26,75, z 11..19,5,", f17, BLACK),
+    ("   Wand 1,5, Zeltprofil (10|11)-(22,5|11)-(26,75|15,25)-(22,5|19,5)-(10|19,5); Zugang Fenster in der rechten Wand (z 12,5..18);", f17, BLACK),
+    ("   Breakout 16,5 x 10,5 liegt flach (z 12,5..18); je Seite 4 Loecher D2 (Boden-/Deckelwand, 2 Dachseiten, Rueckwand, Stirnwand).", f17, BLACK),
+    ("Druck: liegend auf der Rueckwand (y=10 auf dem Bett, +y = Druckrichtung); Nocken-Unterseite (y=52) ist eine 14-mm-Bruecke zwischen den Waenden, Zelt 45 Grad.", f17, BLACK),
 ]
 for i, (t, fo, c) in enumerate(lines):
     d.text((tx, ty + i * 32), t, fill=c, font=fo)
