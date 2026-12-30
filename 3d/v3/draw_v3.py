@@ -140,7 +140,7 @@ lines = [
     ("Mulde: Scheibe r 115 um die Luefterachse (115|115), durchgehend y 10..70, Wand 3 folgt dem Bogen (20 mm Abstand).", f17, BLACK),
     ("4 Kegel-Nocken, echte Kegel bis auf 0 (Spitze bei y 56), ohne Stuetze druckbar (Ueberhang 23 Grad),", f17, BLACK),
     ("   freie Ecke D 11,8, 14 tief; Wand-Ecke D 11,7, 14 tief (r max 24,9 < 25); Spitze jeweils IM Material verankert", f17, BLACK),
-    ("   Anker: freie Ecke Fuellung D 6,4 (Innenecke 90 Grad), Wand-Ecke Saeule D 7,0; A 216|17  B 216|213  C 263,4|22,6  D 263,4|207,4", f17, BLACK),
+    ("   Ecke: frei mit D 6,4 gefuellt (Innenecke 90 Grad), Wand-Ecke innen r 18,8 statt 22 (6,2 mm dick); A 216|17  B 216|213  C 263,4|22,6  D 263,4|207,4", f17, BLACK),
     ("Container am Gehaeuse: 2x M3 Senkkopf durch die Rueckwand bei 242,5|19 und 242,5|211 in Podeste 65 x 14 x 5.", f17, BLACK),
     ("Gehaeuse-Podeste Luesterklemmen (20 x 30 x 5, Einsatz mittig): oben 20x30 CAD 140|200 = Raum 140|30;", f17, BLACK),
     ("   unten 30x20 (90 Grad gedreht) CAD 203|120 = Raum 77|110 (Podestkante x 218 ragt 8 mm unter den Container).", f17, BLACK),

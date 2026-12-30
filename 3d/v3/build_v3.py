@@ -794,14 +794,24 @@ def _container_finish():
     cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_} mm", operation="join",
         targets=["KontGehaeuse"], name="KH_ArcWand")
 
-    # 2c) Ecken-Anker: damit die Kegelspitzen IM Material enden (nicht in der Luft haengen)
-    #     freie Ecken: Eckrundung r3 mit Zylinder D 6,4 fuellen (Innenecke 90 Grad, 1,7 cm3 je Ecke);
-    #     Wand-Ecken: kleine Saeule D 7,0 um die Kegelachse (263,44|22,56) bzw. (263,44|207,44)
-    for i, (ccx, ccz, dd) in enumerate(((216.0, 17.0, 6.4), (216.0, 213.0, 6.4),
-                                        (263.44, 22.56, 7.0), (263.44, 207.44, 7.0))):
-        cmd("solid.cylinder", diameter=f"{dd} mm", height=f"{CN_Y1_ - CN_Y0_} mm",
+    # 2c) Ecken fuellen (keine Saeulen!): damit die Kegelspitzen IM Eckmaterial enden
+    #     freie Ecken: Eckrundung r3 mit D 6,4 fuellen -> Innenecke 90 Grad, 1,7 cm3 je Ecke
+    #     Wand-Ecken: Ringsektor r 18,8..22,2 um (250|36) bzw. (250|194) -> Eckbogen innen 6,2 mm dick
+    for i, (ccx, ccz) in enumerate(((216.0, 17.0), (216.0, 213.0))):
+        cmd("solid.cylinder", diameter="6.4 mm", height=f"{CN_Y1_ - CN_Y0_} mm",
             base=[ccx, CN_Y0_, ccz], axis="Y", operation="join", targets=["KontGehaeuse"],
-            name=f"KH_EckAnker{i + 1}")
+            name=f"KH_EckFill{i + 1}")
+    for i, (ccx, ccz, a0, a1) in enumerate(((250.0, 36.0, -90.0, 0.0), (250.0, 194.0, 0.0, 90.0))):
+        pts = []
+        for k in range(25):
+            a = math.radians(a0 + (a1 - a0) * k / 24.0)
+            pts.append((ccx + 22.2 * math.cos(a), ccz + 22.2 * math.sin(a)))
+        for k in range(25):
+            a = math.radians(a1 + (a0 - a1) * k / 24.0)
+            pts.append((ccx + 18.8 * math.cos(a), ccz + 18.8 * math.sin(a)))
+        poly_xz(pts, CN_Y0_, CN_Y1_ - CN_Y0_, f"KH_EckRing{i + 1}", "KontGehaeuse", op="join")
+        cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_} mm", operation="join",
+            targets=["KontGehaeuse"], name=f"KH_EckRing{i + 1}")
 
     # 3) 4 spitze Kegel bis 0, Spitze im Eckmaterial verankert (kein Freihaenger, kein Balkon),
     #    ohne Stuetze druckbar, so klein wie moeglich; Ueberhang 23 Grad:
