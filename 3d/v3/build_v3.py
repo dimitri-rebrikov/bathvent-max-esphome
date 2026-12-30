@@ -794,13 +794,28 @@ def _container_finish():
     cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_} mm", operation="join",
         targets=["KontGehaeuse"], name="KH_ArcWand")
 
-    # 3) 4 konische Eck-Nocken, zur Haelfte oder mehr in die Ecke eingeschmolzen, nie ueber aussen:
-    #    freie Seite (Eckrundung r6/r3 um (216|17) bzw. (216|213)): Kegel konzentrisch zur Ecke,
-    #    D 11,8 -> 6,2 (y 52..70): 74 % des Querschnitts stecken in der Eckwand, er fuellt die
-    #    Innen-Eckrundung r3 aus; Wandseite (r25/r22 um (250|36) bzw. (250|194)): Kegel D 11,5 -> 8,2
-    #    an den Aussenbogen geschoben (r max 24,75 < 25), ueberlappt die 3-mm-Wand 2,75 -> 1,1 mm
+    # 2c) Rechte Ecken wandseitig verstaerken (Kegel soll dort zur Haelfte im Material sitzen):
+    #     Ringsektor r 18,5..22,2 um (250|36) bzw. (250|194) auf die 3-mm-Wand -> 6,5-mm-Ecke
+    for i, (ccx, ccz, a0, a1) in enumerate(((250.0, 36.0, -90.0, 0.0), (250.0, 194.0, 0.0, 90.0))):
+        pts = []
+        for k in range(25):
+            a = math.radians(a0 + (a1 - a0) * k / 24.0)
+            pts.append((ccx + 22.2 * math.cos(a), ccz + 22.2 * math.sin(a)))
+        for k in range(25):
+            a = math.radians(a1 + (a0 - a1) * k / 24.0)
+            pts.append((ccx + 18.5 * math.cos(a), ccz + 18.5 * math.sin(a)))
+        poly_xz(pts, CN_Y0_, CN_Y1_ - CN_Y0_, f"KH_EckFill{i + 1}", "KontGehaeuse", op="join")
+        cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_} mm", operation="join",
+            targets=["KontGehaeuse"], name=f"KH_EckFill{i + 1}")
+
+    # 3) 4 Kegel-Nocken, zur Haelfte oder mehr in der Ecke, nie ueber die Aussenkontur:
+    #    freie Ecke (Rundung r6/r3 um (216|17) bzw. (216|213)): Kegel konzentrisch, D 11,8 -> 6,2,
+    #    74 % des Grundkreises stecken im Eckmaterial, er fuellt die Innenrundung r3 aus.
+    #    Wand-Ecke (aussen r25 um (250|36) bzw. (250|194), Ecke durch Ringsektor auf 6,5 mm verstaerkt):
+    #    Kegel D 11 -> 3, Achse 19,4 mm vom Bogenmittelpunkt auf der Diagonale (r 13,9..24,9),
+    #    60 % des Grundkreises im Eckmaterial, ueber die ganze Tiefe angebunden.
     _nubdef = [((216.0, 17.0), "11.8", "6.2"), ((216.0, 213.0), "11.8", "6.2"),
-               ((263.43, 22.57), "11.5", "8.2"), ((263.43, 207.43), "11.5", "8.2")]
+               ((263.72, 22.28), "11", "3"), ((263.72, 207.72), "11", "3")]
     for i, ((nx, nz), dd0, dd1) in enumerate(_nubdef):
         cmd("solid.cone", diameter=f"{dd0} mm", top_diameter=f"{dd1} mm", height="-18 mm",
             base=[nx, CN_Y1_, nz], axis="Y", operation="join", targets=["KontGehaeuse"],
