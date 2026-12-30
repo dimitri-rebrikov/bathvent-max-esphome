@@ -24,6 +24,10 @@ from collections import Counter
 
 C = []
 
+
+def linspace(a, b, n):
+    return [a + (b - a) * k / (n - 1) for k in range(n)]
+
 # ---------------------------------------------------------------- Konstanten
 IW_, IH_ = 280.0, 230.0           # Innenraum
 WALL_ = 5.0                       # Wandstaerke
@@ -697,18 +701,11 @@ for i, (sx, sz) in enumerate(LIDSCR):
 
 
 def _container_finish():
-    """Container: ein Gehaeuse (unten offen? nein: oben offen) + Deckel oben mit 4 Schrauben."""
-    CN_ZTOP_ = CN_Z1_ - CN_T_          # 220: Oberkante des Gehaeuses, Deckel 220..225
-    PIL_ = 12.0                         # Eckpfeiler 12 x 12
-    _pil = []
-    for _px in (CN_X0_ + CN_T_, CN_X1_ - CN_T_ - PIL_):
-        for _py in (CN_Y0_ + CN_T_, CN_Y1_ - CN_T_ - PIL_):
-            _pil.append((_px, _py))
-
-    def box_xy(x0, y0, x1, y1, z, depth, name, body):
-        cmd("sketch.create", plane="XY", offset=f"{z} mm", name=name + "S")
-        cmd("sketch.rectangle.two_point", p0=[x0, y0], p1=[x1, y1])
-        cmd("solid.extrude", distance=f"{depth} mm", operation="join", targets=[body], name=name)
+    """Container: Gehaeuse (Rueckwand + 4 Waende + Boden, Mulde zur Luefterseite) + Deckel VORNE (4 Schrauben)."""
+    CN_ZTOP_ = CN_Z1_
+    _boss = [(220.0, 15.0), (220.0, 217.0), (258.0, 15.0), (258.0, 217.0)]   # z_CAD = 15 unten, 217 oben
+    _arc = lambda z: 115.0 + math.sqrt(max(0.0, DIMPLE_R_ ** 2 - (z - 115.0) ** 2))
+    _xwi = lambda z: max(CN_X0_ + CN_T_, _arc(z) + CN_T_)     # Innenflaeche der Muldenwand
 
     def box_xz(x0, z0, x1, z1, y, depth, name, body):
         cmd("sketch.create", plane="XZ", offset=f"{y} mm", name=name + "S")
@@ -724,16 +721,40 @@ def _container_finish():
                 cmd("sketch.arc.center_point", center=[cx, -cz], start=[sx, -sz], sweep=-sw)
 
     # ------------------------------------------------ KontGehaeuse
-    # 1) Innenraum aushoehlen (alle 4 Waende bleiben: Rueck, links, rechts, vorn + Boden z 5..10)
+    # 1) Innenraum aushoehlen
     cmd("sketch.create", plane="XZ", offset=f"{CN_Y0_ + CN_T_} mm", name="KH_InnenS")
-    draw_profile(_plate_profile(EP_X0_ + 5.0, EP_Z0_ + 5.0, EP_W_ - 10.0, EP_H_ - 10.0,
-                                3.5, EP_RR_ - 5.0))   # freie Ecken r3,5 statt r1 (Netz)
+    draw_profile(EP_UP_INNER)
     cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_ - CN_T_} mm", operation="cut",
         targets=["KontGehaeuse"], name="KH_Innen")
-    # 2) oben oeffnen: alles ueber CN_ZTOP_ (220) weg
-    cmd("sketch.create", plane="XY", offset=f"{CN_ZTOP_} mm", name="KH_ObenS")
-    cmd("sketch.rectangle.two_point", p0=[CN_X0_ - 10.0, CN_Y0_ - 5.0], p1=[CN_X1_ + 10.0, CN_Y1_ + 5.0])
-    cmd("solid.extrude", distance="12 mm", operation="cut", targets=["KontGehaeuse"], name="KH_Oben")
+    # 2) Mulde fuer den Luefter: Scheibe r115 um die Luefterachse (115|115) abziehen (y 14..71)
+    cmd("solid.cylinder", diameter=f"{2 * DIMPLE_R_} mm", height="57 mm",
+        base=[FX_, 14.0, FZ_], axis="Y", operation="cut", targets=["KontGehaeuse"], name="KH_Mulde")
+    # 2b) Muldenwand (Band 5 mm, Bogen r115 aussen / r115 um (120|115) innen) wieder ansetzen
+    cmd("sketch.create", plane="XZ", offset=f"{CN_Y0_ + CN_T_} mm", name="KH_ArcS")
+    cmd("sketch.arc.center_point", center=[FX_, -FZ_], start=[CN_X0_, -DIMPLE_Z0_], sweep=-DIMPLE_SW_)
+    cmd("sketch.line", closed=False, points=[[CN_X0_, -DIMPLE_Z1_], [CN_X0_ + CN_T_, -DIMPLE_Z1_]])
+    cmd("sketch.arc.center_point", center=[FX_ + CN_T_, -FZ_], start=[CN_X0_ + CN_T_, -DIMPLE_Z1_],
+        sweep=DIMPLE_SW_)
+    cmd("sketch.line", closed=False, points=[[CN_X0_ + CN_T_, -DIMPLE_Z0_], [CN_X0_, -DIMPLE_Z0_]])
+    cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_ - CN_T_} mm", operation="join",
+        targets=["KontGehaeuse"], name="KH_ArcWand")
+
+    # 3) 4 Bossen fuer die Deckelschrauben (vorn, an den Ecken) + Einsatzbohrungen von vorn
+    for i, (cx, cz) in enumerate(_boss):
+        cmd("solid.cylinder", diameter="15 mm", height="15 mm", base=[cx, 50.0, cz],
+            axis="Y", operation="join", targets=["KontGehaeuse"], name=f"KH_Boss{i + 1}")
+        cmd("solid.cylinder", diameter="ins_d", height=f"{INS_DEP_ + 0.4} mm",
+            base=[cx, CN_Y1_ - CN_T_ - INS_DEP_, cz], axis="Y", operation="cut",
+            targets=["KontGehaeuse"], name=f"KH_BossEinsatz{i + 1}")
+
+    # 4) 2 Senkkopfschrauben von innen durch die Rueckwand in die Gehaeuse-Podeste
+    for i, (px, pz) in enumerate(EP_PAD_):
+        cmd("solid.cylinder", diameter="m3_clr", height=f"{CN_T_ + 4} mm",
+            base=[px, CN_Y0_ - 2.0, pz], axis="Y", operation="cut",
+            targets=["KontGehaeuse"], name=f"KH_Loch{i + 1}")
+        cmd("solid.cone", diameter=f"{M3_CSK_D_} mm", top_diameter="3 mm",
+            height=f"{-M3_CSK_TOOL_H_} mm", base=[px, CN_Y0_ + CN_T_, pz], axis="Y",
+            operation="cut", targets=["KontGehaeuse"], name=f"KH_Senk{i + 1}")
 
     # 5) AHT20-Kasten (ragt nach rechts/raum heraus, offen zum Container = x 210)
     box_xz(AHT_X0_, AHT_Z0_, AHT_X1_ + 1.0, AHT_Z1_, AHT_Y0_, AHT_Y1_ - AHT_Y0_, "AHT_Aussen",
@@ -762,44 +783,47 @@ def _container_finish():
             base=[hx, AHT_Y0_ - 2.0, hz], axis="Y", operation="cut",
             targets=["KontGehaeuse"], name=f"AHT_LochB{i + 1}")
 
-    # 3) 4 Bossen oben innen (fuer die Deckelschrauben) + Einsatzbohrungen von oben
-    #    freie Seite: an der rechten Wand (x=215); Wandseite: in der Ecke (profilbedingt)
-    _boss = [(219.5, 20.5), (219.5, 49.5), (257.0, 20.5), (257.0, 49.5)]
-    for i, (cx, cy) in enumerate(_boss):
-        cmd("solid.cylinder", diameter="15 mm", height="20 mm", base=[cx, cy, CN_ZTOP_ - 20.0],
-            axis="Z", operation="join", targets=["KontGehaeuse"], name=f"KH_Boss{i + 1}")
-        cmd("solid.cylinder", diameter="ins_d", height=f"{INS_DEP_ + 0.4} mm",
-            base=[cx, cy, CN_ZTOP_ - INS_DEP_ - 0.2], axis="Z", operation="cut",
-            targets=["KontGehaeuse"], name=f"KH_BossEinsatz{i + 1}")
-
-    # 4) 2 Senkkopfschrauben von innen durch die Rueckwand in die Gehaeuse-Podeste
-    for i, (px, pz) in enumerate(EP_PAD_):
-        cmd("solid.cylinder", diameter="m3_clr", height=f"{CN_T_ + 4} mm",
-            base=[px, CN_Y0_ - 2.0, pz], axis="Y", operation="cut",
-            targets=["KontGehaeuse"], name=f"KH_Loch{i + 1}")
-        cmd("solid.cone", diameter=f"{M3_CSK_D_} mm", top_diameter="3 mm",
-            height=f"{-M3_CSK_TOOL_H_} mm", base=[px, CN_Y0_ + CN_T_, pz], axis="Y",
-            operation="cut", targets=["KontGehaeuse"], name=f"KH_Senk{i + 1}")
-
     # 6) Kabel-Kerben an der Hinterkante der rechten Wand, oben (z 211 / 195): D11 + D6
     for i, (dz_, dd) in enumerate(((211.0, 11.0), (195.0, 6.0))):
         cmd("solid.cylinder", diameter=f"{dd} mm", height=f"{CN_T_ + 4} mm",
             base=[CN_X0_ - 2.0, CN_Y0_ + CN_T_, dz_], axis="X", operation="cut",
             targets=["KontGehaeuse"], name=f"KH_Kabel{i + 1}")
 
-    # ------------------------------------------------ Deckel oben (z 220..225), 4 Schrauben
-    # Rechteck x 210..265, y 10..70 (bei z=220 endet das Profil bei x=265; passt ins Gehaeuse)
-    cmd("sketch.create", plane="XY", offset=f"{CN_ZTOP_} mm", name="KD_PlatteS")
-    cmd("sketch.rectangle.two_point", p0=[CN_X0_, CN_Y0_], p1=[265.0, CN_Y1_])
+    # ------------------------------------------------ Deckel VORN (y 65..70), 4 Schrauben
+    # Umriss = Oeffnung: links die Mulden-Innenflaeche (sonst x=215), rechts Innenkontur (r20-Ecken)
+    pts = []
+    # linke Kante (Mulde) aufsteigend
+    pts.append((_xwi(10.0), 10.0))
+    for z_ in linspace(50.2, 179.8, 24):
+        pts.append((_xwi(z_), z_))
+    pts.append((_xwi(220.0), 220.0))
+    # rechte Kante (Innenkontur) absteigend: Ecke oben (r20 um 250|200), gerade, Ecke unten (r20 um 250|30)
+    for k in range(5):
+        z_ = 220.0 - (20.0 - 20.0 * math.cos(math.radians(90.0 * k / 4.0)))
+        pts.append((250.0 + math.sqrt(max(0.0, 400.0 - (z_ - 200.0) ** 2)), z_))
+    pts.append((270.0, 200.0))
+    pts.append((270.0, 30.0))
+    for k in range(1, 5):
+        z_ = 30.0 - (20.0 - 20.0 * math.cos(math.radians(90.0 * k / 4.0)))
+        pts.append((250.0 + math.sqrt(max(0.0, 400.0 - (30.0 - z_) ** 2)), z_))
+    cmd("sketch.create", plane="XZ", offset=f"{CN_Y1_ - CN_T_} mm", name="KD_PlatteS")
+    q = [pts[0]]
+    for pt in pts[1:]:
+        if math.hypot(pt[0] - q[-1][0], pt[1] - q[-1][1]) > 1e-3:
+            q.append(pt)
+    for k in range(len(q)):
+        a, b = q[k], q[(k + 1) % len(q)]
+        cmd("sketch.line", closed=False, points=[[a[0], -a[1]], [b[0], -b[1]]])
     cmd("solid.extrude", distance=f"{CN_T_} mm", name="KD_Platte")
     cmd("body.rename", body="Body8", name="KontDeckel")
-    for i, (cx, cy) in enumerate(_boss):
+    for i, (cx, cz) in enumerate(_boss):
         cmd("solid.cylinder", diameter="m3_clr", height=f"{CN_T_ + 4} mm",
-            base=[cx, cy, CN_ZTOP_ - 2.0], axis="Z", operation="cut",
+            base=[cx, CN_Y1_ - CN_T_ - 2.0, cz], axis="Y", operation="cut",
             targets=["KontDeckel"], name=f"KD_Loch{i + 1}")
         cmd("solid.cone", diameter=f"{M3_CSK_D_} mm", top_diameter="3 mm",
-            height=f"{-M3_CSK_TOOL_H_} mm", base=[cx, cy, CN_Z1_], axis="Z",
+            height=f"{-M3_CSK_TOOL_H_} mm", base=[cx, CN_Y1_, cz], axis="Y",
             operation="cut", targets=["KontDeckel"], name=f"KD_Senk{i + 1}")
+
 
 _container_finish()
 
