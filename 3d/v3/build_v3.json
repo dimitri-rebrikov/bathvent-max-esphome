@@ -683,108 +683,6 @@
    }
   },
   {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XZ",
-    "offset": "4.5 mm",
-    "name": "KlemPOD1S"
-   }
-  },
-  {
-   "command": "sketch.rectangle.rounded",
-   "params": {
-    "p0": [
-     183.0,
-     -135.0
-    ],
-    "p1": [
-     203.0,
-     -105.0
-    ],
-    "radius": "3 mm"
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "5.5 mm",
-    "operation": "join",
-    "targets": [
-     "Gehaeuse"
-    ],
-    "name": "KlemPOD1"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XZ",
-    "offset": "4.5 mm",
-    "name": "KlemPOD2S"
-   }
-  },
-  {
-   "command": "sketch.rectangle.rounded",
-   "params": {
-    "p0": [
-     90.0,
-     -215.0
-    ],
-    "p1": [
-     110.0,
-     -185.0
-    ],
-    "radius": "3 mm"
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "5.5 mm",
-    "operation": "join",
-    "targets": [
-     "Gehaeuse"
-    ],
-    "name": "KlemPOD2"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "ins_d",
-    "height": "5.4 mm",
-    "base": [
-     193.0,
-     4.8,
-     120.0
-    ],
-    "axis": "Y",
-    "operation": "cut",
-    "targets": [
-     "Gehaeuse"
-    ],
-    "name": "KlemPODEinsatz1"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "ins_d",
-    "height": "5.4 mm",
-    "base": [
-     100.0,
-     4.8,
-     200.0
-    ],
-    "axis": "Y",
-    "operation": "cut",
-    "targets": [
-     "Gehaeuse"
-    ],
-    "name": "KlemPODEinsatz2"
-   }
-  },
-  {
    "command": "solid.cylinder",
    "params": {
     "diameter": "leg_d",
@@ -854,6 +752,108 @@
      "Gehaeuse"
     ],
     "name": "Bein4"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "4.5 mm",
+    "name": "KlemPOD1S"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     130.0,
+     -215.0
+    ],
+    "p1": [
+     150.0,
+     -185.0
+    ],
+    "radius": "3 mm"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "5.5 mm",
+    "operation": "join",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "KlemPOD1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "4.5 mm",
+    "name": "KlemPOD2S"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     188.0,
+     -130.0
+    ],
+    "p1": [
+     218.0,
+     -110.0
+    ],
+    "radius": "3 mm"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "5.5 mm",
+    "operation": "join",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "KlemPOD2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.4 mm",
+    "base": [
+     140.0,
+     4.8,
+     200.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "KlemPODEinsatz1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.4 mm",
+    "base": [
+     203.0,
+     4.8,
+     120.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "KlemPODEinsatz2"
    }
   },
   {
@@ -2633,305 +2633,17 @@
    }
   },
   {
-   "command": "sketch.create",
+   "command": "solid.cone",
    "params": {
-    "plane": "XZ",
-    "offset": "54.0 mm",
-    "name": "KH_Nock1S"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      216.0,
-      -13.5
-     ],
-     [
-      219.4,
-      -13.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      219.4,
-      -13.5
-     ],
-     [
-      222.8,
-      -13.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      222.8,
-      -13.5
-     ],
-     [
-      226.2,
-      -13.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      226.2,
-      -13.5
-     ],
-     [
-      229.6,
-      -13.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      229.6,
-      -13.5
-     ],
-     [
-      230.5,
-      -13.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      230.5,
-      -13.5
-     ],
-     [
-      230.5,
-      -31.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      230.5,
-      -31.5
-     ],
-     [
-      212.5,
-      -31.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      212.5,
-      -31.5
-     ],
-     [
-      212.5,
-      -17.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      212.5,
-      -17.0
-     ],
-     [
-      212.54309080791703,
-      -16.452479372359193
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      212.54309080791703,
-      -16.452479372359193
-     ],
-     [
-      212.67130219296695,
-      -15.918440519687685
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      212.67130219296695,
-      -15.918440519687685
-     ],
-     [
-      212.88147716534073,
-      -15.411033250911586
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      212.88147716534073,
-      -15.411033250911586
-     ],
-     [
-      213.1684405196877,
-      -14.942751616976345
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      213.1684405196877,
-      -14.942751616976345
-     ],
-     [
-      213.5251262658471,
-      -14.525126265847085
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      213.5251262658471,
-      -14.525126265847085
-     ],
-     [
-      213.94275161697635,
-      -14.168440519687685
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      213.94275161697635,
-      -14.168440519687685
-     ],
-     [
-      214.41103325091157,
-      -13.881477165340712
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      214.41103325091157,
-      -13.881477165340712
-     ],
-     [
-      214.9184405196877,
-      -13.671302192966962
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      214.9184405196877,
-      -13.671302192966962
-     ],
-     [
-      215.4524793723592,
-      -13.543090807917018
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      215.4524793723592,
-      -13.543090807917018
-     ],
-     [
-      216.0,
-      -13.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "16 mm",
+    "diameter": "14 mm",
+    "top_diameter": "2 mm",
+    "height": "-18.2 mm",
+    "base": [
+     219.5,
+     70.0,
+     20.5
+    ],
+    "axis": "Y",
     "operation": "join",
     "targets": [
      "KontGehaeuse"
@@ -2940,180 +2652,14 @@
    }
   },
   {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": "12.5 mm",
-    "name": "KH_NockA1S"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      213.0,
-      52.0
-     ],
-     [
-      258.0,
-      52.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      258.0,
-      52.0
-     ],
-     [
-      258.0,
-      72.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      258.0,
-      72.0
-     ],
-     [
-      233.0,
-      72.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      233.0,
-      72.0
-     ],
-     [
-      213.0,
-      52.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "20.0 mm",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "KH_NockA1"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "YZ",
-    "offset": "211.5 mm",
-    "name": "KH_NockB1S"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      52.0,
-      14.0
-     ],
-     [
-      52.0,
-      59.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      52.0,
-      59.0
-     ],
-     [
-      72.0,
-      59.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      72.0,
-      59.0
-     ],
-     [
-      72.0,
-      34.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      72.0,
-      34.0
-     ],
-     [
-      52.0,
-      14.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "20.0 mm",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "KH_NockB1"
-   }
-  },
-  {
    "command": "solid.cylinder",
    "params": {
     "diameter": "ins_d",
     "height": "5.3 mm",
     "base": [
-     217.4,
+     219.5,
      64.9,
-     18.4
+     20.5
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3124,305 +2670,17 @@
    }
   },
   {
-   "command": "sketch.create",
+   "command": "solid.cone",
    "params": {
-    "plane": "XZ",
-    "offset": "54.0 mm",
-    "name": "KH_Nock2S"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      230.5,
-      -198.5
-     ],
-     [
-      230.5,
-      -216.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      230.5,
-      -216.5
-     ],
-     [
-      229.6,
-      -216.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      229.6,
-      -216.5
-     ],
-     [
-      226.2,
-      -216.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      226.2,
-      -216.5
-     ],
-     [
-      222.8,
-      -216.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      222.8,
-      -216.5
-     ],
-     [
-      219.4,
-      -216.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      219.4,
-      -216.5
-     ],
-     [
-      216.0,
-      -216.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      216.0,
-      -216.5
-     ],
-     [
-      215.4524793723592,
-      -216.45690919208297
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      215.4524793723592,
-      -216.45690919208297
-     ],
-     [
-      214.9184405196877,
-      -216.32869780703305
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      214.9184405196877,
-      -216.32869780703305
-     ],
-     [
-      214.4110332509116,
-      -216.11852283465927
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      214.4110332509116,
-      -216.11852283465927
-     ],
-     [
-      213.94275161697635,
-      -215.8315594803123
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      213.94275161697635,
-      -215.8315594803123
-     ],
-     [
-      213.5251262658471,
-      -215.4748737341529
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      213.5251262658471,
-      -215.4748737341529
-     ],
-     [
-      213.1684405196877,
-      -215.05724838302365
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      213.1684405196877,
-      -215.05724838302365
-     ],
-     [
-      212.88147716534073,
-      -214.58896674908843
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      212.88147716534073,
-      -214.58896674908843
-     ],
-     [
-      212.67130219296698,
-      -214.0815594803123
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      212.67130219296698,
-      -214.0815594803123
-     ],
-     [
-      212.54309080791703,
-      -213.5475206276408
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      212.54309080791703,
-      -213.5475206276408
-     ],
-     [
-      212.5,
-      -213.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      212.5,
-      -213.0
-     ],
-     [
-      212.5,
-      -198.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      212.5,
-      -198.5
-     ],
-     [
-      230.5,
-      -198.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "16 mm",
+    "diameter": "14 mm",
+    "top_diameter": "2 mm",
+    "height": "-18.2 mm",
+    "base": [
+     219.5,
+     70.0,
+     209.5
+    ],
+    "axis": "Y",
     "operation": "join",
     "targets": [
      "KontGehaeuse"
@@ -3431,180 +2689,14 @@
    }
   },
   {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": "197.5 mm",
-    "name": "KH_NockA2S"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      213.0,
-      52.0
-     ],
-     [
-      258.0,
-      52.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      258.0,
-      52.0
-     ],
-     [
-      258.0,
-      72.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      258.0,
-      72.0
-     ],
-     [
-      233.0,
-      72.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      233.0,
-      72.0
-     ],
-     [
-      213.0,
-      52.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "20.0 mm",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "KH_NockA2"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "YZ",
-    "offset": "211.5 mm",
-    "name": "KH_NockB2S"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      52.0,
-      216.0
-     ],
-     [
-      52.0,
-      171.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      52.0,
-      171.0
-     ],
-     [
-      72.0,
-      171.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      72.0,
-      171.0
-     ],
-     [
-      72.0,
-      196.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      72.0,
-      196.0
-     ],
-     [
-      52.0,
-      216.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "20.0 mm",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "KH_NockB2"
-   }
-  },
-  {
    "command": "solid.cylinder",
    "params": {
     "diameter": "ins_d",
     "height": "5.3 mm",
     "base": [
-     217.4,
+     219.5,
      64.9,
-     211.6
+     209.5
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3615,177 +2707,17 @@
    }
   },
   {
-   "command": "sketch.create",
+   "command": "solid.cone",
    "params": {
-    "plane": "XZ",
-    "offset": "54.0 mm",
-    "name": "KH_Nock3S"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      254.5,
-      -31.5
-     ],
-     [
-      254.5,
-      -14.012343426974967
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      254.5,
-      -14.012343426974967
-     ],
-     [
-      256.9528823734363,
-      -14.601228383359047
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      256.9528823734363,
-      -14.601228383359047
-     ],
-     [
-      260.2147862441398,
-      -15.952353205761725
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      260.2147862441398,
-      -15.952353205761725
-     ],
-     [
-      263.22516817658067,
-      -17.797117626563683
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      263.22516817658067,
-      -17.797117626563683
-     ],
-     [
-      265.90990257669733,
-      -20.09009742330268
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      265.90990257669733,
-      -20.09009742330268
-     ],
-     [
-      268.2028823734363,
-      -22.774831823419355
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      268.2028823734363,
-      -22.774831823419355
-     ],
-     [
-      270.0476467942383,
-      -25.785213755860198
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      270.0476467942383,
-      -25.785213755860198
-     ],
-     [
-      271.39877161664094,
-      -29.047117626563683
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      271.39877161664094,
-      -29.047117626563683
-     ],
-     [
-      271.98765657302505,
-      -31.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      271.98765657302505,
-      -31.5
-     ],
-     [
-      254.5,
-      -31.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "16 mm",
+    "diameter": "14 mm",
+    "top_diameter": "2 mm",
+    "height": "-18.2 mm",
+    "base": [
+     261.67,
+     70.0,
+     24.33
+    ],
+    "axis": "Y",
     "operation": "join",
     "targets": [
      "KontGehaeuse"
@@ -3794,180 +2726,14 @@
    }
   },
   {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": "12.5 mm",
-    "name": "KH_NockA3S"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      272.0,
-      52.0
-     ],
-     [
-      227.0,
-      52.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      227.0,
-      52.0
-     ],
-     [
-      227.0,
-      72.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      227.0,
-      72.0
-     ],
-     [
-      252.0,
-      72.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      252.0,
-      72.0
-     ],
-     [
-      272.0,
-      52.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "20.0 mm",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "KH_NockA3"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "YZ",
-    "offset": "253.5 mm",
-    "name": "KH_NockB3S"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      52.0,
-      14.0
-     ],
-     [
-      52.0,
-      59.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      52.0,
-      59.0
-     ],
-     [
-      72.0,
-      59.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      72.0,
-      59.0
-     ],
-     [
-      72.0,
-      34.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      72.0,
-      34.0
-     ],
-     [
-      52.0,
-      14.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "20.0 mm",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "KH_NockB3"
-   }
-  },
-  {
    "command": "solid.cylinder",
    "params": {
     "diameter": "ins_d",
     "height": "5.3 mm",
     "base": [
-     263.0,
+     261.67,
      64.9,
-     23.0
+     24.33
     ],
     "axis": "Y",
     "operation": "cut",
@@ -3978,177 +2744,17 @@
    }
   },
   {
-   "command": "sketch.create",
+   "command": "solid.cone",
    "params": {
-    "plane": "XZ",
-    "offset": "54.0 mm",
-    "name": "KH_Nock4S"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      254.5,
-      -198.5
-     ],
-     [
-      271.98765657302505,
-      -198.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      271.98765657302505,
-      -198.5
-     ],
-     [
-      271.39877161664094,
-      -200.95288237343632
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      271.39877161664094,
-      -200.95288237343632
-     ],
-     [
-      270.0476467942383,
-      -204.21478624413982
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      270.0476467942383,
-      -204.21478624413982
-     ],
-     [
-      268.2028823734363,
-      -207.22516817658064
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      268.2028823734363,
-      -207.22516817658064
-     ],
-     [
-      265.90990257669733,
-      -209.9099025766973
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      265.90990257669733,
-      -209.9099025766973
-     ],
-     [
-      263.22516817658067,
-      -212.20288237343632
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      263.22516817658067,
-      -212.20288237343632
-     ],
-     [
-      260.2147862441398,
-      -214.0476467942383
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      260.2147862441398,
-      -214.0476467942383
-     ],
-     [
-      256.9528823734363,
-      -215.39877161664094
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      256.9528823734363,
-      -215.39877161664094
-     ],
-     [
-      254.5,
-      -215.98765657302502
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      254.5,
-      -215.98765657302502
-     ],
-     [
-      254.5,
-      -198.5
-     ]
-    ]
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "16 mm",
+    "diameter": "14 mm",
+    "top_diameter": "2 mm",
+    "height": "-18.2 mm",
+    "base": [
+     261.67,
+     70.0,
+     205.67
+    ],
+    "axis": "Y",
     "operation": "join",
     "targets": [
      "KontGehaeuse"
@@ -4157,180 +2763,14 @@
    }
   },
   {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XY",
-    "offset": "197.5 mm",
-    "name": "KH_NockA4S"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      272.0,
-      52.0
-     ],
-     [
-      227.0,
-      52.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      227.0,
-      52.0
-     ],
-     [
-      227.0,
-      72.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      227.0,
-      72.0
-     ],
-     [
-      252.0,
-      72.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      252.0,
-      72.0
-     ],
-     [
-      272.0,
-      52.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "20.0 mm",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "KH_NockA4"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "YZ",
-    "offset": "253.5 mm",
-    "name": "KH_NockB4S"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      52.0,
-      216.0
-     ],
-     [
-      52.0,
-      171.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      52.0,
-      171.0
-     ],
-     [
-      72.0,
-      171.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      72.0,
-      171.0
-     ],
-     [
-      72.0,
-      196.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "closed": false,
-    "points": [
-     [
-      72.0,
-      196.0
-     ],
-     [
-      52.0,
-      216.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": "20.0 mm",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "KH_NockB4"
-   }
-  },
-  {
    "command": "solid.cylinder",
    "params": {
     "diameter": "ins_d",
     "height": "5.3 mm",
     "base": [
-     263.0,
+     261.67,
      64.9,
-     207.0
+     205.67
     ],
     "axis": "Y",
     "operation": "cut",
@@ -4418,8 +2858,8 @@
    "command": "sketch.create",
    "params": {
     "plane": "YZ",
-    "offset": "190.0 mm",
-    "name": "AHT_ZeltS"
+    "offset": "214.0 mm",
+    "name": "AHT_AussenS"
    }
   },
   {
@@ -4429,11 +2869,11 @@
     "points": [
      [
       10.0,
-      11.0
+      2.5
      ],
      [
-      28.0,
-      29.0
+      22.5,
+      2.5
      ]
     ]
    }
@@ -4444,12 +2884,44 @@
     "closed": false,
     "points": [
      [
-      28.0,
-      29.0
+      22.5,
+      2.5
+     ],
+     [
+      27.0,
+      7.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      27.0,
+      7.0
+     ],
+     [
+      22.5,
+      11.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      22.5,
+      11.5
      ],
      [
       10.0,
-      47.0
+      11.5
      ]
     ]
    }
@@ -4461,11 +2933,11 @@
     "points": [
      [
       10.0,
-      47.0
+      11.5
      ],
      [
       10.0,
-      11.0
+      2.5
      ]
     ]
    }
@@ -4473,19 +2945,19 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": "21.0 mm",
+    "distance": "23.0 mm",
     "operation": "join",
     "targets": [
      "KontGehaeuse"
     ],
-    "name": "AHT_Zelt"
+    "name": "AHT_Aussen"
    }
   },
   {
    "command": "sketch.create",
    "params": {
     "plane": "YZ",
-    "offset": "192.0 mm",
+    "offset": "215.5 mm",
     "name": "AHT_InnenS"
    }
   },
@@ -4495,12 +2967,12 @@
     "closed": false,
     "points": [
      [
-      12.7,
-      16.53
+      11.5,
+      4.0
      ],
      [
-      25.17,
-      29.0
+      22.5,
+      4.0
      ]
     ]
    }
@@ -4511,12 +2983,12 @@
     "closed": false,
     "points": [
      [
-      25.17,
-      29.0
+      22.5,
+      4.0
      ],
      [
-      12.7,
-      41.47
+      25.5,
+      7.0
      ]
     ]
    }
@@ -4527,12 +2999,60 @@
     "closed": false,
     "points": [
      [
-      12.7,
-      41.47
+      25.5,
+      7.0
      ],
      [
-      12.7,
-      16.53
+      22.5,
+      10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      22.5,
+      10.0
+     ],
+     [
+      22.5,
+      15.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      22.5,
+      15.5
+     ],
+     [
+      11.5,
+      15.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      11.5,
+      15.5
+     ],
+     [
+      11.5,
+      4.0
      ]
     ]
    }
@@ -4540,7 +3060,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": "26.0 mm",
+    "distance": "20.0 mm",
     "operation": "cut",
     "targets": [
      "KontGehaeuse"
@@ -4552,121 +3072,49 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": "2.0 mm",
-    "height": "11 mm",
+    "height": "12 mm",
     "base": [
-     197.0,
-     11.0,
-     18.0
+     218.5,
+     19.0,
+     5.0
     ],
     "axis": "Y",
     "operation": "cut",
     "targets": [
      "KontGehaeuse"
     ],
-    "name": "AHT_LochD1"
+    "name": "AHT_LochD01"
    }
   },
   {
    "command": "solid.cylinder",
    "params": {
     "diameter": "2.0 mm",
-    "height": "11 mm",
+    "height": "12 mm",
     "base": [
-     204.0,
-     11.0,
-     18.0
+     218.5,
+     19.0,
+     8.5
     ],
     "axis": "Y",
     "operation": "cut",
     "targets": [
      "KontGehaeuse"
     ],
-    "name": "AHT_LochD2"
+    "name": "AHT_LochD11"
    }
   },
   {
    "command": "solid.cylinder",
    "params": {
     "diameter": "2.0 mm",
-    "height": "11 mm",
+    "height": "3.5 mm",
     "base": [
-     197.0,
-     11.0,
-     40.0
-    ],
-    "axis": "Y",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "AHT_LochD3"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "2.0 mm",
-    "height": "11 mm",
-    "base": [
-     204.0,
-     11.0,
-     40.0
-    ],
-    "axis": "Y",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "AHT_LochD4"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "2.0 mm",
-    "height": "4.0 mm",
-    "base": [
-     189.0,
+     218.5,
      15.0,
-     24.0
+     1.5
     ],
-    "axis": "X",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "AHT_LochE1"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "2.0 mm",
-    "height": "4.0 mm",
-    "base": [
-     189.0,
-     16.0,
-     34.0
-    ],
-    "axis": "X",
-    "operation": "cut",
-    "targets": [
-     "KontGehaeuse"
-    ],
-    "name": "AHT_LochE2"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "2.0 mm",
-    "height": "7.0 mm",
-    "base": [
-     198.0,
-     8.0,
-     20.0
-    ],
-    "axis": "Y",
+    "axis": "Z",
     "operation": "cut",
     "targets": [
      "KontGehaeuse"
@@ -4678,18 +3126,378 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": "2.0 mm",
-    "height": "7.0 mm",
+    "height": "3.5 mm",
     "base": [
-     203.0,
-     8.0,
-     38.0
+     218.5,
+     9.0,
+     6.0
     ],
     "axis": "Y",
     "operation": "cut",
     "targets": [
      "KontGehaeuse"
     ],
+    "name": "AHT_LochR1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "12 mm",
+    "base": [
+     223.0,
+     19.0,
+     5.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochD02"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "12 mm",
+    "base": [
+     223.0,
+     19.0,
+     8.5
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochD12"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     223.0,
+     15.0,
+     1.5
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
     "name": "AHT_LochB2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     223.0,
+     9.0,
+     6.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochR2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "12 mm",
+    "base": [
+     227.5,
+     19.0,
+     5.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochD03"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "12 mm",
+    "base": [
+     227.5,
+     19.0,
+     8.5
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochD13"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     227.5,
+     15.0,
+     1.5
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochB3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     227.5,
+     9.0,
+     6.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochR3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "12 mm",
+    "base": [
+     232.0,
+     19.0,
+     5.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochD04"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "12 mm",
+    "base": [
+     232.0,
+     19.0,
+     8.5
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochD14"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     232.0,
+     15.0,
+     1.5
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochB4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     232.0,
+     9.0,
+     6.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochR4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     214.0,
+     14.0,
+     7.0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochXL1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     233.0,
+     14.0,
+     7.0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochXR1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     214.0,
+     17.5,
+     7.0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochXL2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     233.0,
+     17.5,
+     7.0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochXR2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     214.0,
+     21.0,
+     7.0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochXL3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     233.0,
+     21.0,
+     7.0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochXR3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     214.0,
+     14.0,
+     4.5
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochXL4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "3.5 mm",
+    "base": [
+     233.0,
+     14.0,
+     4.5
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "KontGehaeuse"
+    ],
+    "name": "AHT_LochXR4"
    }
   },
   {
@@ -5252,9 +4060,9 @@
     "diameter": "m3_clr",
     "height": "7.0 mm",
     "base": [
-     217.4,
+     219.5,
      68.0,
-     18.4
+     20.5
     ],
     "axis": "Y",
     "operation": "cut",
@@ -5271,9 +4079,9 @@
     "top_diameter": "3 mm",
     "height": "-2.8 mm",
     "base": [
-     217.4,
+     219.5,
      74.0,
-     18.4
+     20.5
     ],
     "axis": "Y",
     "operation": "cut",
@@ -5289,9 +4097,9 @@
     "diameter": "m3_clr",
     "height": "7.0 mm",
     "base": [
-     217.4,
+     219.5,
      68.0,
-     211.6
+     209.5
     ],
     "axis": "Y",
     "operation": "cut",
@@ -5308,9 +4116,9 @@
     "top_diameter": "3 mm",
     "height": "-2.8 mm",
     "base": [
-     217.4,
+     219.5,
      74.0,
-     211.6
+     209.5
     ],
     "axis": "Y",
     "operation": "cut",
@@ -5326,9 +4134,9 @@
     "diameter": "m3_clr",
     "height": "7.0 mm",
     "base": [
-     263.0,
+     261.67,
      68.0,
-     23.0
+     24.33
     ],
     "axis": "Y",
     "operation": "cut",
@@ -5345,9 +4153,9 @@
     "top_diameter": "3 mm",
     "height": "-2.8 mm",
     "base": [
-     263.0,
+     261.67,
      74.0,
-     23.0
+     24.33
     ],
     "axis": "Y",
     "operation": "cut",
@@ -5363,9 +4171,9 @@
     "diameter": "m3_clr",
     "height": "7.0 mm",
     "base": [
-     263.0,
+     261.67,
      68.0,
-     207.0
+     205.67
     ],
     "axis": "Y",
     "operation": "cut",
@@ -5382,9 +4190,9 @@
     "top_diameter": "3 mm",
     "height": "-2.8 mm",
     "base": [
-     263.0,
+     261.67,
      74.0,
-     207.0
+     205.67
     ],
     "axis": "Y",
     "operation": "cut",
