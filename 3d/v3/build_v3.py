@@ -644,7 +644,7 @@ for seg in EP_PROFILE:
         _, cx, cz, _r, sx, sz, sw = seg
         cmd("sketch.arc.center_point", center=[cx, -cz], start=[sx, -sz], sweep=-sw)
 cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_} mm", name="SchaleHintenRohling")
-cmd("body.rename", body="Body4", name="SchaleHinten")
+cmd("body.rename", body="Body4", name="KontGehaeuse")
 # Linke Wand, halbe obere/untere Wand, Laschen, Block, AHT-Kasten, Loecher + Schale vorne: _container_finish()
 
 # ================================================================ 5 Stutzen
@@ -697,160 +697,109 @@ for i, (sx, sz) in enumerate(LIDSCR):
 
 
 def _container_finish():
-    """Schale hinten ergaenzen, dann Schale vorne bauen (Pfad A -> B, Einzelteile als Prismen)."""
-
-    def poly_prism(pts, y, depth, name, body=None):
-        """XZ-Polygon bei y, extrudiert in +y."""
-        if not pts:
-            return
-        q = []
-        for pt in pts:
-            if not q or math.hypot(pt[0] - q[-1][0], pt[1] - q[-1][1]) > 1e-4:
-                q.append(pt)
-        if math.hypot(q[0][0] - q[-1][0], q[0][1] - q[-1][1]) < 1e-4:
-            q.pop()
-        cmd("sketch.create", plane="XZ", offset=f"{y} mm", name=name + "S")
-        for k in range(len(q)):
-            a, b = q[k], q[(k + 1) % len(q)]
-            cmd("sketch.line", closed=False, points=[[a[0], -a[1]], [b[0], -b[1]]])
-        if body:
-            cmd("solid.extrude", distance=f"{depth} mm", operation="join", targets=[body], name=name)
-        else:
-            cmd("solid.extrude", distance=f"{depth} mm", name=name)
+    """Container: ein Gehaeuse (unten offen? nein: oben offen) + Deckel oben mit 4 Schrauben."""
+    CN_ZTOP_ = CN_Z1_ - CN_T_          # 220: Oberkante des Gehaeuses, Deckel 220..225
+    PIL_ = 12.0                         # Eckpfeiler 12 x 12
+    _pil = []
+    for _px in (CN_X0_ + CN_T_, CN_X1_ - CN_T_ - PIL_):
+        for _py in (CN_Y0_ + CN_T_, CN_Y1_ - CN_T_ - PIL_):
+            _pil.append((_px, _py))
 
     def box_xy(x0, y0, x1, y1, z, depth, name, body):
         cmd("sketch.create", plane="XY", offset=f"{z} mm", name=name + "S")
         cmd("sketch.rectangle.two_point", p0=[x0, y0], p1=[x1, y1])
         cmd("solid.extrude", distance=f"{depth} mm", operation="join", targets=[body], name=name)
 
-    def box_yz(y0, z0, y1, z1, x, depth, name, body):
-        cmd("sketch.create", plane="YZ", offset=f"{x} mm", name=name + "S")
-        cmd("sketch.rectangle.two_point", p0=[y0, z0], p1=[y1, z1])   # YZ: v = z direkt
+    def box_xz(x0, z0, x1, z1, y, depth, name, body):
+        cmd("sketch.create", plane="XZ", offset=f"{y} mm", name=name + "S")
+        cmd("sketch.rectangle.two_point", p0=[x0, -z1], p1=[x1, -z0])
         cmd("solid.extrude", distance=f"{depth} mm", operation="join", targets=[body], name=name)
 
-    def box_xz(x0, z0, x1, z1, y, depth, name, body):
-        poly_prism([(x0, z0), (x1, z0), (x1, z1), (x0, z1)], y, depth, name, body)
-
-    def draw_profile(segs, y_plane, sweep_sign=1.0):
+    def draw_profile(segs):
         for seg in segs:
             if seg[0] == "L":
                 cmd("sketch.line", closed=False, points=[[seg[1][0], -seg[1][1]], [seg[2][0], -seg[2][1]]])
             else:
                 _, cx, cz, _r, sx, sz, sw = seg
-                cmd("sketch.arc.center_point", center=[cx, -cz], start=[sx, -sz], sweep=-sw * sweep_sign)
+                cmd("sketch.arc.center_point", center=[cx, -cz], start=[sx, -sz], sweep=-sw)
 
-    # ------------------------------------------------ Schale hinten (A)
-    # A1 Rohling (60 tief) innen aushoehlen und die freie Seite (x < 242.5) abtragen:
-    #    uebrig bleibt Rueckwand + linke Wand + Ringband x >= CN_XM_ (= halbe obere/untere Wand)
-    cmd("sketch.create", plane="XZ", offset=f"{CN_Y0_ + CN_T_} mm", name="SH_InnenS")
-    draw_profile(EP_UP_INNER, CN_Y0_ + CN_T_)
+    # ------------------------------------------------ KontGehaeuse
+    # 1) Innenraum aushoehlen (alle 4 Waende bleiben: Rueck, links, rechts, vorn + Boden z 5..10)
+    cmd("sketch.create", plane="XZ", offset=f"{CN_Y0_ + CN_T_} mm", name="KH_InnenS")
+    draw_profile(_plate_profile(EP_X0_ + 5.0, EP_Z0_ + 5.0, EP_W_ - 10.0, EP_H_ - 10.0,
+                                3.5, EP_RR_ - 5.0))   # freie Ecken r3,5 statt r1 (Netz)
     cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_ - CN_T_} mm", operation="cut",
-        targets=["SchaleHinten"], name="SH_Innen")
-    cmd("sketch.create", plane="XZ", offset=f"{CN_Y0_ + CN_T_} mm", name="SH_FreiS")
-    cmd("sketch.rectangle.two_point", p0=[CN_X0_ - 5.0, -CN_Z1_], p1=[CN_XM_, -CN_Z0_])
-    cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_ - CN_T_} mm", operation="cut",
-        targets=["SchaleHinten"], name="SH_Frei")
+        targets=["KontGehaeuse"], name="KH_Innen")
+    # 2) oben oeffnen: alles ueber CN_ZTOP_ (220) weg
+    cmd("sketch.create", plane="XY", offset=f"{CN_ZTOP_} mm", name="KH_ObenS")
+    cmd("sketch.rectangle.two_point", p0=[CN_X0_ - 10.0, CN_Y0_ - 5.0], p1=[CN_X1_ + 10.0, CN_Y1_ + 5.0])
+    cmd("solid.extrude", distance="12 mm", operation="cut", targets=["KontGehaeuse"], name="KH_Oben")
 
-    # A3 zwei Laschen (Vorspruenge) vorne links fuer die 2 Schrauben der vorderen Schale
-    for i, (lz0, lz1) in enumerate(((6.0, 20.0), (210.0, 224.0))):
-        box_xz(252.0, lz0, 271.0, lz1, 45.0, 20.0, f"SH_Lasche{i + 1}", "SchaleHinten")
-        cmd("solid.cylinder", diameter="ins_d", height=f"{INS_DEP_ + 0.3} mm",
-            base=[261.0, 65.0 - INS_DEP_ - 0.1, (lz0 + lz1) / 2.0], axis="Y",
-            operation="cut", targets=["SchaleHinten"], name=f"SH_LascheEinsatz{i + 1}")
-
-    # A4 Block ueber der Lasche der vorderen Schale (senkrechte Schraube 1)
-    box_xz(236.0, CN_BLK_Z0_, 262.0, CN_BLK_Z0_ + 18.0, CN_Y0_ + 2.0, 28.0, "SH_Block1", "SchaleHinten")
-    cmd("solid.cylinder", diameter="ins_d", height=f"{INS_DEP_ + 0.3} mm",
-        base=[SCR1_X_, SCR1_Y_, CN_BLK_Z0_ - 0.1], axis="Z", operation="cut",
-        targets=["SchaleHinten"], name="SH_Block1Einsatz")
-
-    # A5 Schrauben in die Gehaeuse-Podeste (Senkkopf von innen)
-    for i, (px, pz) in enumerate(EP_PAD_):
-        cmd("solid.cylinder", diameter="m3_clr", height=f"{CN_T_ + 4} mm",
-            base=[px, CN_Y0_ - 2.0, pz], axis="Y", operation="cut",
-            targets=["SchaleHinten"], name=f"SH_Loch{i + 1}")
-        cmd("solid.cone", diameter=f"{M3_CSK_D_} mm", top_diameter="3 mm",
-            height=f"{-M3_CSK_TOOL_H_} mm", base=[px, CN_Y0_ + CN_T_, pz], axis="Y",
-            operation="cut", targets=["SchaleHinten"], name=f"SH_Senk{i + 1}")
-
-    # A6 AHT20-Kasten (ragt nach rechts/raum heraus, offen zum Container = x 210)
+    # 5) AHT20-Kasten (ragt nach rechts/raum heraus, offen zum Container = x 210)
     box_xz(AHT_X0_, AHT_Z0_, AHT_X1_ + 1.0, AHT_Z1_, AHT_Y0_, AHT_Y1_ - AHT_Y0_, "AHT_Aussen",
-           "SchaleHinten")
+           "KontGehaeuse")
     cmd("sketch.create", plane="XZ", offset=f"{AHT_Y0_ + CN_T_} mm", name="AHT_InnenS")
     cmd("sketch.rectangle.two_point", p0=[AHT_X0_ + AHT_T_, -(AHT_Z1_ - AHT_T_)],
         p1=[AHT_X1_ + 2.0, -(AHT_Z0_ + AHT_T_)])
     cmd("solid.extrude", distance=f"{AHT_Y1_ - AHT_T_ - (AHT_Y0_ + CN_T_)} mm", operation="cut",
-        targets=["SchaleHinten"], name="AHT_Innen")
-    # Luftloecher (D2) in allen Waenden ausser der offenen Seite
+        targets=["KontGehaeuse"], name="AHT_Innen")
     for i, (hy, hz) in enumerate(((20.0, 14.0), (26.0, 14.0))):
         cmd("solid.cylinder", diameter=f"{AHT_HOLE_} mm", height=f"{AHT_T_ + 2} mm",
             base=[AHT_X0_ - 1.0, hy, hz], axis="X", operation="cut",
-            targets=["SchaleHinten"], name=f"AHT_LochR{i + 1}")
+            targets=["KontGehaeuse"], name=f"AHT_LochR{i + 1}")
     for i, hx in enumerate((AHT_X0_ + 5.0, AHT_X0_ + 11.0)):
         cmd("solid.cylinder", diameter=f"{AHT_HOLE_} mm", height=f"{AHT_T_ + 2} mm",
             base=[hx, AHT_Y0_ + 14.0, AHT_Z0_ - 1.0], axis="Z", operation="cut",
-            targets=["SchaleHinten"], name=f"AHT_LochZ0{i + 1}")
+            targets=["KontGehaeuse"], name=f"AHT_LochZ0{i + 1}")
         cmd("solid.cylinder", diameter=f"{AHT_HOLE_} mm", height=f"{AHT_T_ + 2} mm",
             base=[hx, AHT_Y0_ + 14.0, AHT_Z1_ - AHT_T_ - 1.0], axis="Z", operation="cut",
-            targets=["SchaleHinten"], name=f"AHT_LochZ1{i + 1}")
-    for i, (hx, hz) in enumerate((((AHT_X0_ + AHT_X1_) / 2.0, 10.0), ((AHT_X0_ + AHT_X1_) / 2.0, 18.0))):
+            targets=["KontGehaeuse"], name=f"AHT_LochZ1{i + 1}")
+    for i, (hx, hz) in enumerate(((203.0, 10.0), (203.0, 18.0))):
         cmd("solid.cylinder", diameter=f"{AHT_HOLE_} mm", height=f"{AHT_T_ + 2} mm",
             base=[hx, AHT_Y1_ - AHT_T_ - 1.0, hz], axis="Y", operation="cut",
-            targets=["SchaleHinten"], name=f"AHT_LochF{i + 1}")
+            targets=["KontGehaeuse"], name=f"AHT_LochF{i + 1}")
         cmd("solid.cylinder", diameter=f"{AHT_HOLE_} mm", height=f"{CN_T_ + 4} mm",
             base=[hx, AHT_Y0_ - 2.0, hz], axis="Y", operation="cut",
-            targets=["SchaleHinten"], name=f"AHT_LochB{i + 1}")
+            targets=["KontGehaeuse"], name=f"AHT_LochB{i + 1}")
 
-    # ------------------------------------------------ Schale vorne (B)
-    # B1 rechte Wand mit runder Eindellung (Bogen r 115 um die Luefterachse), y 15..70
-    cmd("sketch.create", plane="XZ", offset=f"{CN_Y0_ + CN_T_} mm", name="SV_RechtsS")
-    ZA_, ZB_ = CN_Z0_ + CN_T_ + 0.5, CN_Z1_ - CN_T_ - 0.5
-    cmd("sketch.line", closed=False, points=[[CN_X0_, -ZA_], [CN_X0_, -DIMPLE_Z0_]])
-    cmd("sketch.arc.center_point", center=[FX_, -FZ_], start=[CN_X0_, -DIMPLE_Z0_],
-        sweep=-DIMPLE_SW_)
-    cmd("sketch.line", closed=False, points=[[CN_X0_, -DIMPLE_Z1_], [CN_X0_, -ZB_]])
-    cmd("sketch.line", closed=False, points=[[CN_X0_, -ZB_], [CN_X0_ + CN_T_, -ZB_]])
-    cmd("sketch.line", closed=False, points=[[CN_X0_ + CN_T_, -ZB_], [CN_X0_ + CN_T_, -DIMPLE_Z1_]])
-    cmd("sketch.arc.center_point", center=[FX_ + CN_T_, -FZ_], start=[CN_X0_ + CN_T_, -DIMPLE_Z1_],
-        sweep=DIMPLE_SW_)
-    cmd("sketch.line", closed=False, points=[[CN_X0_ + CN_T_, -DIMPLE_Z0_], [CN_X0_ + CN_T_, -ZA_]])
-    cmd("sketch.line", closed=False, points=[[CN_X0_ + CN_T_, -ZA_], [CN_X0_, -ZA_]])
-    cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_ - CN_T_} mm", name="SV_Rechts")
-    cmd("body.rename", body="Body8", name="SchaleVorne")
+    # 3) 4 Bossen oben innen (fuer die Deckelschrauben) + Einsatzbohrungen von oben
+    #    freie Seite: an der rechten Wand (x=215); Wandseite: in der Ecke (profilbedingt)
+    _boss = [(219.5, 20.5), (219.5, 49.5), (257.0, 20.5), (257.0, 49.5)]
+    for i, (cx, cy) in enumerate(_boss):
+        cmd("solid.cylinder", diameter="15 mm", height="20 mm", base=[cx, cy, CN_ZTOP_ - 20.0],
+            axis="Z", operation="join", targets=["KontGehaeuse"], name=f"KH_Boss{i + 1}")
+        cmd("solid.cylinder", diameter="ins_d", height=f"{INS_DEP_ + 0.4} mm",
+            base=[cx, cy, CN_ZTOP_ - INS_DEP_ - 0.2], axis="Z", operation="cut",
+            targets=["KontGehaeuse"], name=f"KH_BossEinsatz{i + 1}")
 
-    # B2 Frontwand (folgt innen der linken Wand, y 65..70)
-    poly_prism(_prof_poly(CN_X0_, CN_Z0_ + CN_T_, CN_XL_, CN_Z1_ - CN_T_, inner=True),
-               CN_Y1_ - CN_T_, CN_T_, "SV_Front", "SchaleVorne")
-    # B3 halbe obere/untere Wand (x 210..242.5)
-    poly_prism(_prof_poly(CN_X0_, CN_Z0_, CN_XM_, CN_Z0_ + CN_T_), CN_Y0_ + CN_T_,
-               CN_Y1_ - CN_Y0_ - CN_T_, "SV_WandZ0", "SchaleVorne")
-    poly_prism(_prof_poly(CN_X0_, CN_Z1_ - CN_T_, CN_XM_, CN_Z1_), CN_Y0_ + CN_T_,
-               CN_Y1_ - CN_Y0_ - CN_T_, "SV_WandZ1", "SchaleVorne")
-
-    # B4 Lasche = Boden der Eindellung, senkrechte Schraube 1 (Kopf unten, Gewinde nach oben)
-    box_xy(234.0, 15.0, 262.0, 45.0, CN_SHELF_Z0_, CN_T_, "SV_Lasche1", "SchaleVorne")
-    cmd("solid.cylinder", diameter="m3_clr", height=f"{CN_T_ + 4} mm",
-        base=[SCR1_X_, SCR1_Y_, CN_SHELF_Z0_ - 2.0], axis="Z", operation="cut",
-        targets=["SchaleVorne"], name="SV_Lasche1Loch")
-    cmd("solid.cone", diameter=f"{M3_CSK_D_} mm", top_diameter="3 mm",
-        height=f"{M3_CSK_TOOL_H_} mm", base=[SCR1_X_, SCR1_Y_, CN_SHELF_Z0_], axis="Z",
-        operation="cut", targets=["SchaleVorne"], name="SV_Lasche1Senk")
-
-    # B5 2 Schrauben vorne links (oben/unten) durch die Frontwand in die Laschen
-    for i, sz in enumerate((13.0, 217.0)):
+    # 4) 2 Senkkopfschrauben von innen durch die Rueckwand in die Gehaeuse-Podeste
+    for i, (px, pz) in enumerate(EP_PAD_):
         cmd("solid.cylinder", diameter="m3_clr", height=f"{CN_T_ + 4} mm",
-            base=[261.0, CN_Y1_ - CN_T_ - 2.0, sz], axis="Y", operation="cut",
-            targets=["SchaleVorne"], name=f"SV_FrontLoch{i + 1}")
+            base=[px, CN_Y0_ - 2.0, pz], axis="Y", operation="cut",
+            targets=["KontGehaeuse"], name=f"KH_Loch{i + 1}")
         cmd("solid.cone", diameter=f"{M3_CSK_D_} mm", top_diameter="3 mm",
-            height=f"{-M3_CSK_TOOL_H_} mm", base=[261.0, CN_Y1_, sz], axis="Y",
-            operation="cut", targets=["SchaleVorne"], name=f"SV_FrontSenk{i + 1}")
+            height=f"{-M3_CSK_TOOL_H_} mm", base=[px, CN_Y0_ + CN_T_, pz], axis="Y",
+            operation="cut", targets=["KontGehaeuse"], name=f"KH_Senk{i + 1}")
 
-    # B6 Kabel-Kerben an der Hinterkante der rechten Wand, oben (z_cad 195 / 211), D11 + D6
+    # 6) Kabel-Kerben an der Hinterkante der rechten Wand, oben (z 211 / 195): D11 + D6
     for i, (dz_, dd) in enumerate(((211.0, 11.0), (195.0, 6.0))):
         cmd("solid.cylinder", diameter=f"{dd} mm", height=f"{CN_T_ + 4} mm",
             base=[CN_X0_ - 2.0, CN_Y0_ + CN_T_, dz_], axis="X", operation="cut",
-            targets=["SchaleVorne"], name=f"SV_Kabel{i + 1}")
+            targets=["KontGehaeuse"], name=f"KH_Kabel{i + 1}")
 
+    # ------------------------------------------------ Deckel oben (z 220..225), 4 Schrauben
+    # Rechteck x 210..265, y 10..70 (bei z=220 endet das Profil bei x=265; passt ins Gehaeuse)
+    cmd("sketch.create", plane="XY", offset=f"{CN_ZTOP_} mm", name="KD_PlatteS")
+    cmd("sketch.rectangle.two_point", p0=[CN_X0_, CN_Y0_], p1=[265.0, CN_Y1_])
+    cmd("solid.extrude", distance=f"{CN_T_} mm", name="KD_Platte")
+    cmd("body.rename", body="Body8", name="KontDeckel")
+    for i, (cx, cy) in enumerate(_boss):
+        cmd("solid.cylinder", diameter="m3_clr", height=f"{CN_T_ + 4} mm",
+            base=[cx, cy, CN_ZTOP_ - 2.0], axis="Z", operation="cut",
+            targets=["KontDeckel"], name=f"KD_Loch{i + 1}")
+        cmd("solid.cone", diameter=f"{M3_CSK_D_} mm", top_diameter="3 mm",
+            height=f"{-M3_CSK_TOOL_H_} mm", base=[cx, cy, CN_Z1_], axis="Z",
+            operation="cut", targets=["KontDeckel"], name=f"KD_Senk{i + 1}")
 
 _container_finish()
 
