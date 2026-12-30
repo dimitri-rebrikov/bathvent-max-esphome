@@ -1,0 +1,10883 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "iw",
+    "expression": "280.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ih",
+    "expression": "230.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "5.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_out",
+    "expression": "30.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_in",
+    "expression": "25.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "depth",
+    "expression": "110.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_frame",
+    "expression": "5.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_t",
+    "expression": "4.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_sink",
+    "expression": "0.43 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gasket_t",
+    "expression": "1.05 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pocket_y",
+    "expression": "104.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flange_y0",
+    "expression": "96.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mouth_w",
+    "expression": "260.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mouth_h",
+    "expression": "210.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_mouth",
+    "expression": "15.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_edge_f",
+    "expression": "3.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "noz_od",
+    "expression": "127.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "noz_id",
+    "expression": "123.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "noz_y0",
+    "expression": "94.57 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "noz_r",
+    "expression": "1.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fan_x",
+    "expression": "115.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fan_z",
+    "expression": "115.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fan_r",
+    "expression": "95.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fan_h",
+    "expression": "68.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fan_bc",
+    "expression": "58.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "out_x",
+    "expression": "95.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "out_z",
+    "expression": "95.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "170.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_h",
+    "expression": "20.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_d",
+    "expression": "25.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arm_w",
+    "expression": "25.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cross_t",
+    "expression": "5.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hub",
+    "expression": "35.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_leg",
+    "expression": "105.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_leg_br",
+    "expression": "130.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ped_d",
+    "expression": "14.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ped_h",
+    "expression": "3.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_d",
+    "expression": "4.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_dep",
+    "expression": "5.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_clr",
+    "expression": "3.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_cb",
+    "expression": "6.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m4_clr",
+    "expression": "4.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ep_w",
+    "expression": "65.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ep_h",
+    "expression": "220.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ep_t",
+    "expression": "5.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ep_x0",
+    "expression": "210.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ep_z0",
+    "expression": "5.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ep_boss_h",
+    "expression": "5.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_l",
+    "expression": "19.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_h",
+    "expression": "4.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_web",
+    "expression": "0.8 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ep_up_top",
+    "expression": "70.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sk_d",
+    "expression": "164.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "teller_t",
+    "expression": "3.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "st_len",
+    "expression": "45.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "st_bore",
+    "expression": "112.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "st_od",
+    "expression": "118.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_id",
+    "expression": "11.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_od",
+    "expression": "15.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_z",
+    "expression": "31.0 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     -5.0,
+     5.0
+    ],
+    "p1": [
+     285.0,
+     -235.0
+    ],
+    "radius": "r_out"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "depth",
+    "name": "Huelle"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body1",
+    "name": "Gehaeuse"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "7.0 mm",
+    "base": [
+     95.0,
+     -1.0,
+     95.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "Stutzenloch"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "wall",
+    "name": "KammerS"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     0.0,
+     -230.0
+    ],
+    "p1": [
+     280.0,
+     0.0
+    ],
+    "radius": "r_in"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "81.8 mm",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "Kammer"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "95 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     10.0,
+     -220.0
+    ],
+    "p1": [
+     270.0,
+     -10.0
+    ],
+    "radius": "r_mouth"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "17.0 mm",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "Mund"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "86.5 mm",
+    "name": "SchraegeS1"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     0.19999999999998863,
+     -229.8
+    ],
+    "p1": [
+     279.8,
+     -0.20000000000000284
+    ],
+    "radius": "24.8 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "96.5 mm",
+    "name": "SchraegeS2"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     10.300000000000011,
+     -219.7
+    ],
+    "p1": [
+     269.7,
+     -10.299999999999997
+    ],
+    "radius": "14.7 mm"
+   }
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "SchraegeS1"
+     },
+     {
+      "sketch": "SchraegeS2"
+     }
+    ],
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "Schraege"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "pocket_y"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     -0.5,
+     -230.5
+    ],
+    "p1": [
+     280.5,
+     0.5
+    ],
+    "radius": "25.5 mm"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "7.5 mm",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "Vertiefung"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      140.0,
+      110.0,
+      -5.0
+     ],
+     [
+      285.0,
+      110.0,
+      115.0
+     ],
+     [
+      140.0,
+      110.0,
+      235.0
+     ],
+     [
+      -5.0,
+      110.0,
+      115.0
+     ],
+     [
+      3.786796564403577,
+      110.0,
+      3.786796564403577
+     ],
+     [
+      276.2132034355964,
+      110.0,
+      3.786796564403577
+     ],
+     [
+      276.2132034355964,
+      110.0,
+      226.21320343559643
+     ],
+     [
+      3.786796564403577,
+      110.0,
+      226.21320343559643
+     ]
+    ],
+    "radius": "r_edge_f",
+    "body": "Gehaeuse",
+    "name": "FilletFront"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "leg_d",
+    "height": "20.5 mm",
+    "base": [
+     189.2462120245875,
+     4.5,
+     189.24621202458746
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "Bein1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "leg_d",
+    "height": "20.5 mm",
+    "base": [
+     40.75378797541252,
+     4.5,
+     189.2462120245875
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "Bein2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "leg_d",
+    "height": "20.5 mm",
+    "base": [
+     189.24621202458746,
+     4.5,
+     40.75378797541249
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "Bein3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "leg_d",
+    "height": "20.5 mm",
+    "base": [
+     23.076118445748804,
+     4.5,
+     23.076118445748833
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "Bein4"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "4.5 mm",
+    "name": "ElekPodestS1"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     201.0,
+     -20.0
+    ],
+    "p1": [
+     241.0,
+     -6.0
+    ],
+    "radius": "6.99 mm"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "5.5 mm",
+    "operation": "join",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "ElekPodest1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "4.5 mm",
+    "name": "ElekPodestS2"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     201.0,
+     -224.0
+    ],
+    "p1": [
+     241.0,
+     -210.0
+    ],
+    "radius": "6.99 mm"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "5.5 mm",
+    "operation": "join",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "ElekPodest2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.4 mm",
+    "base": [
+     189.2462120245875,
+     19.8,
+     189.24621202458746
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "BeinEinsatz1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.4 mm",
+    "base": [
+     40.75378797541252,
+     19.8,
+     189.2462120245875
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "BeinEinsatz2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.4 mm",
+    "base": [
+     189.24621202458746,
+     19.8,
+     40.75378797541249
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "BeinEinsatz3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.4 mm",
+    "base": [
+     23.076118445748804,
+     19.8,
+     23.076118445748833
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "BeinEinsatz4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.4 mm",
+    "base": [
+     221.0,
+     4.8,
+     13.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "ElekEinsatz1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.4 mm",
+    "base": [
+     221.0,
+     4.8,
+     217.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "ElekEinsatz2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.4 mm",
+    "base": [
+     10.85786437626905,
+     99.3,
+     10.85786437626905
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "RingEinsatz1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.4 mm",
+    "base": [
+     269.14213562373095,
+     99.3,
+     10.85786437626905
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "RingEinsatz2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.4 mm",
+    "base": [
+     269.14213562373095,
+     99.3,
+     219.14213562373095
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "RingEinsatz3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.4 mm",
+    "base": [
+     10.85786437626905,
+     99.3,
+     219.14213562373095
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Gehaeuse"
+    ],
+    "name": "RingEinsatz4"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "105.57 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     0.0,
+     -230.0
+    ],
+    "p1": [
+     280.0,
+     0.0
+    ],
+    "radius": "r_in"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "lid_t",
+    "name": "DeckelRohling"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body2",
+    "name": "Deckel"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "127.0 mm",
+    "height": "11.5 mm",
+    "base": [
+     115.0,
+     94.57,
+     115.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "EinlassStutzen"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "123.0 mm",
+    "height": "17.5 mm",
+    "base": [
+     115.0,
+     93.57,
+     115.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "EinlassBohrung"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      176.5,
+      94.57,
+      115.0
+     ]
+    ],
+    "radius": "1.5 mm",
+    "body": "Deckel",
+    "name": "StutzenRandInnen"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      176.5,
+      109.57,
+      115.0
+     ]
+    ],
+    "radius": "1.5 mm",
+    "body": "Deckel",
+    "name": "AnsaugRand"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "8.0 mm",
+    "base": [
+     10.85786437626905,
+     104.5,
+     10.85786437626905
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelLoch1"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.6 mm",
+    "top_diameter": "3 mm",
+    "height": "-1.8 mm",
+    "base": [
+     10.85786437626905,
+     109.57,
+     10.85786437626905
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelSenk1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "8.0 mm",
+    "base": [
+     269.14213562373095,
+     104.5,
+     10.85786437626905
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelLoch2"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.6 mm",
+    "top_diameter": "3 mm",
+    "height": "-1.8 mm",
+    "base": [
+     269.14213562373095,
+     109.57,
+     10.85786437626905
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelSenk2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "8.0 mm",
+    "base": [
+     269.14213562373095,
+     104.5,
+     219.14213562373095
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelLoch3"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.6 mm",
+    "top_diameter": "3 mm",
+    "height": "-1.8 mm",
+    "base": [
+     269.14213562373095,
+     109.57,
+     219.14213562373095
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelSenk3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "8.0 mm",
+    "base": [
+     10.85786437626905,
+     104.5,
+     219.14213562373095
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelLoch4"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.6 mm",
+    "top_diameter": "3 mm",
+    "height": "-1.8 mm",
+    "base": [
+     10.85786437626905,
+     109.57,
+     219.14213562373095
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "DeckelSenk4"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      140.0,
+      109.57,
+      0.0
+     ],
+     [
+      280.0,
+      109.57,
+      115.0
+     ],
+     [
+      140.0,
+      109.57,
+      230.0
+     ],
+     [
+      0.0,
+      109.57,
+      115.0
+     ],
+     [
+      7.322330470336315,
+      109.57,
+      7.322330470336315
+     ],
+     [
+      272.67766952966366,
+      109.57,
+      7.322330470336315
+     ],
+     [
+      272.67766952966366,
+      109.57,
+      222.6776695296637
+     ],
+     [
+      7.322330470336315,
+      109.57,
+      222.6776695296637
+     ]
+    ],
+    "radius": "1.0 mm",
+    "body": "Deckel",
+    "name": "DeckelRand"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "25.0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      80.0,
+      -80.0
+     ],
+     [
+      150.0,
+      -80.0
+     ],
+     [
+      150.0,
+      -150.0
+     ],
+     [
+      80.0,
+      -150.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "cross_t",
+    "name": "KreuzRohling"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body3",
+    "name": "Kreuz"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "25.0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      123.13172798364529,
+      -140.80939751330897
+     ],
+     [
+      180.40737725975566,
+      -198.08504678941932
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     189.2462120245875,
+     -189.24621202458746
+    ],
+    "start": [
+     180.40737725975566,
+     -198.08504678941932
+    ],
+    "sweep": 180.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      198.08504678941932,
+      -180.4073772597556
+     ],
+     [
+      140.80939751330897,
+      -123.13172798364529
+     ],
+     [
+      123.13172798364529,
+      -140.80939751330897
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "cross_t",
+    "operation": "join",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "Arm1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "25.0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      89.19060248669102,
+      -123.13172798364529
+     ],
+     [
+      31.914953210580677,
+      -180.40737725975566
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     40.75378797541252,
+     -189.2462120245875
+    ],
+    "start": [
+     31.914953210580677,
+     -180.40737725975566
+    ],
+    "sweep": 180.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      49.592622740244366,
+      -198.08504678941932
+     ],
+     [
+      106.86827201635471,
+      -140.80939751330897
+     ],
+     [
+      89.19060248669102,
+      -123.13172798364529
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "cross_t",
+    "operation": "join",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "Arm2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "25.0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      140.809397513309,
+      -106.86827201635471
+     ],
+     [
+      198.08504678941932,
+      -49.59262274024434
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     189.24621202458746,
+     -40.75378797541249
+    ],
+    "start": [
+     198.08504678941932,
+     -49.59262274024434
+    ],
+    "sweep": 180.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      180.4073772597556,
+      -31.914953210580652
+     ],
+     [
+      123.13172798364529,
+      -89.19060248669102
+     ],
+     [
+      140.809397513309,
+      -106.86827201635471
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "cross_t",
+    "operation": "join",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "Arm3"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "25.0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      106.86827201635471,
+      -89.19060248669102
+     ],
+     [
+      31.91495321058065,
+      -14.237283680916986
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     23.076118445748804,
+     -23.076118445748833
+    ],
+    "start": [
+     31.91495321058065,
+     -14.237283680916986
+    ],
+    "sweep": 180.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      14.237283680916962,
+      -31.914953210580677
+     ],
+     [
+      89.19060248669102,
+      -106.86827201635471
+     ],
+     [
+      106.86827201635471,
+      -89.19060248669102
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "cross_t",
+    "operation": "join",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "Arm4"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      132.32233047033634,
+      27.5,
+      150.0
+     ],
+     [
+      150.0,
+      27.5,
+      132.32233047033628
+     ],
+     [
+      80.0,
+      27.5,
+      132.32233047033634
+     ],
+     [
+      97.6776695296637,
+      27.5,
+      149.99999999999997
+     ],
+     [
+      150.0,
+      27.5,
+      97.67766952966367
+     ],
+     [
+      132.32233047033628,
+      27.5,
+      80.0
+     ],
+     [
+      97.67766952966367,
+      27.5,
+      80.0
+     ],
+     [
+      80.0,
+      27.5,
+      97.6776695296637
+     ]
+    ],
+    "radius": "6 mm",
+    "body": "Kreuz",
+    "name": "KreuzKehlen"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ped_d",
+    "height": "3.5 mm",
+    "base": [
+     135.50609665440987,
+     29.5,
+     135.50609665440987
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "LuefterPodest1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ped_d",
+    "height": "3.5 mm",
+    "base": [
+     94.49390334559013,
+     29.5,
+     135.50609665440987
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "LuefterPodest2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ped_d",
+    "height": "3.5 mm",
+    "base": [
+     94.49390334559013,
+     29.5,
+     94.49390334559013
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "LuefterPodest3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ped_d",
+    "height": "3.5 mm",
+    "base": [
+     135.50609665440987,
+     29.5,
+     94.49390334559013
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "LuefterPodest4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m4_clr",
+    "height": "12.0 mm",
+    "base": [
+     135.50609665440987,
+     24.0,
+     135.50609665440987
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "FanLoch1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m4_clr",
+    "height": "12.0 mm",
+    "base": [
+     94.49390334559013,
+     24.0,
+     135.50609665440987
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "FanLoch2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m4_clr",
+    "height": "12.0 mm",
+    "base": [
+     94.49390334559013,
+     24.0,
+     94.49390334559013
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "FanLoch3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m4_clr",
+    "height": "12.0 mm",
+    "base": [
+     135.50609665440987,
+     24.0,
+     94.49390334559013
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "FanLoch4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "9.0 mm",
+    "base": [
+     189.2462120245875,
+     24.0,
+     189.24621202458746
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "KreuzLoch1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "9.0 mm",
+    "base": [
+     40.75378797541252,
+     24.0,
+     189.2462120245875
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "KreuzLoch2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "9.0 mm",
+    "base": [
+     189.24621202458746,
+     24.0,
+     40.75378797541249
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "KreuzLoch3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "9.0 mm",
+    "base": [
+     23.076118445748804,
+     24.0,
+     23.076118445748833
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Kreuz"
+    ],
+    "name": "KreuzLoch4"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "10.0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      216.0,
+      -5.0
+     ],
+     [
+      250.0,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     250.0,
+     -30.0
+    ],
+    "start": [
+     250.0,
+     -5.0
+    ],
+    "sweep": -90.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      275.0,
+      -30.0
+     ],
+     [
+      275.0,
+      -200.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     250.0,
+     -200.0
+    ],
+    "start": [
+     275.0,
+     -200.0
+    ],
+    "sweep": -90.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      250.0,
+      -225.0
+     ],
+     [
+      216.0,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     216.0,
+     -219.0
+    ],
+    "start": [
+     216.0,
+     -225.0
+    ],
+    "sweep": -90.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.0,
+      -219.0
+     ],
+     [
+      210.0,
+      -11.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     216.0,
+     -11.0
+    ],
+    "start": [
+     210.0,
+     -11.0
+    ],
+    "sweep": -90.0
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "60.0 mm",
+    "name": "SchaleHintenRohling"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body4",
+    "name": "SchaleHinten"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "sk_d",
+    "height": "teller_t",
+    "base": [
+     95.0,
+     0.0,
+     95.0
+    ],
+    "axis": "Y",
+    "name": "StutzenRohling"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body5",
+    "name": "Stutzen"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "st_od",
+    "height": "st_len",
+    "base": [
+     95.0,
+     -45.0,
+     95.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Stutzen"
+    ],
+    "name": "Luftrohr"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cb_od",
+    "height": "st_len",
+    "base": [
+     95.0,
+     -45.0,
+     31.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Stutzen"
+    ],
+    "name": "KabelRohr"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "st_bore",
+    "height": "50.0 mm",
+    "base": [
+     95.0,
+     -46.0,
+     95.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Stutzen"
+    ],
+    "name": "LuftBohrung"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cb_id",
+    "height": "50.0 mm",
+    "base": [
+     95.0,
+     -46.0,
+     31.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Stutzen"
+    ],
+    "name": "KabelBohrung"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "190.0 mm",
+    "height": "fan_h",
+    "base": [
+     115.0,
+     33.0,
+     115.0
+    ],
+    "axis": "Y",
+    "name": "Rad"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body6",
+    "name": "Luefter"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "132.8 mm",
+    "height": "21 mm",
+    "base": [
+     115.0,
+     81.5,
+     115.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Luefter"
+    ],
+    "name": "LuefterMund"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "104.52 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     0.1,
+     -229.9
+    ],
+    "p1": [
+     279.9,
+     -0.1
+    ],
+    "radius": "24.9 mm"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "gasket_t",
+    "name": "DichtungRohling"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body7",
+    "name": "Dichtung"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "pocket_y"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     9.7,
+     -220.3
+    ],
+    "p1": [
+     270.3,
+     -9.7
+    ],
+    "radius": "15.3 mm"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "2.05 mm",
+    "operation": "cut",
+    "targets": [
+     "Dichtung"
+    ],
+    "name": "DichtungInnen"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3.6 mm",
+    "height": "2.05 mm",
+    "base": [
+     10.85786437626905,
+     104.0,
+     10.85786437626905
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Dichtung"
+    ],
+    "name": "DichtungLoch1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3.6 mm",
+    "height": "2.05 mm",
+    "base": [
+     269.14213562373095,
+     104.0,
+     10.85786437626905
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Dichtung"
+    ],
+    "name": "DichtungLoch2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3.6 mm",
+    "height": "2.05 mm",
+    "base": [
+     269.14213562373095,
+     104.0,
+     219.14213562373095
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Dichtung"
+    ],
+    "name": "DichtungLoch3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3.6 mm",
+    "height": "2.05 mm",
+    "base": [
+     10.85786437626905,
+     104.0,
+     219.14213562373095
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Dichtung"
+    ],
+    "name": "DichtungLoch4"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "15.0 mm",
+    "name": "SH_InnenS"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      216.0,
+      -10.0
+     ],
+     [
+      250.0,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     250.0,
+     -30.0
+    ],
+    "start": [
+     250.0,
+     -10.0
+    ],
+    "sweep": -90.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -30.0
+     ],
+     [
+      270.0,
+      -200.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     250.0,
+     -200.0
+    ],
+    "start": [
+     270.0,
+     -200.0
+    ],
+    "sweep": -90.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      250.0,
+      -220.0
+     ],
+     [
+      216.0,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     216.0,
+     -219.0
+    ],
+    "start": [
+     216.0,
+     -220.0
+    ],
+    "sweep": -90.0
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -219.0
+     ],
+     [
+      215.0,
+      -11.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     216.0,
+     -11.0
+    ],
+    "start": [
+     215.0,
+     -11.0
+    ],
+    "sweep": -90.0
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "55.0 mm",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "SH_Innen"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "15.0 mm",
+    "name": "SH_FreiS"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     205.0,
+     -225.0
+    ],
+    "p1": [
+     242.5,
+     -5.0
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "55.0 mm",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "SH_Frei"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "45.0 mm",
+    "name": "SH_Lasche1S"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      252.0,
+      -6.0
+     ],
+     [
+      271.0,
+      -6.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      271.0,
+      -6.0
+     ],
+     [
+      271.0,
+      -20.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      271.0,
+      -20.0
+     ],
+     [
+      252.0,
+      -20.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      252.0,
+      -20.0
+     ],
+     [
+      252.0,
+      -6.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "20.0 mm",
+    "operation": "join",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "SH_Lasche1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.3 mm",
+    "base": [
+     261.0,
+     59.9,
+     13.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "SH_LascheEinsatz1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "45.0 mm",
+    "name": "SH_Lasche2S"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      252.0,
+      -210.0
+     ],
+     [
+      271.0,
+      -210.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      271.0,
+      -210.0
+     ],
+     [
+      271.0,
+      -224.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      271.0,
+      -224.0
+     ],
+     [
+      252.0,
+      -224.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      252.0,
+      -224.0
+     ],
+     [
+      252.0,
+      -210.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "20.0 mm",
+    "operation": "join",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "SH_Lasche2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.3 mm",
+    "base": [
+     261.0,
+     59.9,
+     217.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "SH_LascheEinsatz2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "12.0 mm",
+    "name": "SH_Block1S"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      236.0,
+      -117.0
+     ],
+     [
+      262.0,
+      -117.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      262.0,
+      -117.0
+     ],
+     [
+      262.0,
+      -135.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      262.0,
+      -135.0
+     ],
+     [
+      236.0,
+      -135.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      236.0,
+      -135.0
+     ],
+     [
+      236.0,
+      -117.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "28.0 mm",
+    "operation": "join",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "SH_Block1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ins_d",
+    "height": "5.3 mm",
+    "base": [
+     248.0,
+     30.0,
+     116.9
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "SH_Block1Einsatz"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "9.0 mm",
+    "base": [
+     221.0,
+     8.0,
+     13.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "SH_Loch1"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.6 mm",
+    "top_diameter": "3 mm",
+    "height": "-1.8 mm",
+    "base": [
+     221.0,
+     15.0,
+     13.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "SH_Senk1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "9.0 mm",
+    "base": [
+     221.0,
+     8.0,
+     217.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "SH_Loch2"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.6 mm",
+    "top_diameter": "3 mm",
+    "height": "-1.8 mm",
+    "base": [
+     221.0,
+     15.0,
+     217.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "SH_Senk2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "10.0 mm",
+    "name": "AHT_AussenS"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      196.0,
+      -3.0
+     ],
+     [
+      211.0,
+      -3.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.0,
+      -3.0
+     ],
+     [
+      211.0,
+      -25.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.0,
+      -25.0
+     ],
+     [
+      196.0,
+      -25.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      196.0,
+      -25.0
+     ],
+     [
+      196.0,
+      -3.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "22.0 mm",
+    "operation": "join",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "AHT_Aussen"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "15.0 mm",
+    "name": "AHT_InnenS"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     198.0,
+     -23.0
+    ],
+    "p1": [
+     212.0,
+     -5.0
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "15.0 mm",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "AHT_Innen"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "4.0 mm",
+    "base": [
+     195.0,
+     20.0,
+     14.0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "AHT_LochR1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "4.0 mm",
+    "base": [
+     195.0,
+     26.0,
+     14.0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "AHT_LochR2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "4.0 mm",
+    "base": [
+     201.0,
+     24.0,
+     2.0
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "AHT_LochZ01"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "4.0 mm",
+    "base": [
+     201.0,
+     24.0,
+     22.0
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "AHT_LochZ11"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "4.0 mm",
+    "base": [
+     207.0,
+     24.0,
+     2.0
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "AHT_LochZ02"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "4.0 mm",
+    "base": [
+     207.0,
+     24.0,
+     22.0
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "AHT_LochZ12"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "4.0 mm",
+    "base": [
+     203.0,
+     29.0,
+     10.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "AHT_LochF1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "9.0 mm",
+    "base": [
+     203.0,
+     8.0,
+     10.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "AHT_LochB1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "4.0 mm",
+    "base": [
+     203.0,
+     29.0,
+     18.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "AHT_LochF2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.0 mm",
+    "height": "9.0 mm",
+    "base": [
+     203.0,
+     8.0,
+     18.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleHinten"
+    ],
+    "name": "AHT_LochB2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "15.0 mm",
+    "name": "SV_RechtsS"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.0,
+      -10.5
+     ],
+     [
+      210.0,
+      -50.1925930159214
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     115.0,
+     -115.0
+    ],
+    "start": [
+     210.0,
+     -50.1925930159214
+    ],
+    "sweep": -68.60230551358312
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.0,
+      -179.8074069840786
+     ],
+     [
+      210.0,
+      -219.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.0,
+      -219.5
+     ],
+     [
+      215.0,
+      -219.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -219.5
+     ],
+     [
+      215.0,
+      -179.8074069840786
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     120.0,
+     -115.0
+    ],
+    "start": [
+     215.0,
+     -179.8074069840786
+    ],
+    "sweep": 68.60230551358312
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -50.1925930159214
+     ],
+     [
+      215.0,
+      -10.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -10.5
+     ],
+     [
+      210.0,
+      -10.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "55.0 mm",
+    "name": "SV_Rechts"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body8",
+    "name": "SchaleVorne"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "65.0 mm",
+    "name": "SV_FrontS"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      216.0,
+      -10.0
+     ],
+     [
+      216.85,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      216.85,
+      -10.0
+     ],
+     [
+      217.7,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      217.7,
+      -10.0
+     ],
+     [
+      218.55,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      218.55,
+      -10.0
+     ],
+     [
+      219.4,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      219.4,
+      -10.0
+     ],
+     [
+      220.25,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      220.25,
+      -10.0
+     ],
+     [
+      221.1,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      221.1,
+      -10.0
+     ],
+     [
+      221.95,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      221.95,
+      -10.0
+     ],
+     [
+      222.8,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      222.8,
+      -10.0
+     ],
+     [
+      223.65,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      223.65,
+      -10.0
+     ],
+     [
+      224.5,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      224.5,
+      -10.0
+     ],
+     [
+      225.35,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      225.35,
+      -10.0
+     ],
+     [
+      226.2,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      226.2,
+      -10.0
+     ],
+     [
+      227.05,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      227.05,
+      -10.0
+     ],
+     [
+      227.9,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      227.9,
+      -10.0
+     ],
+     [
+      228.75,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      228.75,
+      -10.0
+     ],
+     [
+      229.6,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      229.6,
+      -10.0
+     ],
+     [
+      230.45,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      230.45,
+      -10.0
+     ],
+     [
+      231.3,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      231.3,
+      -10.0
+     ],
+     [
+      232.15,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      232.15,
+      -10.0
+     ],
+     [
+      233.0,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      233.0,
+      -10.0
+     ],
+     [
+      233.85,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      233.85,
+      -10.0
+     ],
+     [
+      234.7,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      234.7,
+      -10.0
+     ],
+     [
+      235.55,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      235.55,
+      -10.0
+     ],
+     [
+      236.4,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      236.4,
+      -10.0
+     ],
+     [
+      237.25,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      237.25,
+      -10.0
+     ],
+     [
+      238.1,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      238.1,
+      -10.0
+     ],
+     [
+      238.95,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      238.95,
+      -10.0
+     ],
+     [
+      239.8,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      239.8,
+      -10.0
+     ],
+     [
+      240.65,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      240.65,
+      -10.0
+     ],
+     [
+      241.5,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      241.5,
+      -10.0
+     ],
+     [
+      242.35,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      242.35,
+      -10.0
+     ],
+     [
+      243.2,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      243.2,
+      -10.0
+     ],
+     [
+      244.05,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      244.05,
+      -10.0
+     ],
+     [
+      244.9,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      244.9,
+      -10.0
+     ],
+     [
+      245.75,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      245.75,
+      -10.0
+     ],
+     [
+      246.6,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      246.6,
+      -10.0
+     ],
+     [
+      247.45,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      247.45,
+      -10.0
+     ],
+     [
+      248.3,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      248.3,
+      -10.0
+     ],
+     [
+      249.15,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      249.15,
+      -10.0
+     ],
+     [
+      250.0,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      250.0,
+      -10.0
+     ],
+     [
+      250.78519631518137,
+      -10.015419275185543
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      250.78519631518137,
+      -10.015419275185543
+     ],
+     [
+      251.5691819145569,
+      -10.061653325337442
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      251.5691819145569,
+      -10.061653325337442
+     ],
+     [
+      252.35074794915676,
+      -10.138630860901475
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      252.35074794915676,
+      -10.138630860901475
+     ],
+     [
+      253.1286893008046,
+      -10.246233188097243
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      253.1286893008046,
+      -10.246233188097243
+     ],
+     [
+      253.90180644032256,
+      -10.384294391935391
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      253.90180644032256,
+      -10.384294391935391
+     ],
+     [
+      254.6689072771181,
+      -10.552601592046468
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      254.6689072771181,
+      -10.552601592046468
+     ],
+     [
+      255.42880899730147,
+      -10.750895270927053
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      255.42880899730147,
+      -10.750895270927053
+     ],
+     [
+      256.180339887499,
+      -10.97886967409693
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      256.180339887499,
+      -10.97886967409693
+     ],
+     [
+      256.92234114154985,
+      -11.236173281550318
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      256.92234114154985,
+      -11.236173281550318
+     ],
+     [
+      257.6536686473018,
+      -11.522409349774264
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      257.6536686473018,
+      -11.522409349774264
+     ],
+     [
+      258.37319475074855,
+      -11.837136523498376
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      258.37319475074855,
+      -11.837136523498376
+     ],
+     [
+      259.07980999479093,
+      -12.179869516232642
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      259.07980999479093,
+      -12.179869516232642
+     ],
+     [
+      259.7724248299391,
+      -12.55007985854406
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      259.7724248299391,
+      -12.55007985854406
+     ],
+     [
+      260.44997129431897,
+      -12.947196712918156
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      260.44997129431897,
+      -12.947196712918156
+     ],
+     [
+      261.11140466039205,
+      -13.370607753949095
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      261.11140466039205,
+      -13.370607753949095
+     ],
+     [
+      261.7557050458495,
+      -13.819660112501051
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      261.7557050458495,
+      -13.819660112501051
+     ],
+     [
+      262.3818789861967,
+      -14.293661382385102
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      262.3818789861967,
+      -14.293661382385102
+     ],
+     [
+      262.98896096660366,
+      -14.791880687999381
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      262.98896096660366,
+      -14.791880687999381
+     ],
+     [
+      263.57601491065884,
+      -15.31354981128629
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      263.57601491065884,
+      -15.31354981128629
+     ],
+     [
+      264.14213562373095,
+      -15.85786437626905
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      264.14213562373095,
+      -15.85786437626905
+     ],
+     [
+      264.6864501887137,
+      -16.423985089341166
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      264.6864501887137,
+      -16.423985089341166
+     ],
+     [
+      265.20811931200063,
+      -17.011039033396322
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      265.20811931200063,
+      -17.011039033396322
+     ],
+     [
+      265.7063386176149,
+      -17.61812101380332
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      265.7063386176149,
+      -17.61812101380332
+     ],
+     [
+      266.180339887499,
+      -18.244294954150536
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      266.180339887499,
+      -18.244294954150536
+     ],
+     [
+      266.6293922460509,
+      -18.888595339607956
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      266.6293922460509,
+      -18.888595339607956
+     ],
+     [
+      267.0528032870818,
+      -19.550028705681022
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      267.0528032870818,
+      -19.550028705681022
+     ],
+     [
+      267.44992014145595,
+      -20.227575170060902
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      267.44992014145595,
+      -20.227575170060902
+     ],
+     [
+      267.82013048376734,
+      -20.920190005209065
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      267.82013048376734,
+      -20.920190005209065
+     ],
+     [
+      268.1628634765016,
+      -21.62680524925144
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      268.1628634765016,
+      -21.62680524925144
+     ],
+     [
+      268.47759065022575,
+      -22.346331352698204
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      268.47759065022575,
+      -22.346331352698204
+     ],
+     [
+      268.7638267184497,
+      -23.077658858450143
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      268.7638267184497,
+      -23.077658858450143
+     ],
+     [
+      269.0211303259031,
+      -23.81966011250105
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.0211303259031,
+      -23.81966011250105
+     ],
+     [
+      269.24910472907294,
+      -24.571191002698516
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.24910472907294,
+      -24.571191002698516
+     ],
+     [
+      269.44739840795353,
+      -25.33109272288189
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.44739840795353,
+      -25.33109272288189
+     ],
+     [
+      269.6157056080646,
+      -26.098193559677433
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.6157056080646,
+      -26.098193559677433
+     ],
+     [
+      269.7537668119028,
+      -26.871310699195384
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.7537668119028,
+      -26.871310699195384
+     ],
+     [
+      269.86136913909854,
+      -27.64925205084325
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.86136913909854,
+      -27.64925205084325
+     ],
+     [
+      269.93834667466257,
+      -28.4308180854431
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.93834667466257,
+      -28.4308180854431
+     ],
+     [
+      269.98458072481446,
+      -29.214803684818627
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.98458072481446,
+      -29.214803684818627
+     ],
+     [
+      270.0,
+      -30.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -30.0
+     ],
+     [
+      270.0,
+      -34.25
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -34.25
+     ],
+     [
+      270.0,
+      -38.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -38.5
+     ],
+     [
+      270.0,
+      -42.75
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -42.75
+     ],
+     [
+      270.0,
+      -47.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -47.0
+     ],
+     [
+      270.0,
+      -51.25
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -51.25
+     ],
+     [
+      270.0,
+      -55.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -55.5
+     ],
+     [
+      270.0,
+      -59.75
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -59.75
+     ],
+     [
+      270.0,
+      -64.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -64.0
+     ],
+     [
+      270.0,
+      -68.25
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -68.25
+     ],
+     [
+      270.0,
+      -72.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -72.5
+     ],
+     [
+      270.0,
+      -76.75
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -76.75
+     ],
+     [
+      270.0,
+      -81.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -81.0
+     ],
+     [
+      270.0,
+      -85.25
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -85.25
+     ],
+     [
+      270.0,
+      -89.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -89.5
+     ],
+     [
+      270.0,
+      -93.75
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -93.75
+     ],
+     [
+      270.0,
+      -98.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -98.0
+     ],
+     [
+      270.0,
+      -102.25
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -102.25
+     ],
+     [
+      270.0,
+      -106.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -106.5
+     ],
+     [
+      270.0,
+      -110.75
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -110.75
+     ],
+     [
+      270.0,
+      -115.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -115.0
+     ],
+     [
+      270.0,
+      -119.25
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -119.25
+     ],
+     [
+      270.0,
+      -123.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -123.5
+     ],
+     [
+      270.0,
+      -127.75
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -127.75
+     ],
+     [
+      270.0,
+      -132.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -132.0
+     ],
+     [
+      270.0,
+      -136.25
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -136.25
+     ],
+     [
+      270.0,
+      -140.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -140.5
+     ],
+     [
+      270.0,
+      -144.75
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -144.75
+     ],
+     [
+      270.0,
+      -149.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -149.0
+     ],
+     [
+      270.0,
+      -153.25
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -153.25
+     ],
+     [
+      270.0,
+      -157.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -157.5
+     ],
+     [
+      270.0,
+      -161.75
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -161.75
+     ],
+     [
+      270.0,
+      -166.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -166.0
+     ],
+     [
+      270.0,
+      -170.25
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -170.25
+     ],
+     [
+      270.0,
+      -174.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -174.5
+     ],
+     [
+      270.0,
+      -178.75
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -178.75
+     ],
+     [
+      270.0,
+      -183.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -183.0
+     ],
+     [
+      270.0,
+      -187.25
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -187.25
+     ],
+     [
+      270.0,
+      -191.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -191.5
+     ],
+     [
+      270.0,
+      -195.75
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -195.75
+     ],
+     [
+      270.0,
+      -200.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      270.0,
+      -200.0
+     ],
+     [
+      269.98458072481446,
+      -200.78519631518137
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.98458072481446,
+      -200.78519631518137
+     ],
+     [
+      269.93834667466257,
+      -201.5691819145569
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.93834667466257,
+      -201.5691819145569
+     ],
+     [
+      269.86136913909854,
+      -202.35074794915676
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.86136913909854,
+      -202.35074794915676
+     ],
+     [
+      269.7537668119028,
+      -203.1286893008046
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.7537668119028,
+      -203.1286893008046
+     ],
+     [
+      269.6157056080646,
+      -203.90180644032256
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.6157056080646,
+      -203.90180644032256
+     ],
+     [
+      269.44739840795353,
+      -204.6689072771181
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.44739840795353,
+      -204.6689072771181
+     ],
+     [
+      269.24910472907294,
+      -205.42880899730147
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.24910472907294,
+      -205.42880899730147
+     ],
+     [
+      269.0211303259031,
+      -206.18033988749895
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      269.0211303259031,
+      -206.18033988749895
+     ],
+     [
+      268.7638267184497,
+      -206.92234114154985
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      268.7638267184497,
+      -206.92234114154985
+     ],
+     [
+      268.47759065022575,
+      -207.6536686473018
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      268.47759065022575,
+      -207.6536686473018
+     ],
+     [
+      268.1628634765016,
+      -208.37319475074855
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      268.1628634765016,
+      -208.37319475074855
+     ],
+     [
+      267.82013048376734,
+      -209.07980999479093
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      267.82013048376734,
+      -209.07980999479093
+     ],
+     [
+      267.44992014145595,
+      -209.7724248299391
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      267.44992014145595,
+      -209.7724248299391
+     ],
+     [
+      267.0528032870818,
+      -210.44997129431897
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      267.0528032870818,
+      -210.44997129431897
+     ],
+     [
+      266.6293922460509,
+      -211.11140466039205
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      266.6293922460509,
+      -211.11140466039205
+     ],
+     [
+      266.180339887499,
+      -211.75570504584945
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      266.180339887499,
+      -211.75570504584945
+     ],
+     [
+      265.7063386176149,
+      -212.38187898619668
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      265.7063386176149,
+      -212.38187898619668
+     ],
+     [
+      265.20811931200063,
+      -212.98896096660368
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      265.20811931200063,
+      -212.98896096660368
+     ],
+     [
+      264.6864501887137,
+      -213.57601491065884
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      264.6864501887137,
+      -213.57601491065884
+     ],
+     [
+      264.14213562373095,
+      -214.14213562373095
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      264.14213562373095,
+      -214.14213562373095
+     ],
+     [
+      263.57601491065884,
+      -214.6864501887137
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      263.57601491065884,
+      -214.6864501887137
+     ],
+     [
+      262.98896096660366,
+      -215.2081193120006
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      262.98896096660366,
+      -215.2081193120006
+     ],
+     [
+      262.3818789861967,
+      -215.7063386176149
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      262.3818789861967,
+      -215.7063386176149
+     ],
+     [
+      261.7557050458495,
+      -216.18033988749895
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      261.7557050458495,
+      -216.18033988749895
+     ],
+     [
+      261.11140466039205,
+      -216.6293922460509
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      261.11140466039205,
+      -216.6293922460509
+     ],
+     [
+      260.44997129431897,
+      -217.05280328708184
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      260.44997129431897,
+      -217.05280328708184
+     ],
+     [
+      259.7724248299391,
+      -217.44992014145595
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      259.7724248299391,
+      -217.44992014145595
+     ],
+     [
+      259.07980999479093,
+      -217.82013048376734
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      259.07980999479093,
+      -217.82013048376734
+     ],
+     [
+      258.37319475074855,
+      -218.16286347650163
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      258.37319475074855,
+      -218.16286347650163
+     ],
+     [
+      257.6536686473018,
+      -218.47759065022575
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      257.6536686473018,
+      -218.47759065022575
+     ],
+     [
+      256.92234114154985,
+      -218.76382671844968
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      256.92234114154985,
+      -218.76382671844968
+     ],
+     [
+      256.180339887499,
+      -219.02113032590307
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      256.180339887499,
+      -219.02113032590307
+     ],
+     [
+      255.42880899730147,
+      -219.24910472907294
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      255.42880899730147,
+      -219.24910472907294
+     ],
+     [
+      254.6689072771181,
+      -219.44739840795353
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      254.6689072771181,
+      -219.44739840795353
+     ],
+     [
+      253.90180644032256,
+      -219.61570560806462
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      253.90180644032256,
+      -219.61570560806462
+     ],
+     [
+      253.1286893008046,
+      -219.75376681190275
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      253.1286893008046,
+      -219.75376681190275
+     ],
+     [
+      252.35074794915676,
+      -219.8613691390985
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      252.35074794915676,
+      -219.8613691390985
+     ],
+     [
+      251.5691819145569,
+      -219.93834667466257
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      251.5691819145569,
+      -219.93834667466257
+     ],
+     [
+      250.78519631518137,
+      -219.98458072481446
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      250.78519631518137,
+      -219.98458072481446
+     ],
+     [
+      250.0,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      250.0,
+      -220.0
+     ],
+     [
+      249.15,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      249.15,
+      -220.0
+     ],
+     [
+      248.3,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      248.3,
+      -220.0
+     ],
+     [
+      247.45,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      247.45,
+      -220.0
+     ],
+     [
+      246.6,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      246.6,
+      -220.0
+     ],
+     [
+      245.75,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      245.75,
+      -220.0
+     ],
+     [
+      244.9,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      244.9,
+      -220.0
+     ],
+     [
+      244.05,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      244.05,
+      -220.0
+     ],
+     [
+      243.2,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      243.2,
+      -220.0
+     ],
+     [
+      242.35,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      242.35,
+      -220.0
+     ],
+     [
+      241.5,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      241.5,
+      -220.0
+     ],
+     [
+      240.65,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      240.65,
+      -220.0
+     ],
+     [
+      239.8,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      239.8,
+      -220.0
+     ],
+     [
+      238.95,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      238.95,
+      -220.0
+     ],
+     [
+      238.1,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      238.1,
+      -220.0
+     ],
+     [
+      237.25,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      237.25,
+      -220.0
+     ],
+     [
+      236.4,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      236.4,
+      -220.0
+     ],
+     [
+      235.55,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      235.55,
+      -220.0
+     ],
+     [
+      234.7,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      234.7,
+      -220.0
+     ],
+     [
+      233.85,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      233.85,
+      -220.0
+     ],
+     [
+      233.0,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      233.0,
+      -220.0
+     ],
+     [
+      232.15,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      232.15,
+      -220.0
+     ],
+     [
+      231.3,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      231.3,
+      -220.0
+     ],
+     [
+      230.45,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      230.45,
+      -220.0
+     ],
+     [
+      229.6,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      229.6,
+      -220.0
+     ],
+     [
+      228.75,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      228.75,
+      -220.0
+     ],
+     [
+      227.9,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      227.9,
+      -220.0
+     ],
+     [
+      227.05,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      227.05,
+      -220.0
+     ],
+     [
+      226.2,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      226.2,
+      -220.0
+     ],
+     [
+      225.35,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      225.35,
+      -220.0
+     ],
+     [
+      224.5,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      224.5,
+      -220.0
+     ],
+     [
+      223.65,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      223.65,
+      -220.0
+     ],
+     [
+      222.8,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      222.8,
+      -220.0
+     ],
+     [
+      221.95,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      221.95,
+      -220.0
+     ],
+     [
+      221.1,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      221.1,
+      -220.0
+     ],
+     [
+      220.25,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      220.25,
+      -220.0
+     ],
+     [
+      219.4,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      219.4,
+      -220.0
+     ],
+     [
+      218.55,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      218.55,
+      -220.0
+     ],
+     [
+      217.7,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      217.7,
+      -220.0
+     ],
+     [
+      216.85,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      216.85,
+      -220.0
+     ],
+     [
+      216.0,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      216.0,
+      -220.0
+     ],
+     [
+      215.96074018424093,
+      -219.99922903624073
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.96074018424093,
+      -219.99922903624073
+     ],
+     [
+      215.92154090427215,
+      -219.99691733373314
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.92154090427215,
+      -219.99691733373314
+     ],
+     [
+      215.88246260254218,
+      -219.99306845695492
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.88246260254218,
+      -219.99306845695492
+     ],
+     [
+      215.84356553495977,
+      -219.98768834059513
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.84356553495977,
+      -219.98768834059513
+     ],
+     [
+      215.80490967798386,
+      -219.98078528040324
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.80490967798386,
+      -219.98078528040324
+     ],
+     [
+      215.7665546361441,
+      -219.97236992039768
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.7665546361441,
+      -219.97236992039768
+     ],
+     [
+      215.72855955013492,
+      -219.96245523645365
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.72855955013492,
+      -219.96245523645365
+     ],
+     [
+      215.69098300562504,
+      -219.95105651629515
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.69098300562504,
+      -219.95105651629515
+     ],
+     [
+      215.6538829429225,
+      -219.93819133592248
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.6538829429225,
+      -219.93819133592248
+     ],
+     [
+      215.6173165676349,
+      -219.92387953251128
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.6173165676349,
+      -219.92387953251128
+     ],
+     [
+      215.58134026246256,
+      -219.9081431738251
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.58134026246256,
+      -219.9081431738251
+     ],
+     [
+      215.54600950026045,
+      -219.89100652418836
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.54600950026045,
+      -219.89100652418836
+     ],
+     [
+      215.51137875850304,
+      -219.87249600707278
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.51137875850304,
+      -219.87249600707278
+     ],
+     [
+      215.47750143528404,
+      -219.85264016435409
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.47750143528404,
+      -219.85264016435409
+     ],
+     [
+      215.4444297669804,
+      -219.83146961230256
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.4444297669804,
+      -219.83146961230256
+     ],
+     [
+      215.41221474770754,
+      -219.80901699437496
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.41221474770754,
+      -219.80901699437496
+     ],
+     [
+      215.38090605069016,
+      -219.78531693088075
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.38090605069016,
+      -219.78531693088075
+     ],
+     [
+      215.35055195166981,
+      -219.76040596560003
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.35055195166981,
+      -219.76040596560003
+     ],
+     [
+      215.32119925446705,
+      -219.73432250943569
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.32119925446705,
+      -219.73432250943569
+     ],
+     [
+      215.29289321881345,
+      -219.70710678118655
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.29289321881345,
+      -219.70710678118655
+     ],
+     [
+      215.26567749056431,
+      -219.67880074553295
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.26567749056431,
+      -219.67880074553295
+     ],
+     [
+      215.23959403439997,
+      -219.64944804833019
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.23959403439997,
+      -219.64944804833019
+     ],
+     [
+      215.21468306911925,
+      -219.61909394930984
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.21468306911925,
+      -219.61909394930984
+     ],
+     [
+      215.19098300562504,
+      -219.58778525229246
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.19098300562504,
+      -219.58778525229246
+     ],
+     [
+      215.16853038769744,
+      -219.5555702330196
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.16853038769744,
+      -219.5555702330196
+     ],
+     [
+      215.14735983564591,
+      -219.52249856471596
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.14735983564591,
+      -219.52249856471596
+     ],
+     [
+      215.12750399292722,
+      -219.48862124149696
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.12750399292722,
+      -219.48862124149696
+     ],
+     [
+      215.10899347581164,
+      -219.45399049973955
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.10899347581164,
+      -219.45399049973955
+     ],
+     [
+      215.09185682617493,
+      -219.41865973753744
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.09185682617493,
+      -219.41865973753744
+     ],
+     [
+      215.07612046748872,
+      -219.3826834323651
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.07612046748872,
+      -219.3826834323651
+     ],
+     [
+      215.06180866407752,
+      -219.3461170570775
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.06180866407752,
+      -219.3461170570775
+     ],
+     [
+      215.04894348370485,
+      -219.30901699437496
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.04894348370485,
+      -219.30901699437496
+     ],
+     [
+      215.03754476354635,
+      -219.27144044986508
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.03754476354635,
+      -219.27144044986508
+     ],
+     [
+      215.02763007960232,
+      -219.2334453638559
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.02763007960232,
+      -219.2334453638559
+     ],
+     [
+      215.01921471959676,
+      -219.19509032201614
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.01921471959676,
+      -219.19509032201614
+     ],
+     [
+      215.01231165940487,
+      -219.15643446504023
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.01231165940487,
+      -219.15643446504023
+     ],
+     [
+      215.00693154304508,
+      -219.11753739745782
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.00693154304508,
+      -219.11753739745782
+     ],
+     [
+      215.00308266626686,
+      -219.07845909572785
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.00308266626686,
+      -219.07845909572785
+     ],
+     [
+      215.00077096375927,
+      -219.03925981575907
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.00077096375927,
+      -219.03925981575907
+     ],
+     [
+      215.0,
+      -219.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -219.0
+     ],
+     [
+      215.0,
+      -213.8
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -213.8
+     ],
+     [
+      215.0,
+      -208.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -208.6
+     ],
+     [
+      215.0,
+      -203.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -203.4
+     ],
+     [
+      215.0,
+      -198.2
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -198.2
+     ],
+     [
+      215.0,
+      -193.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -193.0
+     ],
+     [
+      215.0,
+      -187.8
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -187.8
+     ],
+     [
+      215.0,
+      -182.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -182.6
+     ],
+     [
+      215.0,
+      -177.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -177.4
+     ],
+     [
+      215.0,
+      -172.2
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -172.2
+     ],
+     [
+      215.0,
+      -167.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -167.0
+     ],
+     [
+      215.0,
+      -161.8
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -161.8
+     ],
+     [
+      215.0,
+      -156.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -156.6
+     ],
+     [
+      215.0,
+      -151.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -151.4
+     ],
+     [
+      215.0,
+      -146.2
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -146.2
+     ],
+     [
+      215.0,
+      -141.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -141.0
+     ],
+     [
+      215.0,
+      -135.8
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -135.8
+     ],
+     [
+      215.0,
+      -130.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -130.6
+     ],
+     [
+      215.0,
+      -125.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -125.4
+     ],
+     [
+      215.0,
+      -120.2
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -120.2
+     ],
+     [
+      215.0,
+      -115.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -115.0
+     ],
+     [
+      215.0,
+      -109.8
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -109.8
+     ],
+     [
+      215.0,
+      -104.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -104.6
+     ],
+     [
+      215.0,
+      -99.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -99.4
+     ],
+     [
+      215.0,
+      -94.2
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -94.2
+     ],
+     [
+      215.0,
+      -89.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -89.0
+     ],
+     [
+      215.0,
+      -83.80000000000001
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -83.80000000000001
+     ],
+     [
+      215.0,
+      -78.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -78.6
+     ],
+     [
+      215.0,
+      -73.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -73.4
+     ],
+     [
+      215.0,
+      -68.19999999999999
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -68.19999999999999
+     ],
+     [
+      215.0,
+      -63.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -63.0
+     ],
+     [
+      215.0,
+      -57.80000000000001
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -57.80000000000001
+     ],
+     [
+      215.0,
+      -52.599999999999994
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -52.599999999999994
+     ],
+     [
+      215.0,
+      -47.400000000000006
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -47.400000000000006
+     ],
+     [
+      215.0,
+      -42.19999999999999
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -42.19999999999999
+     ],
+     [
+      215.0,
+      -37.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -37.0
+     ],
+     [
+      215.0,
+      -31.80000000000001
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -31.80000000000001
+     ],
+     [
+      215.0,
+      -26.599999999999994
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -26.599999999999994
+     ],
+     [
+      215.0,
+      -21.400000000000006
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -21.400000000000006
+     ],
+     [
+      215.0,
+      -16.19999999999999
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -16.19999999999999
+     ],
+     [
+      215.0,
+      -11.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0,
+      -11.0
+     ],
+     [
+      215.00077096375927,
+      -10.960740184240931
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.00077096375927,
+      -10.960740184240931
+     ],
+     [
+      215.00308266626686,
+      -10.921540904272156
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.00308266626686,
+      -10.921540904272156
+     ],
+     [
+      215.00693154304508,
+      -10.882462602542162
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.00693154304508,
+      -10.882462602542162
+     ],
+     [
+      215.01231165940487,
+      -10.843565534959769
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.01231165940487,
+      -10.843565534959769
+     ],
+     [
+      215.01921471959676,
+      -10.804909677983872
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.01921471959676,
+      -10.804909677983872
+     ],
+     [
+      215.02763007960232,
+      -10.766554636144095
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.02763007960232,
+      -10.766554636144095
+     ],
+     [
+      215.03754476354635,
+      -10.728559550134927
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.03754476354635,
+      -10.728559550134927
+     ],
+     [
+      215.04894348370485,
+      -10.690983005625053
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.04894348370485,
+      -10.690983005625053
+     ],
+     [
+      215.06180866407752,
+      -10.653882942922507
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.06180866407752,
+      -10.653882942922507
+     ],
+     [
+      215.07612046748872,
+      -10.61731656763491
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.07612046748872,
+      -10.61731656763491
+     ],
+     [
+      215.0918568261749,
+      -10.581340262462572
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.0918568261749,
+      -10.581340262462572
+     ],
+     [
+      215.10899347581164,
+      -10.546009500260453
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.10899347581164,
+      -10.546009500260453
+     ],
+     [
+      215.12750399292722,
+      -10.511378758503046
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.12750399292722,
+      -10.511378758503046
+     ],
+     [
+      215.14735983564591,
+      -10.47750143528405
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.14735983564591,
+      -10.47750143528405
+     ],
+     [
+      215.16853038769744,
+      -10.444429766980399
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.16853038769744,
+      -10.444429766980399
+     ],
+     [
+      215.19098300562504,
+      -10.412214747707527
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.19098300562504,
+      -10.412214747707527
+     ],
+     [
+      215.21468306911925,
+      -10.380906050690166
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.21468306911925,
+      -10.380906050690166
+     ],
+     [
+      215.23959403439997,
+      -10.350551951669816
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.23959403439997,
+      -10.350551951669816
+     ],
+     [
+      215.26567749056431,
+      -10.321199254467059
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.26567749056431,
+      -10.321199254467059
+     ],
+     [
+      215.29289321881345,
+      -10.292893218813452
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.29289321881345,
+      -10.292893218813452
+     ],
+     [
+      215.32119925446705,
+      -10.265677490564315
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.32119925446705,
+      -10.265677490564315
+     ],
+     [
+      215.35055195166981,
+      -10.23959403439997
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.35055195166981,
+      -10.23959403439997
+     ],
+     [
+      215.38090605069016,
+      -10.214683069119255
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.38090605069016,
+      -10.214683069119255
+     ],
+     [
+      215.41221474770754,
+      -10.190983005625053
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.41221474770754,
+      -10.190983005625053
+     ],
+     [
+      215.4444297669804,
+      -10.168530387697455
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.4444297669804,
+      -10.168530387697455
+     ],
+     [
+      215.47750143528404,
+      -10.147359835645908
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.47750143528404,
+      -10.147359835645908
+     ],
+     [
+      215.51137875850304,
+      -10.127503992927203
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.51137875850304,
+      -10.127503992927203
+     ],
+     [
+      215.54600950026045,
+      -10.108993475811632
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.54600950026045,
+      -10.108993475811632
+     ],
+     [
+      215.58134026246256,
+      -10.091856826174919
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.58134026246256,
+      -10.091856826174919
+     ],
+     [
+      215.6173165676349,
+      -10.076120467488714
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.6173165676349,
+      -10.076120467488714
+     ],
+     [
+      215.6538829429225,
+      -10.061808664077516
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.6538829429225,
+      -10.061808664077516
+     ],
+     [
+      215.69098300562504,
+      -10.048943483704846
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.69098300562504,
+      -10.048943483704846
+     ],
+     [
+      215.72855955013492,
+      -10.037544763546352
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.72855955013492,
+      -10.037544763546352
+     ],
+     [
+      215.7665546361441,
+      -10.027630079602323
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.7665546361441,
+      -10.027630079602323
+     ],
+     [
+      215.80490967798386,
+      -10.01921471959677
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.80490967798386,
+      -10.01921471959677
+     ],
+     [
+      215.84356553495977,
+      -10.012311659404862
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.84356553495977,
+      -10.012311659404862
+     ],
+     [
+      215.88246260254218,
+      -10.006931543045074
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.88246260254218,
+      -10.006931543045074
+     ],
+     [
+      215.92154090427215,
+      -10.003082666266872
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.92154090427215,
+      -10.003082666266872
+     ],
+     [
+      215.96074018424093,
+      -10.000770963759278
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.96074018424093,
+      -10.000770963759278
+     ],
+     [
+      216.0,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "5.0 mm",
+    "operation": "join",
+    "targets": [
+     "SchaleVorne"
+    ],
+    "name": "SV_Front"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "15.0 mm",
+    "name": "SV_WandZ0S"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      216.0,
+      -5.0
+     ],
+     [
+      216.85,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      216.85,
+      -5.0
+     ],
+     [
+      217.7,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      217.7,
+      -5.0
+     ],
+     [
+      218.55,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      218.55,
+      -5.0
+     ],
+     [
+      219.4,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      219.4,
+      -5.0
+     ],
+     [
+      220.25,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      220.25,
+      -5.0
+     ],
+     [
+      221.1,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      221.1,
+      -5.0
+     ],
+     [
+      221.95,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      221.95,
+      -5.0
+     ],
+     [
+      222.8,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      222.8,
+      -5.0
+     ],
+     [
+      223.65,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      223.65,
+      -5.0
+     ],
+     [
+      224.5,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      224.5,
+      -5.0
+     ],
+     [
+      225.35,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      225.35,
+      -5.0
+     ],
+     [
+      226.2,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      226.2,
+      -5.0
+     ],
+     [
+      227.05,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      227.05,
+      -5.0
+     ],
+     [
+      227.9,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      227.9,
+      -5.0
+     ],
+     [
+      228.75,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      228.75,
+      -5.0
+     ],
+     [
+      229.6,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      229.6,
+      -5.0
+     ],
+     [
+      230.45,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      230.45,
+      -5.0
+     ],
+     [
+      231.3,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      231.3,
+      -5.0
+     ],
+     [
+      232.15,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      232.15,
+      -5.0
+     ],
+     [
+      233.0,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      233.0,
+      -5.0
+     ],
+     [
+      233.85,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      233.85,
+      -5.0
+     ],
+     [
+      234.7,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      234.7,
+      -5.0
+     ],
+     [
+      235.55,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      235.55,
+      -5.0
+     ],
+     [
+      236.4,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      236.4,
+      -5.0
+     ],
+     [
+      237.25,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      237.25,
+      -5.0
+     ],
+     [
+      238.1,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      238.1,
+      -5.0
+     ],
+     [
+      238.95,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      238.95,
+      -5.0
+     ],
+     [
+      239.8,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      239.8,
+      -5.0
+     ],
+     [
+      240.65,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      240.65,
+      -5.0
+     ],
+     [
+      241.5,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      241.5,
+      -5.0
+     ],
+     [
+      242.35,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      242.35,
+      -5.0
+     ],
+     [
+      242.5,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      242.5,
+      -5.0
+     ],
+     [
+      242.5,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      242.5,
+      -10.0
+     ],
+     [
+      210.08483339264538,
+      -10.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.08483339264538,
+      -10.0
+     ],
+     [
+      210.11528831758062,
+      -9.82945806790323
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.11528831758062,
+      -9.82945806790323
+     ],
+     [
+      210.16578047761394,
+      -9.599327816864568
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.16578047761394,
+      -9.599327816864568
+     ],
+     [
+      210.2252685812781,
+      -9.371357300809557
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.2252685812781,
+      -9.371357300809557
+     ],
+     [
+      210.29366090222908,
+      -9.145898033750317
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.29366090222908,
+      -9.145898033750317
+     ],
+     [
+      210.3708519844651,
+      -8.923297657535041
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.3708519844651,
+      -8.923297657535041
+     ],
+     [
+      210.45672280493227,
+      -8.703899405809462
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.45672280493227,
+      -8.703899405809462
+     ],
+     [
+      210.5511409570495,
+      -8.488041574775433
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.5511409570495,
+      -8.488041574775433
+     ],
+     [
+      210.65396085486978,
+      -8.27605700156272
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.65396085486978,
+      -8.27605700156272
+     ],
+     [
+      210.76502395756322,
+      -8.06827255101827
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.76502395756322,
+      -8.06827255101827
+     ],
+     [
+      210.88415901387543,
+      -7.865008611704308
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.88415901387543,
+      -7.865008611704308
+     ],
+     [
+      211.01118232618472,
+      -7.666578601882389
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.01118232618472,
+      -7.666578601882389
+     ],
+     [
+      211.1458980337503,
+      -7.473288486245162
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.1458980337503,
+      -7.473288486245162
+     ],
+     [
+      211.28809841471553,
+      -7.285436304140996
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.28809841471553,
+      -7.285436304140996
+     ],
+     [
+      211.43756420639983,
+      -7.1033117100188985
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.43756420639983,
+      -7.1033117100188985
+     ],
+     [
+      211.5940649433859,
+      -6.927195526802351
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.5940649433859,
+      -6.927195526802351
+     ],
+     [
+      211.7573593128807,
+      -6.757359312880715
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.7573593128807,
+      -6.757359312880715
+     ],
+     [
+      211.92719552680234,
+      -6.594064943385886
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.92719552680234,
+      -6.594064943385886
+     ],
+     [
+      212.1033117100189,
+      -6.437564206399816
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      212.1033117100189,
+      -6.437564206399816
+     ],
+     [
+      212.285436304141,
+      -6.288098414715532
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      212.285436304141,
+      -6.288098414715532
+     ],
+     [
+      212.47328848624517,
+      -6.145898033750316
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      212.47328848624517,
+      -6.145898033750316
+     ],
+     [
+      212.66657860188238,
+      -6.011182326184729
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      212.66657860188238,
+      -6.011182326184729
+     ],
+     [
+      212.8650086117043,
+      -5.884159013875445
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      212.8650086117043,
+      -5.884159013875445
+     ],
+     [
+      213.06827255101828,
+      -5.765023957563218
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      213.06827255101828,
+      -5.765023957563218
+     ],
+     [
+      213.27605700156272,
+      -5.653960854869793
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      213.27605700156272,
+      -5.653960854869793
+     ],
+     [
+      213.48804157477542,
+      -5.551140957049512
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      213.48804157477542,
+      -5.551140957049512
+     ],
+     [
+      213.70389940580947,
+      -5.456722804932281
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      213.70389940580947,
+      -5.456722804932281
+     ],
+     [
+      213.92329765753504,
+      -5.370851984465096
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      213.92329765753504,
+      -5.370851984465096
+     ],
+     [
+      214.1458980337503,
+      -5.293660902229079
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      214.1458980337503,
+      -5.293660902229079
+     ],
+     [
+      214.37135730080956,
+      -5.225268581278116
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      214.37135730080956,
+      -5.225268581278116
+     ],
+     [
+      214.59932781686456,
+      -5.16578047761394
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      214.59932781686456,
+      -5.16578047761394
+     ],
+     [
+      214.82945806790323,
+      -5.115288317580618
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      214.82945806790323,
+      -5.115288317580618
+     ],
+     [
+      215.06139320975862,
+      -5.073869956429174
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.06139320975862,
+      -5.073869956429174
+     ],
+     [
+      215.29477561525297,
+      -5.0415892582704425
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.29477561525297,
+      -5.0415892582704425
+     ],
+     [
+      215.52924542563292,
+      -5.018495997601232
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.52924542563292,
+      -5.018495997601232
+     ],
+     [
+      215.7644411054456,
+      -5.004625782555663
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.7644411054456,
+      -5.004625782555663
+     ],
+     [
+      216.0,
+      -5.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "55.0 mm",
+    "operation": "join",
+    "targets": [
+     "SchaleVorne"
+    ],
+    "name": "SV_WandZ0"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "15.0 mm",
+    "name": "SV_WandZ1S"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      242.5,
+      -220.0
+     ],
+     [
+      242.5,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      242.5,
+      -225.0
+     ],
+     [
+      242.35,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      242.35,
+      -225.0
+     ],
+     [
+      241.5,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      241.5,
+      -225.0
+     ],
+     [
+      240.65,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      240.65,
+      -225.0
+     ],
+     [
+      239.8,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      239.8,
+      -225.0
+     ],
+     [
+      238.95,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      238.95,
+      -225.0
+     ],
+     [
+      238.1,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      238.1,
+      -225.0
+     ],
+     [
+      237.25,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      237.25,
+      -225.0
+     ],
+     [
+      236.4,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      236.4,
+      -225.0
+     ],
+     [
+      235.55,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      235.55,
+      -225.0
+     ],
+     [
+      234.7,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      234.7,
+      -225.0
+     ],
+     [
+      233.85,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      233.85,
+      -225.0
+     ],
+     [
+      233.0,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      233.0,
+      -225.0
+     ],
+     [
+      232.15,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      232.15,
+      -225.0
+     ],
+     [
+      231.3,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      231.3,
+      -225.0
+     ],
+     [
+      230.45,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      230.45,
+      -225.0
+     ],
+     [
+      229.6,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      229.6,
+      -225.0
+     ],
+     [
+      228.75,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      228.75,
+      -225.0
+     ],
+     [
+      227.9,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      227.9,
+      -225.0
+     ],
+     [
+      227.05,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      227.05,
+      -225.0
+     ],
+     [
+      226.2,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      226.2,
+      -225.0
+     ],
+     [
+      225.35,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      225.35,
+      -225.0
+     ],
+     [
+      224.5,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      224.5,
+      -225.0
+     ],
+     [
+      223.65,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      223.65,
+      -225.0
+     ],
+     [
+      222.8,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      222.8,
+      -225.0
+     ],
+     [
+      221.95,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      221.95,
+      -225.0
+     ],
+     [
+      221.1,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      221.1,
+      -225.0
+     ],
+     [
+      220.25,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      220.25,
+      -225.0
+     ],
+     [
+      219.4,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      219.4,
+      -225.0
+     ],
+     [
+      218.55,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      218.55,
+      -225.0
+     ],
+     [
+      217.7,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      217.7,
+      -225.0
+     ],
+     [
+      216.85,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      216.85,
+      -225.0
+     ],
+     [
+      216.0,
+      -225.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      216.0,
+      -225.0
+     ],
+     [
+      215.7644411054456,
+      -224.99537421744435
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.7644411054456,
+      -224.99537421744435
+     ],
+     [
+      215.52924542563292,
+      -224.98150400239876
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.52924542563292,
+      -224.98150400239876
+     ],
+     [
+      215.29477561525297,
+      -224.95841074172955
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.29477561525297,
+      -224.95841074172955
+     ],
+     [
+      215.06139320975862,
+      -224.92613004357082
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      215.06139320975862,
+      -224.92613004357082
+     ],
+     [
+      214.82945806790323,
+      -224.88471168241938
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      214.82945806790323,
+      -224.88471168241938
+     ],
+     [
+      214.59932781686456,
+      -224.83421952238606
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      214.59932781686456,
+      -224.83421952238606
+     ],
+     [
+      214.37135730080956,
+      -224.77473141872187
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      214.37135730080956,
+      -224.77473141872187
+     ],
+     [
+      214.1458980337503,
+      -224.70633909777092
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      214.1458980337503,
+      -224.70633909777092
+     ],
+     [
+      213.92329765753504,
+      -224.6291480155349
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      213.92329765753504,
+      -224.6291480155349
+     ],
+     [
+      213.70389940580947,
+      -224.54327719506773
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      213.70389940580947,
+      -224.54327719506773
+     ],
+     [
+      213.48804157477542,
+      -224.4488590429505
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      213.48804157477542,
+      -224.4488590429505
+     ],
+     [
+      213.27605700156272,
+      -224.34603914513022
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      213.27605700156272,
+      -224.34603914513022
+     ],
+     [
+      213.06827255101828,
+      -224.23497604243678
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      213.06827255101828,
+      -224.23497604243678
+     ],
+     [
+      212.8650086117043,
+      -224.11584098612457
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      212.8650086117043,
+      -224.11584098612457
+     ],
+     [
+      212.66657860188238,
+      -223.98881767381528
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      212.66657860188238,
+      -223.98881767381528
+     ],
+     [
+      212.47328848624517,
+      -223.8541019662497
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      212.47328848624517,
+      -223.8541019662497
+     ],
+     [
+      212.285436304141,
+      -223.71190158528447
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      212.285436304141,
+      -223.71190158528447
+     ],
+     [
+      212.1033117100189,
+      -223.56243579360017
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      212.1033117100189,
+      -223.56243579360017
+     ],
+     [
+      211.92719552680234,
+      -223.4059350566141
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.92719552680234,
+      -223.4059350566141
+     ],
+     [
+      211.7573593128807,
+      -223.2426406871193
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.7573593128807,
+      -223.2426406871193
+     ],
+     [
+      211.5940649433859,
+      -223.07280447319766
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.5940649433859,
+      -223.07280447319766
+     ],
+     [
+      211.43756420639983,
+      -222.8966882899811
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.43756420639983,
+      -222.8966882899811
+     ],
+     [
+      211.28809841471553,
+      -222.714563695859
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.28809841471553,
+      -222.714563695859
+     ],
+     [
+      211.1458980337503,
+      -222.52671151375483
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.1458980337503,
+      -222.52671151375483
+     ],
+     [
+      211.01118232618472,
+      -222.33342139811762
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      211.01118232618472,
+      -222.33342139811762
+     ],
+     [
+      210.88415901387543,
+      -222.1349913882957
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.88415901387543,
+      -222.1349913882957
+     ],
+     [
+      210.76502395756322,
+      -221.93172744898172
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.76502395756322,
+      -221.93172744898172
+     ],
+     [
+      210.65396085486978,
+      -221.72394299843728
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.65396085486978,
+      -221.72394299843728
+     ],
+     [
+      210.5511409570495,
+      -221.51195842522458
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.5511409570495,
+      -221.51195842522458
+     ],
+     [
+      210.45672280493227,
+      -221.29610059419053
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.45672280493227,
+      -221.29610059419053
+     ],
+     [
+      210.3708519844651,
+      -221.07670234246496
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.3708519844651,
+      -221.07670234246496
+     ],
+     [
+      210.29366090222908,
+      -220.8541019662497
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.29366090222908,
+      -220.8541019662497
+     ],
+     [
+      210.22526858127813,
+      -220.62864269919044
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.22526858127813,
+      -220.62864269919044
+     ],
+     [
+      210.16578047761394,
+      -220.40067218313544
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.16578047761394,
+      -220.40067218313544
+     ],
+     [
+      210.11528831758062,
+      -220.17054193209677
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.11528831758062,
+      -220.17054193209677
+     ],
+     [
+      210.08483339264538,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": false,
+    "points": [
+     [
+      210.08483339264538,
+      -220.0
+     ],
+     [
+      242.5,
+      -220.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "55.0 mm",
+    "operation": "join",
+    "targets": [
+     "SchaleVorne"
+    ],
+    "name": "SV_WandZ1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "112.0 mm",
+    "name": "SV_Lasche1S"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     234.0,
+     15.0
+    ],
+    "p1": [
+     262.0,
+     45.0
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "5.0 mm",
+    "operation": "join",
+    "targets": [
+     "SchaleVorne"
+    ],
+    "name": "SV_Lasche1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "9.0 mm",
+    "base": [
+     248.0,
+     30.0,
+     110.0
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "SchaleVorne"
+    ],
+    "name": "SV_Lasche1Loch"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.6 mm",
+    "top_diameter": "3 mm",
+    "height": "1.8 mm",
+    "base": [
+     248.0,
+     30.0,
+     112.0
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "SchaleVorne"
+    ],
+    "name": "SV_Lasche1Senk"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "9.0 mm",
+    "base": [
+     261.0,
+     63.0,
+     13.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleVorne"
+    ],
+    "name": "SV_FrontLoch1"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.6 mm",
+    "top_diameter": "3 mm",
+    "height": "-1.8 mm",
+    "base": [
+     261.0,
+     70.0,
+     13.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleVorne"
+    ],
+    "name": "SV_FrontSenk1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clr",
+    "height": "9.0 mm",
+    "base": [
+     261.0,
+     63.0,
+     217.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleVorne"
+    ],
+    "name": "SV_FrontLoch2"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.6 mm",
+    "top_diameter": "3 mm",
+    "height": "-1.8 mm",
+    "base": [
+     261.0,
+     70.0,
+     217.0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "SchaleVorne"
+    ],
+    "name": "SV_FrontSenk2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "11.0 mm",
+    "height": "9.0 mm",
+    "base": [
+     208.0,
+     15.0,
+     211.0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "SchaleVorne"
+    ],
+    "name": "SV_Kabel1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "6.0 mm",
+    "height": "9.0 mm",
+    "base": [
+     208.0,
+     15.0,
+     195.0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "SchaleVorne"
+    ],
+    "name": "SV_Kabel2"
+   }
+  }
+ ]
+}
