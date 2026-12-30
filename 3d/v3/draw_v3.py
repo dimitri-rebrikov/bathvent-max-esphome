@@ -66,7 +66,7 @@ d.line([P(210, 115), P(285, 115)], fill=GRAY, width=1)
 d.text((P(116, 217)[0] + 6, P(116, 217)[1] + 20), "Luefterachse (115|115)", fill=GRAY, font=f15)
 
 # runde Eck-Nocken D14 + Einsatz D4,4
-for lb, (sx_, sz_, rr_) in zip("ABCD", [(216.0, 17.0, 5.9), (216.0, 213.0, 5.9), (263.01, 22.99, 6.5), (263.01, 207.01, 6.5)]):
+for lb, (sx_, sz_, rr_) in zip("ABCD", [(216.0, 17.0, 5.9), (216.0, 213.0, 5.9), (263.44, 22.56, 5.85), (263.44, 207.44, 5.85)]):
     c = P(sx_, sz_)
     r = rr_ * S
     d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], outline=GREEN, width=2)
@@ -138,9 +138,9 @@ lines = [
     ("Aussen 65 breit (x 210..275) x 208 hoch (z 11..219) x 60 tief (y 10..70) + Deckel 3 (y 70..73); Waende/Rueckwand 3.", f17, BLACK),
     ("Hoehe 208: Mund im Gehaeuse 260 x 210 (z 10..220) -> 1 mm Luft; von oben absenken, dann 5 mm nach links schieben.", f17, BLACK),
     ("Mulde: Scheibe r 115 um die Luefterachse (115|115), durchgehend y 10..70, Wand 3 folgt dem Bogen (20 mm Abstand).", f17, BLACK),
-    ("4 Kegel-Nocken, echte Kegel bis auf 0 (Spitze bei y 56 bzw. 57,5), ohne Stuetze druckbar (Ueberhang 23/27 Grad):", f17, BLACK),
-    ("   freie Ecke D 11,8, 14 tief, konzentrisch (74 % im Eckmaterial); Wand-Ecke D 13, 12,5 tief (r max 24,9 < 25)", f17, BLACK),
-    ("   A 216|17   B 216|213   C 263,0|23,0   D 263,0|207,0   (Deckelschrauben M3 Senkkopf D3,4 / D6,6, Einsatz D4,4x5); keine Wandverstaerkung", f17, BLACK),
+    ("4 Kegel-Nocken, echte Kegel bis auf 0 (Spitze bei y 56), ohne Stuetze druckbar (Ueberhang 23 Grad),", f17, BLACK),
+    ("   freie Ecke D 11,8, 14 tief; Wand-Ecke D 11,7, 14 tief (r max 24,9 < 25); Spitze jeweils IM Material verankert", f17, BLACK),
+    ("   Anker: freie Ecke Fuellung D 6,4 (Innenecke 90 Grad), Wand-Ecke Saeule D 7,0; A 216|17  B 216|213  C 263,4|22,6  D 263,4|207,4", f17, BLACK),
     ("Container am Gehaeuse: 2x M3 Senkkopf durch die Rueckwand bei 242,5|19 und 242,5|211 in Podeste 65 x 14 x 5.", f17, BLACK),
     ("Gehaeuse-Podeste Luesterklemmen (20 x 30 x 5, Einsatz mittig): oben 20x30 CAD 140|200 = Raum 140|30;", f17, BLACK),
     ("   unten 30x20 (90 Grad gedreht) CAD 203|120 = Raum 77|110 (Podestkante x 218 ragt 8 mm unter den Container).", f17, BLACK),

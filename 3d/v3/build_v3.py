@@ -794,14 +794,21 @@ def _container_finish():
     cmd("solid.extrude", distance=f"{CN_Y1_ - CN_Y0_} mm", operation="join",
         targets=["KontGehaeuse"], name="KH_ArcWand")
 
-    # 3) 4 Kegel-Nocken, volle Kegel bis auf 0 (keine Stufe, kein Balkon), ohne Stuetze druckbar,
-    #    moeglichst klein; keine Wandverstaerkung:
-    #    freie Ecke (Rundung r6/r3 um (216|17) bzw. (216|213)): D 11,8 -> 0, y 70..56 (14 tief),
-    #      74 % des Grundkreises im Eckmaterial, angebunden bis y=63; Ueberhang 23 Grad
-    #    Wand-Ecke (aussen r25 um (250|36) bzw. (250|194), 3-mm-Wand): D 13 -> 0, y 70..57,5 (12,5 tief),
-    #      Achse 18,4 mm auf der Diagonale (r 11,9..24,9), an der Wand angebunden bis y=64,2; Ueberhang 27 Grad
+    # 2c) Ecken-Anker: damit die Kegelspitzen IM Material enden (nicht in der Luft haengen)
+    #     freie Ecken: Eckrundung r3 mit Zylinder D 6,4 fuellen (Innenecke 90 Grad, 1,7 cm3 je Ecke);
+    #     Wand-Ecken: kleine Saeule D 7,0 um die Kegelachse (263,44|22,56) bzw. (263,44|207,44)
+    for i, (ccx, ccz, dd) in enumerate(((216.0, 17.0, 6.4), (216.0, 213.0, 6.4),
+                                        (263.44, 22.56, 7.0), (263.44, 207.44, 7.0))):
+        cmd("solid.cylinder", diameter=f"{dd} mm", height=f"{CN_Y1_ - CN_Y0_} mm",
+            base=[ccx, CN_Y0_, ccz], axis="Y", operation="join", targets=["KontGehaeuse"],
+            name=f"KH_EckAnker{i + 1}")
+
+    # 3) 4 spitze Kegel bis 0, Spitze im Eckmaterial verankert (kein Freihaenger, kein Balkon),
+    #    ohne Stuetze druckbar, so klein wie moeglich; Ueberhang 23 Grad:
+    #    freie Ecke: D 11,8, y 70..56 (14 tief), Achse (216|17) bzw. (216|213)
+    #    Wand-Ecke: D 11,7, y 70..56, Achse 19,0 mm auf der Diagonale: (263,44|22,56) bzw. (263,44|207,44)
     _nubdef = [((216.0, 17.0), "11.8", "14"), ((216.0, 213.0), "11.8", "14"),
-               ((263.01, 22.99), "13", "12.5"), ((263.01, 207.01), "13", "12.5")]
+               ((263.44, 22.56), "11.7", "14"), ((263.44, 207.44), "11.7", "14")]
     for i, ((nx, nz), dd0, hh) in enumerate(_nubdef):
         cmd("solid.cone", diameter=f"{dd0} mm", top_diameter="0 mm", height=f"-{hh} mm",
             base=[nx, CN_Y1_, nz], axis="Y", operation="join", targets=["KontGehaeuse"],
