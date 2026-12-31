@@ -104,15 +104,17 @@ zum Motor U1–U2.
 | 230 V Eingang | L (nach F1, Dauerphase) | Netzteil L |
 | | N | Netzteil N |
 | 5-V-Schiene | Netzteil VCC | ESP32 `5V`, ULN2803 COM, alle Spulen „+" |
-| Masse | Netzteil GND | ESP32 `GND`, ULN2803 GND, ULN2803 INx-Pulldowns |
-| 3,3 V | ESP32 `3V3` | AHT20 VIN |
+| Masse | Netzteil GND | ESP32 `GND`, ULN2803 GND |
+| 3,3 V | ESP32 `3V3` | AHT20 VIN, Optokoppler-Modul VCC |
 
 - **ULN2803A**: IN1…IN5 ← GPIO25/26/27/32/33; IN6 (GPIO13) frei; OUT1…OUT5 →
   Spule „−" des jeweiligen Relais; COM → +5 V (Freilaufdioden intern);
   GND → GND. Eingänge sind 3,3-V-tauglich. Boardaufdruck: IO25, IO26, IO27,
   IO32, IO33.
-- **10 kΩ** von jedem belegten ULN-Eingang (IN1…IN5) nach GND: hält die Relais
-  beim Boot aus, solange die GPIOs noch hochohmig sind.
+- **Kein externer Pull-down**: Der ULN2803A hat ihn eingebaut — 2,7 kΩ in
+  Reihe, 7,2 kΩ + 3 kΩ nach GND, offener Eingang liegt also über ≈ 10 kΩ an
+  GND (ST-Datenblatt DocID1536 Rev 4, Bild 1). Damit bleiben die Relais beim
+  Boot aus, solange die GPIOs hochohmig sind.
 - I2C: SDA GPIO21, SCL GPIO22 (AHT20, 0x38).
 
 ## Lichtkontakt (230-V-Optokoppler-Modul)

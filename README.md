@@ -67,7 +67,10 @@ GPIO13/14 sind auf diesem Board nicht als „IO13/IO14" gedruckt, sondern mit
 ihrer JTAG-Funktion **TCK** bzw. **TMS** (GPIO12 = TDI, GPIO15 = TDO, nicht
 verwenden: GPIO12 ist ein Strapping-Pin).
 
-ULN2803A: COM an +5 V, GND an GND, 10 kΩ Pull-down je Eingang.
+ULN2803A: COM an +5 V, GND an GND. Kein externer Pull-down nötig — der IC
+bringt 2,7 kΩ in Reihe und 7,2 kΩ + 3 kΩ nach GND mit (offener Eingang ≈ 10 kΩ
+nach GND, ST-Datenblatt DocID1536 Rev 4, Bild 1), die Relais bleiben beim Boot
+also von selbst aus.
 
 Auf dem AZ-Delivery-Board steht die Beschriftung auf der **Rückseite** (die
 Bestückungsseite ist blank). Achtung: von hinten betrachtet ist links und
