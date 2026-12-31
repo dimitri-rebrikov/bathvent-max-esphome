@@ -16,6 +16,7 @@ SGP40/VOC.
 | :--- | :--- | :--- |
 | Board | AZ-Delivery ESP32 D1 Mini (ESP32-WROOM-32, 4 MB) | `media/esp32-front.jpg`, `media/esp32-back.jpg` |
 | Sensor | AHT20-Breakout (I2C 0x38) | `media/aht20.jpg` |
+| Licht-Erkennung | 230-V-Optokoppler-Modul (817, L/N-Eingang, 47 kΩ Pull-up, LED, OUT/VCC/GND) | `media/optokoppler-230v.jpg`, `media/optokoppler-230v-rueckseite.jpg` |
 | Relais | 5× Hongfa HF41F/5-ZS (5 V Spule, 1C, 6 A 250 V AC), 1 Reserve (K6) | `media/hf41f-5zs.jpg` |
 | Treiber | ULN2803A (ST, DIP18) | `media/uln2803a.jpg` |
 | Trafo + Sicherung | SCNR5-Spender: Spartrafo 4 Anzapfungen + 230 V direkt, Glas-Sicherung F400mA L250V im Deckel | `media/scnr5-trafo.jpg`, `media/scnr5-gehaeuse.jpg` |
@@ -42,7 +43,8 @@ SGP40/VOC.
   bleiben frei (Reserve).
 - **Software aktuell**: nur Ein-/Ausgänge — jedes Relais ist ein eigener
   MQTT-Schalter (K1…K5, Boot-Zustand aus), AHT20 liefert Temperatur und
-  Feuchte, der Licht-Optokoppler (optional) den Lichtkontakt. Keine Logik,
+  Feuchte, das Licht-Optokoppler-Modul den Lichtkontakt (L/N an der
+  Lampenphase, OUT an GPIO14). Keine Logik,
   keine Stufen-Zuordnung.
 
 Vollständige Verdrahtung: `docs/wiring.md`. Messwerte, Datenblätter und
@@ -58,7 +60,7 @@ Quellen: `docs/research.md`.
 | K4 (198 V) | GPIO32 | IO32 | ULN IN4 → OUT4 |
 | K5 (230 V) | GPIO33 | IO33 | ULN IN5 → OUT5 |
 | K6 (Reserve) | GPIO13 | **TCK** | frei |
-| Licht-Optokoppler (optional) | GPIO14 | **TMS** | INPUT_PULLUP, invertiert |
+| Lichtkontakt (Optokoppler 817) | GPIO14 | **TMS** | INPUT_PULLUP, invertiert |
 | I2C SDA / SCL | GPIO21 / GPIO22 | IO21 / IO22 | AHT20 (0x38) |
 
 GPIO13/14 sind auf diesem Board nicht als „IO13/IO14" gedruckt, sondern mit

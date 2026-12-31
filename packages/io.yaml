@@ -19,8 +19,8 @@ sensor:
       id: aht20_humidity
 
 binary_sensor:
-  # Licht-Optokoppler (optional): Ausgang zieht bei Lampenphase nach GND.
-  # Ohne Optokoppler bleibt der Eingang durch den Pull-up auf 0.
+  # Licht-Optokoppler-Modul (230-V-Detektor, 817): OUT zieht bei Lampenphase
+  # nach GND (47-kΩ-Pull-up auf VCC im Modul) -> inverted: true.
   - platform: gpio
     pin:
       number: GPIO14

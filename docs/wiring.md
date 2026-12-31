@@ -114,8 +114,28 @@ zum Motor U1–U2.
 - **10 kΩ** von jedem belegten ULN-Eingang (IN1…IN5) nach GND: hält die Relais
   beim Boot aus, solange die GPIOs noch hochohmig sind.
 - I2C: SDA GPIO21, SCL GPIO22 (AHT20, 0x38).
-- Licht-Optokoppler (optional): Ausgang → GPIO14 (`TMS`), `INPUT_PULLUP`,
-  invertiert.
+
+## Lichtkontakt (230-V-Optokoppler-Modul)
+
+6-polige Platine (2 Klemmen L/N auf der HIGH-VOLTAGE-Seite, 3 Pin VCC/OUT/GND
+auf der Logikseite): Brückengleichrichter, Vorwiderstand, 5,1-V-Zener,
+100 µF, LED und Optokoppler 817. Der Ausgang OUT hat einen 47-kΩ-Pull-up auf
+VCC und wird bei 230 V an L/N nach GND gezogen (aktiv low).
+
+| Modul | Anschluss |
+| :--- | :--- |
+| L | Lampenphase (L der Leuchte, geschaltet mit dem Licht) |
+| N | N |
+| VCC | ESP32 `3V3` (Modul mit 3,3 V versorgen, nicht 5 V) |
+| GND | ESP32 `GND` |
+| OUT | GPIO14 (`TMS`), ESPHome `INPUT_PULLUP`, `inverted: true` |
+
+- Die L/N-Seite führt Netzpotential — Abstand, Gehäuse, Berührschutz wie bei
+  den Relais. Die Logikseite ist über den Optokoppler getrennt.
+- Nur bei Lampenphase an L: Bei Dauerspannung auf L (falsche Phase) meldet der
+  Eingang dauerhaft „Licht an".
+- Modul-Ausgang und ESP teilen sich GND; die 3,3-V-Versorgung kommt vom
+  ESP32-Bord (`3V3`), nicht vom 5-V-Netzteil.
 
 ## Sicherheit
 
