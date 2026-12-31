@@ -115,6 +115,14 @@ zum Motor U1–U2.
   Reihe, 7,2 kΩ + 3 kΩ nach GND, offener Eingang liegt also über ≈ 10 kΩ an
   GND (ST-Datenblatt DocID1536 Rev 4, Bild 1). Damit bleiben die Relais beim
   Boot aus, solange die GPIOs hochohmig sind.
+- **Rasterplatine**: nur der ULN2803A (DIP18; 1…8 = IN1…IN8, 9 = GND,
+  10 = COM (+5 V), 11…18 = OUT8…OUT1).
+- **Debug-LEDs (optional, 5×)**: je Kanal LED + 1 kΩ von der +5-V-Schiene
+  (COM) auf OUTx — Anode an +5 V über den Widerstand, Kathode an OUT1…OUT5
+  (Pins 18…14). Sie leuchtet, wenn der Kanal nach GND zieht, also bei
+  angezogenem Relais (~2–3 mA zusätzlich zum Spulenstrom; ULN kann 500 mA).
+  Nicht an die Eingänge legen: dort zeigt die LED nur das GPIO-Signal, nicht
+  den Spulenstrom.
 - I2C: SDA GPIO21, SCL GPIO22 (AHT20, 0x38).
 
 ## Lichtkontakt (230-V-Optokoppler-Modul)

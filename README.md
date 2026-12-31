@@ -24,7 +24,7 @@ SGP40/VOC.
 | Betriebskondensator | MIFLEX MKSP-8, 1,5 µF ±10 %, 400 V AC (EN 60252-1) | `media/kondensator-miflex-mksp8.jpg` |
 | Snubber | MCR-P 0,1 µF + 100 Ω / 600 V AC, parallel zum Motor | `media/snubber.jpg` |
 | Netzteil | Shai3c SKU 011012 (5 V, 700 mA, 3,5 W isoliert — messen) | `media/netzteil-011012-*.jpg` |
-| Kleinkram | Rasterplatine (5-Loch-Gruppen, Unterseite: `media/rasterplatine-unterseite.jpg`), Lüsterklemmen | `media/rasterplatine.jpg`, `media/luesterklemme.jpg` |
+| Kleinkram | Rasterplatine (5-Loch-Gruppen, nur ULN2803A; Unterseite: `media/rasterplatine-unterseite.jpg`), Lüsterklemmen, optional 5× LED + 1 kΩ (Debug) | `media/rasterplatine.jpg`, `media/luesterklemme.jpg` |
 
 ## Aufbau
 
