@@ -4,7 +4,11 @@ Badlüftung mit ESP32, zweite Implementierung von
 [bathvent-esphome](https://github.com/dimitri-rebrikov/bathvent-esphome).
 Statt Kondensatorbank (bathvent) oder Triac (Versuch verworfen) regelt diese
 Version die Drehzahl über einen **Stufentrafo** (Spartrafo aus einem
-SCNR5-Spender) mit sechs Relais.
+SCNR5-Spender) mit fünf Relais.
+
+**Stand**: erst nur fernsteuerbare Aktuatoren (5 Relais) und fernlesbare
+Sensoren (AHT20, Lichtkontakt) — keine Regelung, kein Zustandsautomat, kein
+SGP40/VOC.
 
 ## Hardware
 
@@ -26,27 +30,20 @@ SCNR5-Spender) mit sechs Relais.
 - **Leistung**: L → Feinsicherung → K1 (Master) → `L_sw`. `L_sw` speist den
   Wickelkopf des Trafos (230 V) und K5 NO (230 V direkt). N direkt an
   Lüfter U2 (schwarz), PE direkt.
-- **Prioritätskette mit 5 Relais** (`power_stage.h`, `docs/wiring.md`): K1
-  Master (aus/an), K2 wählt 66/105 V, K3–K5 sind Beipass/Schaltstufe
-  (K3 = 163 V, K4 = 198 V, K5 = 230 V direkt). Lüfter U1 hängt am COM von K3;
-  jedes Kettenrelais unterbricht die Kette (NC) oder legt seine Spannung auf
-  den Lüfter (NO). Das erste angezogene Relais in Kettenreihenfolge
-  K3 → K4 → K5 → K2 gewinnt — der Lüfter folgt immer genau einem Weg,
+- **Prioritätskette mit 5 Relais** (`docs/wiring.md`): K1 Master (aus/an),
+  K2 wählt 66/105 V, K3–K5 sind Beipass/Schaltstufe (K3 = 163 V, K4 = 198 V,
+  K5 = 230 V direkt). Lüfter U1 hängt am COM von K3; jedes Kettenrelais
+  unterbricht die Kette (NC) oder legt seine Spannung auf den Lüfter (NO).
+  Das erste angezogene Relais in Kettenreihenfolge K3 → K4 → K5 → K2
+  gewinnt — der Lüfter folgt immer genau einem Weg,
   **Windungskurzschluss ist durch die Verdrahtung ausgeschlossen**, auch bei
   klebendem Relais oder Softwarefehler. Der Umschalter trennt von selbst
   (break-before-make), also keine Schaltpausen in der Software. K6 und GPIO13
   bleiben frei (Reserve).
-- **Stufen**: **vorläufiges Test-Mapping** LOW = nur Master (66 V), MID = K2
-  (105 V), FULL = K3 (163 V). Die endgültige Zuordnung folgt nach den Tests;
-  umgestellt wird über `low_relay`/`mid_relay`/`full_relay` in
-  `packages/bathvent_logic.yaml` (0 = 66 V/kein Kettenrelais, 1 = K2/105 V,
-  2 = K3/163 V, 3 = K4/198 V, 4 = K5/230 V; Defaults in `power_stage.h`).
-  Aus = K1 offen.
-- **Sensorik**: AHT20 für Feuchte/Temperatur; Licht-Optokoppler und SGP40
-  (VOC) sind optional (SGP40 in der YAML auskommentiert).
-- **Regelung**: unverändert aus bathvent-esphome übernommen
-  (`bathvent.h/.cpp`, `docs/state-machine.md`): Zustände off/flush/sniff/run,
-  Stufen LOW/MID/FULL, keine Baseline/EMA, Prüfintervall statt Hysterese.
+- **Software aktuell**: nur Ein-/Ausgänge — jedes Relais ist ein eigener
+  MQTT-Schalter (K1…K5, Boot-Zustand aus), AHT20 liefert Temperatur und
+  Feuchte, der Licht-Optokoppler (optional) den Lichtkontakt. Keine Logik,
+  keine Stufen-Zuordnung.
 
 Vollständige Verdrahtung: `docs/wiring.md`. Messwerte, Datenblätter und
 Quellen: `docs/research.md`.
@@ -96,27 +93,12 @@ Toolchain auf `esp32`.
 MQTT-Topic-Präfix: `bathvent-max` (bewusst anders als `bathvent` des alten
 Geräts, damit beide parallel laufen können).
 
-## Tests
-
-Die Regelung ist hardwareunabhängig und läuft auf dem PC gegen synthetische
-Messwerte und eine synthetische Uhr; die Relaiszuordnung wird geprüft
-(Master aus bei OFF, höchstens ein Kettenrelais):
-
-```
-g++ -std=c++17 -Wall -Wextra -DBATHVENT_HOST_TEST -I. -o tests/bathvent_test tests/bathvent_test.cpp bathvent.cpp
-./tests/bathvent_test
-
-g++ -std=c++17 -Wall -Wextra -DBATHVENT_HOST_TEST -I. -o tests/power_stage_test tests/power_stage_test.cpp power_stage.cpp
-./tests/power_stage_test
-```
-
 ## Offene Punkte
 
-- Anzapfspannungen sind gemessen (Leerlauf: 1 = 198 V, 2 = 163 V, 3 = 105 V,
-  4 = 66 V); der Lüfter läuft auf 66 V (LOW) an und läuft durch — bestätigt.
 - Ausgangsspannung des Shai3c-Moduls messen (5 V erwartet).
 - An jeder genutzten Stufe: Strom, Trafo- und Motortemperatur prüfen
   (ebm-papst verlangt die Prüfung der Motorerwärmung bei Spannungssteuerung).
+- Später: Regelung (Zustandsautomat aus bathvent-esphome) aufsetzen.
 
 ## Lizenz
 

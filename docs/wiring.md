@@ -57,15 +57,11 @@ Verdrahtung, nicht die Software. Der Umschalter trennt von selbst
 | 198 V (Anzapfung 1) | K4 |
 | 230 V direkt (`L_sw`) | K5 |
 
-- **Stufen der Regelung** (`PowerConfig` in `packages/bathvent_logic.yaml`):
-  vorläufiges Test-Mapping LOW → 0 = nur Master (66 V), MID → 1 = K2 (105 V),
-  FULL → 2 = K3 (163 V); endgültige Zuordnung nach den Tests. Frei wählbar
-  0…4: 0 = 66 V (kein Kettenrelais), 1 = K2 (105 V), 2 = K3 (163 V),
-  3 = K4 (198 V), 4 = K5 (230 V). Zuordnung ist eine reine Funktion in
-  `power_stage.cpp`. LOW = 66 V ist geprüft: der Lüfter läuft an und läuft
-  durch.
+- **Software (aktuell)**: jedes Relais ist ein eigener Schalter (K1…K5), keine
+  Stufen-Zuordnung, keine Regelung (`packages/io.yaml`).
 - Aus = K1 offen (Spulen alle aus). Bei Spulenausfall fällt die Kette auf
-  K2 NC = 66 V (niedrigste Stufe) — nie auf 230 V.
+  K2 NC = 66 V (niedrigste Stufe) — nie auf 230 V. 66 V ist geprüft: der
+  Lüfter läuft an und läuft durch.
 - 230 V ist die direkte Netzphase (`L_sw`), keine Anzapfung.
 
 ## Trafo (Spender SCNR5)

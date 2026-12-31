@@ -1,4 +1,4 @@
-# Basis ESP32: I2C-Bus (AHT20, optional SGP40)
+# Basis ESP32: I2C-Bus (AHT20)
 
 i2c:
   sda: GPIO21

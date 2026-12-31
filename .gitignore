@@ -2,7 +2,3 @@ secrets.yaml
 .esphome/
 .venv/
 *.bin
-
-# Build artifacts of the host tests
-tests/bathvent_test
-tests/power_stage_test

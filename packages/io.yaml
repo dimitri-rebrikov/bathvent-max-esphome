@@ -1,0 +1,69 @@
+# =============================================================================
+# io.yaml — reine Ein-/Ausgänge: Relais als Schalter, AHT20, Lichtkontakt
+# =============================================================================
+# Stand: nur fernsteuerbare Aktuatoren (5 Relais) und fernlesbare Sensoren
+# (AHT20, Licht-Optokoppler) — keine Regelung, kein Zustandsautomat, kein
+# SGP40/VOC. Verdrahtung: docs/wiring.md. Mehrere Relais gleichzeitig sind
+# durch die Prioritätskette unkritisch.
+
+sensor:
+  # AHT20-Breakout am I2C-Bus (0x38), 3,3 V
+  - platform: aht10
+    variant: AHT20
+    update_interval: 5s
+    temperature:
+      name: "Temperature"
+      id: aht20_temperature
+    humidity:
+      name: "Humidity"
+      id: aht20_humidity
+
+binary_sensor:
+  # Licht-Optokoppler (optional): Ausgang zieht bei Lampenphase nach GND.
+  # Ohne Optokoppler bleibt der Eingang durch den Pull-up auf 0.
+  - platform: gpio
+    pin:
+      number: GPIO14
+      mode: INPUT_PULLUP
+      inverted: true
+    name: "Light Switch"
+    id: light_switch
+    filters:
+      - delayed_off: 100ms
+
+# ---- Relaisausgänge (5× HF41F über ULN2803A) ----
+# GPIO -> ULN2803A IN1..IN5; ULN-Ausgänge ziehen die Spulen nach GND.
+# ALWAYS_OFF: beim Boot ist alles aus. GPIO13 (K6, Reserve) bleibt frei.
+# Prioritätskette: das erste angezogene Kettenrelais in Reihenfolge
+# K3 → K4 → K5 → K2 gewinnt; K1 ist der Master vor dem Trafo.
+
+switch:
+  - platform: gpio
+    pin: GPIO25
+    id: relay_master
+    name: "Relay K1 Master"
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    pin: GPIO26
+    id: relay_k2
+    name: "Relay K2 66/105V"
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    pin: GPIO27
+    id: relay_k3
+    name: "Relay K3 163V"
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    pin: GPIO32
+    id: relay_k4
+    name: "Relay K4 198V"
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    pin: GPIO33
+    id: relay_k5
+    name: "Relay K5 230V"
+    restore_mode: ALWAYS_OFF
