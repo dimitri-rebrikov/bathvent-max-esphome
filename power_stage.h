@@ -1,23 +1,24 @@
 // =============================================================================
 // power_stage.h — transformer power stage: relay mask from the control stage.
 //
-// Wiring is a priority chain (Wechsler-Kette): K1 = master on the primary,
-// K2..K6 = chain. Each relay interrupts the chain (NC opens) and puts its own
-// tap on the fan (NO closes). Fan U1 is the common of K2:
+// Wiring is a priority chain (Wechsler-Kette) with 5 relays: K1 = master on
+// the primary, K2..K5 = chain. Each chain relay either bypasses the chain
+// (NC) or puts its own tap on the fan (NO); K2 holds two taps (NC/NO).
+// Fan U1 is the common of K3:
 //
-//   U1 ← K2 COM
-//   K2 NO → tap 3 (105 V)    K2 NC → K3 COM
-//   K3 NO → tap 2 (163 V)    K3 NC → K4 COM
-//   K4 NO → tap 1 (198 V)    K4 NC → K5 COM
-//   K5 NO → L_sw (230 V)     K5 NC → K6 COM
-//   K6 NO → free             K6 NC → tap 4 (66 V)
+//   U1 ← K3 COM
+//   K3 NO → tap 2 (163 V)    K3 NC → K4 COM  (bypass)
+//   K4 NO → tap 1 (198 V)    K4 NC → K5 COM  (bypass)
+//   K5 NO → L_sw (230 V)     K5 NC → K2 COM  (bypass)
+//   K2 NO → tap 3 (105 V)    K2 NC → tap 4 (66 V)
 //
 // The fan always follows exactly one path, no matter which coils are
-// energized: the first energized relay along the chain wins. Two taps can
-// therefore never be connected at the same time — a shorted winding section
-// is excluded by the wiring, not by software. One relay selects its tap:
+// energized: the first energized relay along the chain K3→K4→K5→K2 wins. Two
+// taps can therefore never be connected at the same time — a shorted winding
+// section is excluded by the wiring, not by software. All chain relays off
+// gives 66 V; one relay selects its tap:
 //
-//   0 = no chain relay (K6 NC) → 66 V
+//   0 = no chain relay (K2 NC) → 66 V
 //   1 = K2 → 105 V
 //   2 = K3 → 163 V
 //   3 = K4 → 198 V
@@ -36,12 +37,11 @@
 // One bit per relay; the index is the bit position in PowerOutputs::relay.
 enum class Relay : uint8_t {
   kMaster = 0,  // K1
-  kChain1 = 1,  // K2 → 105 V
-  kChain2 = 2,  // K3 → 163 V
-  kChain3 = 3,  // K4 → 198 V
-  kChain4 = 4,  // K5 → 230 V
-  kChain5 = 5,  // K6 → nur NC (66 V), wird nie angezogen
-  kCount = 6
+  kChain1 = 1,  // K2 → 66 V (NC) / 105 V (NO)
+  kChain2 = 2,  // K3 → bypass / 163 V
+  kChain3 = 3,  // K4 → bypass / 198 V
+  kChain4 = 4,  // K5 → bypass / 230 V
+  kCount = 5
 };
 
 struct PowerConfig {

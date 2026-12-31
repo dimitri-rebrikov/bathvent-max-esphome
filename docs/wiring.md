@@ -17,57 +17,55 @@ N ──┬── Trafo N (Wickelanfang)
 PE ─── Lüfter PE (grün/gelb); Netzteil-Ausgang GND bleibt getrennt von PE.
 ```
 
-## Prioritätskette (K2…K6) — Windungskurzschluss ausgeschlossen
+## Prioritätskette mit 5 Relais — Windungskurzschluss ausgeschlossen
 
-Jedes Relais ist ein Umschalter (1C, Z-Typ) und **unterbricht die Kette, um
-seine eigene Spannung zu liefern**: NC öffnet den Weg zum nächsten Relais, NO
-legt die eigene Anzapfung auf den Lüfter. Der Lüfter hängt am COM von K2 und
-folgt immer **genau einem** Weg — das erste angezogene Relais in Kettenreihenfolge
-gewinnt, auch wenn mehrere Spulen angezogen sind. Zwei Anzapfungen können sich
-nie gleichzeitig verbinden; das macht die Verdrahtung, nicht die Software.
+Fünf Relais genügen: K1 schaltet ein/aus, K2 wählt 66/105 V, K3–K5 sind
+Beipass/Schaltstufe (NC = Beipass zur Kette, NO = eigene Spannung auf den
+Lüfter). Der Lüfter hängt am COM von K3:
 
 ```
-Lüfter U1 ── K2 COM
-   K2 NO ── Anzapfung 3 (105 V)     K2 NC ── K3 COM
+Lüfter U1 ── K3 COM
    K3 NO ── Anzapfung 2 (163 V)     K3 NC ── K4 COM
    K4 NO ── Anzapfung 1 (198 V)     K4 NC ── K5 COM
-   K5 NO ── L_sw (230 V direkt)     K5 NC ── K6 COM
-   K6 NO ── frei (nicht beschaltet) K6 NC ── Anzapfung 4 (66 V)
+   K5 NO ── L_sw (230 V direkt)     K5 NC ── K2 COM
+   K2 NO ── Anzapfung 3 (105 V)     K2 NC ── Anzapfung 4 (66 V)
 ```
+
+Der Lüfter folgt immer **genau einem** Weg: das erste angezogene Relais in
+Kettenreihenfolge **K3 → K4 → K5 → K2** gewinnt (mehrere Spulen gleichzeitig
+sind unkritisch). Sind alle Kettenrelais aus, läuft die Kette bis K2 NC durch
+= 66 V. Zwei Anzapfungen können sich nie gleichzeitig verbinden; das macht die
+Verdrahtung, nicht die Software. Der Umschalter trennt von selbst
+(break-before-make) — keine Schaltpausen in der Software.
 
 | Relais | GPIO (ULN INx) | COM | NC | NO | Rolle |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | K1 Master | GPIO25 / IN1 | nach F1 (L) | frei | `L_sw` | Ein/Aus (Primärseite) |
-| K2 | GPIO26 / IN2 | Lüfter U1 | K3 COM | Anzapfung 3 (105 V) | 105 V |
-| K3 | GPIO27 / IN3 | K2 NC | K4 COM | Anzapfung 2 (163 V) | 163 V |
-| K4 | GPIO32 / IN4 | K3 NC | K5 COM | Anzapfung 1 (198 V) | 198 V |
-| K5 | GPIO33 / IN5 | K4 NC | K6 COM | `L_sw` (230 V) | 230 V direkt |
-| K6 | GPIO13 / IN6 | K5 NC | Anzapfung 4 (66 V) | frei | Kettenende (66 V) |
+| K2 | GPIO26 / IN2 | K5 NC | Anzapfung 4 (66 V) | Anzapfung 3 (105 V) | 66 V / 105 V |
+| K3 | GPIO27 / IN3 | Lüfter U1 | K4 COM (Beipass) | Anzapfung 2 (163 V) | Beipass / 163 V |
+| K4 | GPIO32 / IN4 | K3 NC | K5 COM (Beipass) | Anzapfung 1 (198 V) | Beipass / 198 V |
+| K5 | GPIO33 / IN5 | K4 NC | K2 COM (Beipass) | `L_sw` (230 V) | Beipass / 230 V |
+| (K6) | GPIO13 / IN6 | — | — | — | frei, Reserve |
 
-**Ein Relais pro Spannung** (kein Präfix nötig):
+**Ein Relais pro Spannung:**
 
 | Lüfter bekommt | angezogenes Kettenrelais |
 | :--- | :--- |
-| 66 V (Anzapfung 4) | keins — Kette läuft bis K6 NC durch |
+| 66 V (Anzapfung 4) | keins — Kette läuft bis K2 NC durch |
 | 105 V (Anzapfung 3) | K2 |
 | 163 V (Anzapfung 2) | K3 |
 | 198 V (Anzapfung 1) | K4 |
 | 230 V direkt (`L_sw`) | K5 |
-| offen | K6 (nicht verwendet) |
-
-Der Umschalter unterbricht beim Schalten von selbst (break-before-make) — der
-Lüfter wird für wenige Millisekunden stromlos und läuft auf der neuen Stufe
-wieder an. Keine Schaltpausen in der Software nötig.
 
 - **Stufen der Regelung** (`PowerConfig` in `packages/bathvent_logic.yaml`):
   vorläufiges Test-Mapping LOW → 0 = nur Master (66 V), MID → 1 = K2 (105 V),
-  FULL → 2 = K3 (163 V); endgültige Zuordnung auf K1…K5 nach den Tests.
-  Frei wählbar 0…4: 0 = 66 V (kein Kettenrelais), 1 = K2 (105 V),
-  2 = K3 (163 V), 3 = K4 (198 V), 4 = K5 (230 V). Zuordnung ist eine reine
-  Funktion in `power_stage.cpp`. LOW = 66 V ist geprüft: der Lüfter läuft an
-  und läuft durch.
+  FULL → 2 = K3 (163 V); endgültige Zuordnung nach den Tests. Frei wählbar
+  0…4: 0 = 66 V (kein Kettenrelais), 1 = K2 (105 V), 2 = K3 (163 V),
+  3 = K4 (198 V), 4 = K5 (230 V). Zuordnung ist eine reine Funktion in
+  `power_stage.cpp`. LOW = 66 V ist geprüft: der Lüfter läuft an und läuft
+  durch.
 - Aus = K1 offen (Spulen alle aus). Bei Spulenausfall fällt die Kette auf
-  K6 NC = 66 V (niedrigste Stufe) — nie auf 230 V.
+  K2 NC = 66 V (niedrigste Stufe) — nie auf 230 V.
 - 230 V ist die direkte Netzphase (`L_sw`), keine Anzapfung.
 
 ## Trafo (Spender SCNR5)
@@ -84,7 +82,7 @@ Last); unter Last sinkt sie.
 | 1 | K4 NO (198 V) |
 | 2 | K3 NO (163 V) |
 | 3 | K2 NO (105 V) |
-| 4 | K6 NC (66 V) |
+| 4 | K2 NC (66 V) |
 
 Spartrafo (keine Trennung). Typenschild des Spenders: Sacchetti Mario &
 C. SNC, Cod. 5248000114, 16 VA 50 Hz. Daten und Belastungsgrenzen:
@@ -94,7 +92,7 @@ C. SNC, Cod. 5248000114, 16 VA 50 Hz. Daten und Belastungsgrenzen:
 
 | Ader | Farbe | Anschluss |
 | :--- | :--- | :--- |
-| U1 | blau | K2 COM (Ketteneingang), Snubber |
+| U1 | blau | K3 COM (Ketteneingang), Snubber |
 | U2 | schwarz | N, Snubber |
 | Z | braun | Betriebskondensator **1,5 µF / 400 V AC** (MIFLEX MKSP-8) an U1 (blau) |
 | PE | grün/gelb | PE |
@@ -113,12 +111,12 @@ zum Motor U1–U2.
 | Masse | Netzteil GND | ESP32 `GND`, ULN2803 GND, ULN2803 INx-Pulldowns |
 | 3,3 V | ESP32 `3V3` | AHT20 VIN |
 
-- **ULN2803A**: IN1…IN6 ← GPIO25/26/27/32/33/13; OUT1…OUT6 → Spule „−" des
-  jeweiligen Relais; COM → +5 V (Freilaufdioden intern); GND → GND.
-  Eingänge sind 3,3-V-tauglich. Boardaufdruck: IO25, IO26, IO27, IO32, IO33,
-  **TCK** (= GPIO13).
-- **10 kΩ** von jedem ULN-Eingang (IN1…IN6) nach GND: hält die Relais beim Boot
-  aus, solange die GPIOs noch hochohmig sind.
+- **ULN2803A**: IN1…IN5 ← GPIO25/26/27/32/33; IN6 (GPIO13) frei; OUT1…OUT5 →
+  Spule „−" des jeweiligen Relais; COM → +5 V (Freilaufdioden intern);
+  GND → GND. Eingänge sind 3,3-V-tauglich. Boardaufdruck: IO25, IO26, IO27,
+  IO32, IO33.
+- **10 kΩ** von jedem belegten ULN-Eingang (IN1…IN5) nach GND: hält die Relais
+  beim Boot aus, solange die GPIOs noch hochohmig sind.
 - I2C: SDA GPIO21, SCL GPIO22 (AHT20, 0x38).
 - Licht-Optokoppler (optional): Ausgang → GPIO14 (`TMS`), `INPUT_PULLUP`,
   invertiert.

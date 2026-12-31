@@ -1,10 +1,10 @@
 // =============================================================================
 // power_stage_test.cpp — host tests for the relay mask.
 //
-// The winding short is excluded by the priority chain wiring; the software
-// only has to pick the right relay: master on for every stage != off, at most
-// one chain relay (K2..K5) closed, K6 (only used for its NC = 66 V) never
-// energized.
+// The winding short is excluded by the priority chain wiring (5 relays:
+// K1 master, K2 66/105 V, K3 163 V, K4 198 V, K5 230 V); the software only has
+// to pick the right relay: master on for every stage != off, at most one
+// chain relay closed.
 //
 // Build & run (from the repo root):
 //   g++ -std=c++17 -Wall -Wextra -DBATHVENT_HOST_TEST -I. -o
@@ -34,11 +34,10 @@ void check(bool ok, const char *what, int line) {
 constexpr uint8_t kMaster = static_cast<uint8_t>(Relay::kMaster);
 constexpr uint8_t kChain1 = static_cast<uint8_t>(Relay::kChain1);
 constexpr uint8_t kChain4 = static_cast<uint8_t>(Relay::kChain4);
-constexpr uint8_t kChain5 = static_cast<uint8_t>(Relay::kChain5);
 
 int chain_count(const PowerOutputs &o) {
   int n = 0;
-  for (uint8_t i = kChain1; i <= kChain5; ++i) {
+  for (uint8_t i = kChain1; i <= kChain4; ++i) {
     if (o.relay[i]) {
       ++n;
     }
@@ -58,7 +57,7 @@ void test_defaults() {
 
   PowerOutputs o = power_stage(Stage::kLow, cfg);
   CHECK(o.relay[kMaster]);
-  CHECK(chain_count(o) == 0);  // no chain relay = K6 NC = 66 V
+  CHECK(chain_count(o) == 0);  // no chain relay = K2 NC = 66 V
 
   o = power_stage(Stage::kMid, cfg);
   CHECK(o.relay[kMaster]);
@@ -74,7 +73,7 @@ void test_defaults() {
 
 void test_one_hot_invariant() {
   // Every configurable value for every stage: master on, exactly one chain
-  // relay (or none for 0), K6 never energized, values > 4 clamped to K5.
+  // relay (or none for 0), values > 4 clamped to K5.
   for (uint8_t sel = 0; sel <= 6; ++sel) {
     PowerConfig cfg;
     cfg.low_relay = sel;
@@ -85,7 +84,7 @@ void test_one_hot_invariant() {
       const PowerOutputs o = power_stage(s, cfg);
       const uint8_t want_sel = sel > 4 ? 4 : sel;
       ++g_checks;
-      if (!o.relay[kMaster] || o.relay[kChain5] ||
+      if (!o.relay[kMaster] ||
           chain_count(o) != (want_sel == 0 ? 0 : 1)) {
         ++g_failures;
         std::printf("  FAIL: stage=%u sel=%u count=%d\n",

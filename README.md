@@ -12,7 +12,7 @@ SCNR5-Spender) mit sechs Relais.
 | :--- | :--- | :--- |
 | Board | AZ-Delivery ESP32 D1 Mini (ESP32-WROOM-32, 4 MB) | `media/esp32-front.jpg`, `media/esp32-back.jpg` |
 | Sensor | AHT20-Breakout (I2C 0x38) | `media/aht20.jpg` |
-| Relais | 6× Hongfa HF41F/5-ZS (5 V Spule, 1C, 6 A 250 V AC) | `media/hf41f-5zs.jpg` |
+| Relais | 5× Hongfa HF41F/5-ZS (5 V Spule, 1C, 6 A 250 V AC), 1 Reserve (K6) | `media/hf41f-5zs.jpg` |
 | Treiber | ULN2803A (ST, DIP18) | `media/uln2803a.jpg` |
 | Trafo + Sicherung | SCNR5-Spender: Spartrafo 4 Anzapfungen + 230 V direkt, Glas-Sicherung F400mA L250V im Deckel | `media/scnr5-trafo.jpg`, `media/scnr5-gehaeuse.jpg` |
 | Lüfter | ebm-papst R2E190-RA26-05 (230 V, 52 W, 0,23 A, 1,5 µF) | `media/luefter-vorne.jpg`, `media/luefter-anschluss.jpg`, `media/luefter-typschild-*.jpg` |
@@ -26,15 +26,16 @@ SCNR5-Spender) mit sechs Relais.
 - **Leistung**: L → Feinsicherung → K1 (Master) → `L_sw`. `L_sw` speist den
   Wickelkopf des Trafos (230 V) und K5 NO (230 V direkt). N direkt an
   Lüfter U2 (schwarz), PE direkt.
-- **Prioritätskette** (`power_stage.h`, `docs/wiring.md`): Lüfter U1 hängt am
-  COM von K2; jedes Kettenrelais K2…K6 unterbricht die Kette (NC) und legt
-  seine eigene Spannung auf den Lüfter (NO): K2 = 105 V, K3 = 163 V,
-  K4 = 198 V, K5 = 230 V direkt, K6 NC = 66 V als Kettenende. Es wird immer
-  nur **ein** Kettenrelais angezogen; das erste in Kettenreihenfolge gewinnt —
-  der Lüfter folgt immer genau einem Weg. **Windungskurzschluss ist durch die
-  Verdrahtung ausgeschlossen**, auch bei klebendem Relais oder Softwarefehler.
-  Der Umschalter trennt von selbst (break-before-make), also keine
-  Schaltpausen in der Software.
+- **Prioritätskette mit 5 Relais** (`power_stage.h`, `docs/wiring.md`): K1
+  Master (aus/an), K2 wählt 66/105 V, K3–K5 sind Beipass/Schaltstufe
+  (K3 = 163 V, K4 = 198 V, K5 = 230 V direkt). Lüfter U1 hängt am COM von K3;
+  jedes Kettenrelais unterbricht die Kette (NC) oder legt seine Spannung auf
+  den Lüfter (NO). Das erste angezogene Relais in Kettenreihenfolge
+  K3 → K4 → K5 → K2 gewinnt — der Lüfter folgt immer genau einem Weg,
+  **Windungskurzschluss ist durch die Verdrahtung ausgeschlossen**, auch bei
+  klebendem Relais oder Softwarefehler. Der Umschalter trennt von selbst
+  (break-before-make), also keine Schaltpausen in der Software. K6 und GPIO13
+  bleiben frei (Reserve).
 - **Stufen**: **vorläufiges Test-Mapping** LOW = nur Master (66 V), MID = K2
   (105 V), FULL = K3 (163 V). Die endgültige Zuordnung folgt nach den Tests;
   umgestellt wird über `low_relay`/`mid_relay`/`full_relay` in
@@ -55,11 +56,11 @@ Quellen: `docs/research.md`.
 | Funktion | GPIO | Aufdruck Rückseite | Pfad |
 | :--- | :--- | :--- | :--- |
 | K1 Master | GPIO25 | IO25 | ULN IN1 → OUT1 |
-| K2 (105 V) | GPIO26 | IO26 | ULN IN2 → OUT2 |
+| K2 (66/105 V) | GPIO26 | IO26 | ULN IN2 → OUT2 |
 | K3 (163 V) | GPIO27 | IO27 | ULN IN3 → OUT3 |
 | K4 (198 V) | GPIO32 | IO32 | ULN IN4 → OUT4 |
 | K5 (230 V) | GPIO33 | IO33 | ULN IN5 → OUT5 |
-| K6 (Kettenende 66 V) | GPIO13 | **TCK** | ULN IN6 → OUT6 |
+| K6 (Reserve) | GPIO13 | **TCK** | frei |
 | Licht-Optokoppler (optional) | GPIO14 | **TMS** | INPUT_PULLUP, invertiert |
 | I2C SDA / SCL | GPIO21 / GPIO22 | IO21 / IO22 | AHT20 (0x38) |
 
@@ -99,7 +100,7 @@ Geräts, damit beide parallel laufen können).
 
 Die Regelung ist hardwareunabhängig und läuft auf dem PC gegen synthetische
 Messwerte und eine synthetische Uhr; die Relaiszuordnung wird geprüft
-(Master aus bei OFF, höchstens ein Kettenrelais, K6 nie angezogen):
+(Master aus bei OFF, höchstens ein Kettenrelais):
 
 ```
 g++ -std=c++17 -Wall -Wextra -DBATHVENT_HOST_TEST -I. -o tests/bathvent_test tests/bathvent_test.cpp bathvent.cpp

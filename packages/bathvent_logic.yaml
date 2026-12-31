@@ -119,9 +119,11 @@ text_sensor:
 # ---- Relaisausgänge (HF41F über ULN2803A) ----
 # GPIO -> ULN2803A IN1..IN6; ULN-Ausgänge ziehen die Spulen nach GND.
 # ALWAYS_OFF: beim Boot ist alles aus.
-# Verdrahtung als Prioritätskette (K2..K6): jedes Relais unterbricht die Kette
-# und legt seine eigene Spannung auf den Lüfter; es wird immer nur EIN
-# Kettenrelais angezogen. Details power_stage.h, docs/wiring.md.
+# Verdrahtung als Prioritätskette mit 5 Relais: K1 Master, K2 66/105 V,
+# K3 163 V, K4 198 V, K5 230 V; jedes Kettenrelais unterbricht die Kette (NC)
+# oder legt seine Spannung auf den Lüfter (NO), es wird immer nur EIN
+# Kettenrelais angezogen. GPIO13 (K6) bleibt frei. Details power_stage.h,
+# docs/wiring.md.
 
 switch:
   - platform: gpio
@@ -133,31 +135,25 @@ switch:
   - platform: gpio
     pin: GPIO26
     id: relay_chain1
-    name: "Relay Chain 1"
+    name: "Relay K2 66/105V"
     restore_mode: ALWAYS_OFF
 
   - platform: gpio
     pin: GPIO27
     id: relay_chain2
-    name: "Relay Chain 2"
+    name: "Relay K3 163V"
     restore_mode: ALWAYS_OFF
 
   - platform: gpio
     pin: GPIO32
     id: relay_chain3
-    name: "Relay Chain 3"
+    name: "Relay K4 198V"
     restore_mode: ALWAYS_OFF
 
   - platform: gpio
     pin: GPIO33
     id: relay_chain4
-    name: "Relay Chain 4"
-    restore_mode: ALWAYS_OFF
-
-  - platform: gpio
-    pin: GPIO13
-    id: relay_chain5
-    name: "Relay Chain 5"
+    name: "Relay K5 230V"
     restore_mode: ALWAYS_OFF
 
 # ---- Konfigurierbare Parameter via MQTT ----
@@ -343,7 +339,6 @@ interval:
             set_sw(id(relay_chain2), mask & (1u << 2));
             set_sw(id(relay_chain3), mask & (1u << 3));
             set_sw(id(relay_chain4), mask & (1u << 4));
-            set_sw(id(relay_chain5), mask & (1u << 5));
             last_mask = mask;
           }
 
