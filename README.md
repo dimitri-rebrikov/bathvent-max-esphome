@@ -17,14 +17,14 @@ SGP40/VOC.
 | Board | AZ-Delivery ESP32 D1 Mini (ESP32-WROOM-32, 4 MB) | `media/esp32-front.jpg`, `media/esp32-back.jpg` |
 | Sensor | AHT20-Breakout (I2C 0x38) | `media/aht20.jpg` |
 | Licht-Erkennung | 230-V-Optokoppler-Modul (817, L/N-Eingang, 47 kΩ Pull-up, LED, OUT/VCC/GND) | `media/optokoppler-230v.jpg`, `media/optokoppler-230v-rueckseite.jpg` |
-| Relais | 5× Hongfa HF41F/5-ZS (5 V Spule, 1C, 6 A 250 V AC), 1 Reserve (K6) | `media/hf41f-5zs.jpg` |
+| Relais | 5× Hongfa HF41F/5-ZS (5 V Spule, 1C, 6 A 250 V AC), 1 Reserve (K6); die 5 Stück mit Klebeband (Scotch) zu einem Block verbunden | `media/hf41f-5zs.jpg`, `media/hf41f-5x-block.jpg`, `media/hf41f-5x-seite.jpg` |
 | Treiber | ULN2803A (ST, DIP18) | `media/uln2803a.jpg` |
 | Trafo + Sicherung | SCNR5-Spender: Spartrafo 4 Anzapfungen + 230 V direkt, Glas-Sicherung F400mA L250V im Deckel | `media/scnr5-trafo.jpg`, `media/scnr5-gehaeuse.jpg` |
 | Lüfter | ebm-papst R2E190-RA26-05 (230 V, 52 W, 0,23 A, 1,5 µF) | `media/luefter-vorne.jpg`, `media/luefter-anschluss.jpg`, `media/luefter-typschild-*.jpg` |
 | Betriebskondensator | MIFLEX MKSP-8, 1,5 µF ±10 %, 400 V AC (EN 60252-1) | `media/kondensator-miflex-mksp8.jpg` |
 | Snubber | MCR-P 0,1 µF + 100 Ω / 600 V AC, parallel zum Motor | `media/snubber.jpg` |
 | Netzteil | Shai3c SKU 011012 (5 V, 700 mA, 3,5 W isoliert — messen) | `media/netzteil-011012-*.jpg` |
-| Kleinkram | Rasterplatine, Lüsterklemmen | `media/rasterplatine.jpg`, `media/luesterklemme.jpg` |
+| Kleinkram | Rasterplatine (5-Loch-Gruppen, Unterseite: `media/rasterplatine-unterseite.jpg`), Lüsterklemmen | `media/rasterplatine.jpg`, `media/luesterklemme.jpg` |
 
 ## Aufbau
 
