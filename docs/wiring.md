@@ -116,14 +116,62 @@ zum Motor U1–U2.
   GND (ST-Datenblatt DocID1536 Rev 4, Bild 1). Damit bleiben die Relais beim
   Boot aus, solange die GPIOs hochohmig sind.
 - **Rasterplatine**: nur der ULN2803A (DIP18; 1…8 = IN1…IN8, 9 = GND,
-  10 = COM (+5 V), 11…18 = OUT8…OUT1).
-- **Debug-LEDs (optional, 5×)**: je Kanal LED + 1 kΩ von der +5-V-Schiene
-  (COM) auf OUTx — Anode an +5 V über den Widerstand, Kathode an OUT1…OUT5
+  10 = COM (+5 V), 11…18 = OUT8…OUT1) und 5 LEDs mit 1 kΩ — Bestückung,
+  Lötstellen und beide Ansichten: **`docs/stripboard-plan.png`**
+  (SVG: `docs/stripboard-plan.svg`), Beschreibung unten.
+- **Debug-LEDs (5×)**: je Kanal LED + 1 kΩ von der +5-V-Schiene (COM) auf
+  OUTx — Anode an +5 V über den Widerstand, Kathode an OUT1…OUT5
   (Pins 18…14). Sie leuchtet, wenn der Kanal nach GND zieht, also bei
   angezogenem Relais (~2–3 mA zusätzlich zum Spulenstrom; ULN kann 500 mA).
   Nicht an die Eingänge legen: dort zeigt die LED nur das GPIO-Signal, nicht
   den Spulenstrom.
 - I2C: SDA GPIO21, SCL GPIO22 (AHT20, 0x38).
+
+## Lochrasterplatine (Bestückung & Lötplan)
+
+![Lötplan der Lochrasterplatine](stripboard-plan.png)
+
+Von der Unterseite (`media/rasterplatine-unterseite.jpg`) abgelesen: 19
+Spalten (0–18) × 18 Reihen (0–17), 2,54 mm Raster. Kupferseite: senkrechte
+**3-Loch-Gruppen** (Reihen 1–3, 4–6, 7–9, 10–12, 13–15) in jeder Spalte;
+durchgehende Schienen in Reihe 0 (GND), Reihe 16 (+5 V) und Reihe 17 (frei);
+die Ecken sind Montagelöcher.
+
+- **IC ULN2803A quer** (Kerbe links): Pin 1…9 (IN1…IN8, GND) in **Reihe 2**,
+  Spalten 6…14; Pin 18…10 (OUT1…OUT8, COM) in **Reihe 5**, Spalten 6…14.
+  **Keine Leiterbahnschnitte nötig**: die Pins liegen waagerecht in getrennten
+  3-Loch-Streifen (je Pin ein Streifen, freie Löcher für Drähte).
+- **LEDs D1…D5** in den Spalten 1…5: Kathode (Balken) Loch Reihe 6,
+  Anode Loch Reihe 7. **R1…R5 (1 kΩ)** in den Spalten 1…5: Beine Reihe 9 und
+  Reihe 13.
+- **Frei**: IN6…IN8, OUT6…OUT8 (Pins 6–8 und 13–11), Spalten 15…18, Reihe 17.
+
+| Nr. | Lötstelle (Spalte, Reihe) | Anschluss |
+| :--- | :--- | :--- |
+| 1 | (6, 1) | GPIO25 → IN1 (Pin 1) |
+| 2 | (7, 1) | GPIO26 → IN2 (Pin 2) |
+| 3 | (8, 1) | GPIO27 → IN3 (Pin 3) |
+| 4 | (9, 1) | GPIO32 → IN4 (Pin 4) |
+| 5 | (10, 1) | GPIO33 → IN5 (Pin 5) |
+| 6 | (1, 4) | Spule K1 − (OUT1, Pin 18) |
+| 7 | (2, 4) | Spule K2 − (OUT2, Pin 17) |
+| 8 | (3, 4) | Spule K3 − (OUT3, Pin 16) |
+| 9 | (4, 4) | Spule K4 − (OUT4, Pin 15) |
+| 10 | (5, 4) | Spule K5 − (OUT5, Pin 14) |
+| 11 | (7, 16) | +5 V vom Netzteil → Schiene Reihe 16 |
+| 12 | (8, 0) | GND (ESP / Netzteil) → Schiene Reihe 0 |
+| 13 | (12, 16) | +5 V für die Spulen K1…K5 (+) |
+
+**Drähte auf der Platine** (Bestückungsseite):
+- `(14,1)–(14,0)` GND: Pin 9 → GND-Schiene
+- `(14,6)–(14,16)` COM: Pin 10 → +5-V-Schiene (Kabel neben Spalte 14)
+- `(c,6)–(d,5)` OUT1…OUT5 → LED-Kathode für c = 6…10, d = 1…5
+- `(15,d)–(16,d)` R1…R5 → +5 V für d = 1…5
+
+Rückseite: von unten gesehen, Spalten gegengleich (Spalte c vorne = Spalte
+18−c hinten); die Nummern sind auf beiden Ansichten dieselben. Kreuzungen in
+der Zeichnung sind keine Verbindungen (isolierte Drähte auf der Bestückungs-
+seite).
 
 ## Lichtkontakt (230-V-Optokoppler-Modul)
 
