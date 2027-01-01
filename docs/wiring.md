@@ -75,20 +75,21 @@ Bottom View / KiCad-Footprint): **1, 2 = Spule** (Abstand 3,78 mm), **3 = NC,
 0,9 · 4,68 · 16,02 · 21,06 · 26,10 mm. Kontrolle stromlos: Durchgang 3–4
 (NC–COM), kein Durchgang 4–5 (NO).
 
-Reihenfolge im Block von oben: **K3, K4, K1, K5, K2** — sauber ohne
-Kreuzungen: alle Kettendrähte benachbart, nur K4 NC → K5 COM läuft über dem
-K1-Relais; K2 NC → Anzapfung 4 geht senkrecht nach unten. K1 (Master) und K5
-(Beipass 230 V) liegen nebeneinander: beide NO (Pin 5) gehen auf `L_sw`, also
-sind ihre Pin-5-Punkte mit einer kurzen **Brücke direkt am Modul** verbunden.
-Zuleitung `L` kommt von rechts durch die Lücke zwischen K4 und K1 an K1 COM.
+Reihenfolge im Block von oben: **K1, K5, K4, K3, K2** — Master oben, dann
+absteigende Spannung (230 → 198 → 163 → 66/105 V). Die Ketten-Verbindungen
+hängen nicht an dieser Reihenfolge: K3 NC → K4 COM und K4 NC → K5 COM sind
+benachbart, K5 NC → K2 COM läuft als eine Leitung links an der NC-Spalte
+herunter (keine Kreuzung). K1 (Master) und K5 (230 V) liegen nebeneinander:
+beide NO (Pin 5) gehen auf `L_sw`, also sind ihre Pin-5-Punkte mit einer
+kurzen **Brücke direkt am Modul** verbunden.
 
 | Relais | COM | NC | NO |
 | :--- | :--- | :--- | :--- |
-| K3 | ← Lüfter U1 | → K4 COM | → Anzapfung 2 (163 V) |
-| K4 | ← K3 NC | → K5 COM | → Anzapfung 1 (198 V) |
 | K1 Master | ← L (von F1) | frei | = `L_sw` (Brücke zu K5 NO) |
-| K5 | ← K4 NC | → K2 COM | = `L_sw` (Brücke zu K1 NO) |
-| K2 | ← K5 NC | → Anzapfung 4 (66 V) | → Anzapfung 3 (105 V) |
+| K5 (230 V) | ← K4 NC | → K2 COM | = `L_sw` (Brücke zu K1 NO) |
+| K4 (198 V) | ← K3 NC | → K5 COM | → Anzapfung 1 (198 V) |
+| K3 (163 V) | ← Lüfter U1 | → K4 COM | → Anzapfung 2 (163 V) |
+| K2 (66/105 V) | ← K5 NC | → Anzapfung 4 (66 V) | → Anzapfung 3 (105 V) |
 
 - **Spulen**: Pin 2 (Spule 2) alle an +5 V (Lötstelle 13 der Lochrasterplatine),
   als senkrechte Leitung über die Pin-2-Punkte durchverbunden; Pin 1 (Spule 1)
