@@ -34,7 +34,8 @@ Lüfter U1 ── K5 COM
 
 Der Lüfter folgt immer **genau einem** Weg: das erste angezogene Relais in
 Kettenreihenfolge **K5 → K4 → K3 → K2** gewinnt (mehrere Spulen gleichzeitig
-sind unkritisch). Sind alle Kettenrelais aus, läuft die Kette bis K2 NC durch
+sind unkritisch; es gilt dann die höhere Stufe: K5 = 230 V vor K4 = 198 V vor
+K3 = 163 V vor K2 = 105 V). Sind alle Kettenrelais aus, läuft die Kette bis K2 NC durch
 = 66 V. Zwei Anzapfungen können sich nie gleichzeitig verbinden; das macht die
 Verdrahtung, nicht die Software. Der Umschalter trennt von selbst
 (break-before-make) — keine Schaltpausen in der Software.
@@ -122,7 +123,7 @@ C. SNC, Cod. 5248000114, 16 VA 50 Hz. Daten und Belastungsgrenzen:
 
 | Ader | Farbe | Anschluss |
 | :--- | :--- | :--- |
-| U1 | blau | K3 COM (Ketteneingang), Snubber |
+| U1 | blau | K5 COM (Ketteneingang), Snubber |
 | U2 | schwarz | N, Snubber |
 | Z | braun | Betriebskondensator **1,5 µF / 400 V AC** (MIFLEX MKSP-8) an U1 (blau) |
 | PE | grün/gelb | PE |

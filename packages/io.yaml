@@ -35,7 +35,7 @@ binary_sensor:
 # GPIO -> ULN2803A IN1..IN5; ULN-Ausgänge ziehen die Spulen nach GND.
 # ALWAYS_OFF: beim Boot ist alles aus. GPIO13 (K6, Reserve) bleibt frei.
 # Prioritätskette: das erste angezogene Kettenrelais in Reihenfolge
-# K3 → K4 → K5 → K2 gewinnt; K1 ist der Master vor dem Trafo.
+# K5 → K4 → K3 → K2 gewinnt; K1 ist der Master vor dem Trafo.
 
 switch:
   - platform: gpio
