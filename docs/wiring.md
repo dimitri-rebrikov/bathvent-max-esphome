@@ -179,17 +179,6 @@ zum Motor U1–U2.
   Spitze (WLAN); LEDs/AHT20 ~5 mA → ≈ 160 mA Mittel, ≈ 300 mA Spitze. Die
   700 mA des Netzteils reichen damit deutlich. (Alle 5 Spulen gleichzeitig ist
   kein Betriebszustand; selbst dann nur ≈ 400 mA Spitze.)
-- I2C: SDA GPIO21, SCL GPIO22 (AHT20, 0x38).
-- **Netzteil Shai3c 011012** (Amazon-Beschreibung): AC 50–277 V → 4,85–5,15 V,
-  0–700 mA (ab 700 mA Konstantstrom), 3,5 W bei 80 %, 4 W max, 0,05 W
-  Leerlauf, Schutz OV/OC/OT/Kurzschluss, Größe 23,5 × 18 × 15 mm, grüne LED.
-  Platine hat einen EE-Kerntrafo → isoliert; Listing nennt es „Abwärtsmodul",
-  deshalb **Isolation prüfen**: AC zwischen Ausgangs-GND und N messen
-  (isoliert ≈ 0 V).
-- **Last**: ESP32 (WLAN-Spitzen 350–500 mA) + 5 Spulen (170 mA) + 5 LEDs
-  (~12 mA) ≈ 530–680 mA — nur knapp unter 700 mA; im Spitzenfall begrenzt
-  das Modul den Strom (5 V bricht ein). Deshalb: Relais nicht alle gleichzeitig
-  schalten und +5 V unter Last prüfen; notfalls Elko (1000 µF) an +5 V.
 
 ## Lochrasterplatine (Bestückung & Lötplan)
 
