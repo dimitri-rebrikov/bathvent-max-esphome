@@ -64,6 +64,33 @@ Verdrahtung, nicht die Software. Der Umschalter trennt von selbst
   Lüfter läuft an und läuft durch.
 - 230 V ist die direkte Netzphase (`L_sw`), keine Anzapfung.
 
+## Relaisblock (5 × HF41F, mit Isolierband gebunden)
+
+![Relaisblock, Kontaktseite von unten](relay-block-plan.png)
+
+Die fünf Relais liegen mit der Kontaktseite nach unten im Block (je 28 × 5 mm,
+5 Pins in einer Linie, Spulen-Ende links). Pinbelegung HF41F-1C (Hongfa,
+Bottom View / KiCad-Footprint): **1, 2 = Spule** (Abstand 3,78 mm), **3 = NC,
+4 = COM, 5 = NO** (Abstand jeweils 5,04 mm); Pinabstände vom linken Rand:
+0,9 · 4,68 · 16,02 · 21,06 · 26,10 mm. Kontrolle stromlos: Durchgang 3–4
+(NC–COM), kein Durchgang 4–5 (NO).
+
+Reihenfolge im Block von oben: **K1, K3, K4, K5, K2** — so sind die
+Ketten-Drähte kurz (jede andere Reihenfolge geht auch).
+
+| Relais | COM | NC | NO |
+| :--- | :--- | :--- | :--- |
+| K1 Master | ← L (von F1) | frei | → `L_sw` |
+| K3 | ← Lüfter U1 | → K4 COM | → Anzapfung 2 (163 V) |
+| K4 | ← K3 NC | → K5 COM | → Anzapfung 1 (198 V) |
+| K5 | ← K4 NC | → K2 COM | → `L_sw` (230 V) |
+| K2 | ← K5 NC | → Anzapfung 4 (66 V) | → Anzapfung 3 (105 V) |
+
+- **Spulen**: Pin 1 (Spule 1) alle an +5 V (Lötstelle 13 der Lochrasterplatine),
+  Pin 2 (Spule 2) an den ULN-Ausgang: K1 = OUT1 (Lötstelle 6), K2 = OUT2 (7),
+  K3 = OUT3 (8), K4 = OUT4 (9), K5 = OUT5 (10). Polarität der Spule egal.
+- Drähte direkt an die Pins löten (kurze Litze), freie Pins isolieren.
+
 ## Trafo (Spender SCNR5)
 
 Gemessen ohne Last (Klemmen gegen N): **Anzapfung 1 = 198 V, 2 = 163 V,

@@ -55,6 +55,11 @@ und beide Ansichten in `docs/stripboard-plan.png` / `docs/stripboard-plan.svg`.
 
 ![Lötplan der Lochrasterplatine](docs/stripboard-plan.png)
 
+**Relaisblock** (5× HF41F mit Isolierband, Kontaktseite): Verbindungsplan in
+`docs/relay-block-plan.png` / `docs/relay-block-plan.svg`.
+
+![Relaisblock, Kontaktseite](docs/relay-block-plan.png)
+
 ## Pinbelegung (ESP32 D1 Mini)
 
 | Funktion | GPIO | Aufdruck Rückseite | Pfad |
