@@ -86,9 +86,10 @@ Ketten-Drähte kurz (jede andere Reihenfolge geht auch).
 | K5 | ← K4 NC | → K2 COM | → `L_sw` (230 V) |
 | K2 | ← K5 NC | → Anzapfung 4 (66 V) | → Anzapfung 3 (105 V) |
 
-- **Spulen**: Pin 1 (Spule 1) alle an +5 V (Lötstelle 13 der Lochrasterplatine),
-  Pin 2 (Spule 2) an den ULN-Ausgang: K1 = OUT1 (Lötstelle 6), K2 = OUT2 (7),
-  K3 = OUT3 (8), K4 = OUT4 (9), K5 = OUT5 (10). Polarität der Spule egal.
+- **Spulen**: Pin 2 (Spule 2) alle an +5 V (Lötstelle 13 der Lochrasterplatine),
+  als senkrechte Leitung über die Pin-2-Punkte durchverbunden; Pin 1 (Spule 1)
+  an den ULN-Ausgang: K1 = OUT1 (Lötstelle 6), K2 = OUT2 (7), K3 = OUT3 (8),
+  K4 = OUT4 (9), K5 = OUT5 (10). Polarität der Spule egal.
 - Drähte direkt an die Pins löten (kurze Litze), freie Pins isolieren.
 
 ## Trafo (Spender SCNR5)

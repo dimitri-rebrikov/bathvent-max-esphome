@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate docs/relay-block-plan.svg — HF41F relay block, contact side view."""
+"""Generate docs/relay-block-plan.svg — HF41F relay block, contact side view.
+Coil wiring: +5 V vertical bus on pin 2, ULN outputs to pin 1 (from the left)."""
 
 SC = 18.0        # px per mm
 X_L = 240.0      # left edge of the relay bars
@@ -24,7 +25,8 @@ ROWS = [
 ]
 PIN_NAMES = ['', '', 'NC', 'COM', 'NO']
 
-OUT_TAGS = ['K1 · OUT1 (6)', 'K3 · OUT3 (8)', 'K4 · OUT4 (9)', 'K5 · OUT5 (10)', 'K2 · OUT2 (7)']
+OUT_TAGS = ['K1 · OUT1 (Lötst. 6)', 'K3 · OUT3 (Lötst. 8)', 'K4 · OUT4 (Lötst. 9)',
+            'K5 · OUT5 (Lötst. 10)', 'K2 · OUT2 (Lötst. 7)']
 
 
 def row_top(i):
@@ -47,7 +49,7 @@ def wire(d, color, w=3.5):
 
 
 def build():
-    W, H = 1180, 1075
+    W, H = 1180, 1105
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
          f'font-family="DejaVu Sans, Arial, sans-serif">',
          '<rect width="100%" height="100%" fill="#fafaf7"/>',
@@ -72,20 +74,20 @@ def build():
 
     y = [row_y(i) for i in range(5)]
 
-    # +5 V bus (red): stubs to Spule 1
-    o.append(wire(f'M 36 {y[0]} L 36 {y[4]}', C_PLUS, 3.5))
+    # +5 V: vertical bus directly on pin 2 (Spule 2) of all five relays
+    o.append(wire(f'M {P[1]} {y[0]} L {P[1]} {y[4]}', C_PLUS, 3.5))
     for i in range(5):
-        o.append(wire(f'M 36 {y[i]} L {P[0]} {y[i]}', C_PLUS, 3.5))
-        o.append(f'<circle cx="{P[0]}" cy="{y[i]}" r="3.8" fill="{C_PLUS}"/>')
-    o.append(f'<text x="36" y="{y[0] - 34}" text-anchor="start" font-size="12.5" font-weight="bold" fill="{C_PLUS}">+5 V</text>')
-    o.append(f'<text x="36" y="{y[0] - 19}" text-anchor="start" font-size="10.5" fill="{C_PLUS}">Lötstelle 13</text>')
+        o.append(f'<circle cx="{P[1]}" cy="{y[i]}" r="4.2" fill="{C_PLUS}"/>')
+    o.append(wire(f'M {P[1]} {y[4]} L {P[1]} 733 L 300 733', C_PLUS, 3.5))
+    o.append(box(110, 720, 190, 26, '+5 V (Lötstelle 13)', C_PLUS, 12))
+    o.append(f'<text x="{P[1] + 12}" y="{y[0] - 16}" font-size="11" fill="{C_PLUS}">+5 V senkrecht über Pin 2</text>')
 
-    # coil minus leads: Spule 2 -> tag box (left of the block)
+    # coil wires: pin 1 (Spule 1) -> ULN output tag (from the left)
     for i in range(5):
         cy = y[i]
-        o.append(wire(f'M {P[1]} {cy} L {P[1]} {cy + 26} L 230 {cy + 26}', C_COILM, 3.2))
-        o.append(f'<circle cx="{P[1]}" cy="{cy}" r="3.8" fill="{C_COILM}"/>')
-        o.append(box(48, cy + 14, 182, 24, OUT_TAGS[i], C_COILM, 11.5))
+        o.append(wire(f'M {P[0]} {cy} L 222 {cy}', C_COILM, 3.2))
+        o.append(f'<circle cx="{P[0]}" cy="{cy}" r="4.2" fill="{C_COILM}"/>')
+        o.append(box(52, cy - 12, 170, 24, OUT_TAGS[i], C_COILM, 11.5))
 
     # contact wiring
     # K1
@@ -134,12 +136,13 @@ def build():
         o.append(f'<text x="100" y="{yy}" font-size="14" fill="#222">{txt}</text>')
     yy = ly + 30 + 5 * 26 + 6
     o.append(f'<text x="60" y="{yy}" font-size="14" fill="#222">'
-             'Spulen: Pin 1 (Spule 1) alle an +5 V (Lötstelle 13) · Pin 2 (Spule 2) an ULN: '
-             'K1=OUT1 (6), K2=OUT2 (7), K3=OUT3 (8), K4=OUT4 (9), K5=OUT5 (10)</text>')
-    o.append(f'<text x="60" y="{yy + 24}" font-size="13.5" fill="#444">'
+             'Spulen: Pin 2 (Spule 2) alle an +5 V (senkrechte Leitung über die Pins, Lötstelle 13)</text>')
+    o.append(f'<text x="60" y="{yy + 22}" font-size="14" fill="#222">'
+             'Pin 1 (Spule 1) an ULN: K1=OUT1 (6), K2=OUT2 (7), K3=OUT3 (8), K4=OUT4 (9), K5=OUT5 (10) · Spule ohne Polarität</text>')
+    o.append(f'<text x="60" y="{yy + 46}" font-size="13.5" fill="#444">'
              'HF41F-1C, 28 × 5 mm · Pins von links (mm): 0,9 · 4,68 · 16,02 · 21,06 · 26,10 → '
              '1/2 Spule (3,78 mm), 3 NC, 4 COM, 5 NO (5,04 mm)</text>')
-    o.append(f'<text x="60" y="{yy + 46}" font-size="13.5" fill="#444">'
+    o.append(f'<text x="60" y="{yy + 68}" font-size="13.5" fill="#444">'
              'Kontrolle stromlos: Durchgang 3–4 (NC–COM), kein Durchgang 4–5 (NO) · '
              'Reihenfolge im Block K1, K3, K4, K5, K2 (Ketten-Drähte kurz) · Drähte direkt an die Pins</text>')
 

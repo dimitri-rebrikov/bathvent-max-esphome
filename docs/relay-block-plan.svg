@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1075" viewBox="0 0 1180 1075" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1105" viewBox="0 0 1180 1105" font-family="DejaVu Sans, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#fafaf7"/>
 <text x="590" y="40" text-anchor="middle" font-size="23" font-weight="bold" fill="#111">Relaisblock 5 × HF41F — Kontaktseite von unten gesehen</text>
 <text x="590" y="66" text-anchor="middle" font-size="14" fill="#444">Relais 28 × 5 mm, mit Isolierband zum Block gebunden · Spulen-Ende links · Pins: 1/2 Spule · 3 NC · 4 COM · 5 NO</text>
@@ -77,34 +77,30 @@
 <circle cx="709.8" cy="663.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="709.8" y="650.0" text-anchor="middle" font-size="10.5" fill="#555">5</text>
 <text x="709.8" y="690.0" text-anchor="middle" font-size="10.5" fill="#222">NO</text>
-<path d="M 36 215.0 L 36 663.0" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 36 215.0 L 256.2 215.0" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="256.2" cy="215.0" r="3.8" fill="#c62828"/>
-<path d="M 36 327.0 L 256.2 327.0" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="256.2" cy="327.0" r="3.8" fill="#c62828"/>
-<path d="M 36 439.0 L 256.2 439.0" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="256.2" cy="439.0" r="3.8" fill="#c62828"/>
-<path d="M 36 551.0 L 256.2 551.0" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="256.2" cy="551.0" r="3.8" fill="#c62828"/>
-<path d="M 36 663.0 L 256.2 663.0" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="256.2" cy="663.0" r="3.8" fill="#c62828"/>
-<text x="36" y="181.0" text-anchor="start" font-size="12.5" font-weight="bold" fill="#c62828">+5 V</text>
-<text x="36" y="196.0" text-anchor="start" font-size="10.5" fill="#c62828">Lötstelle 13</text>
-<path d="M 324.24 215.0 L 324.24 241.0 L 230 241.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="324.24" cy="215.0" r="3.8" fill="#e06c00"/>
-<rect x="48" y="229.0" width="182" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="58" y="245.5" font-size="11.5" fill="#111">K1 · OUT1 (6)</text>
-<path d="M 324.24 327.0 L 324.24 353.0 L 230 353.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="324.24" cy="327.0" r="3.8" fill="#e06c00"/>
-<rect x="48" y="341.0" width="182" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="58" y="357.5" font-size="11.5" fill="#111">K3 · OUT3 (8)</text>
-<path d="M 324.24 439.0 L 324.24 465.0 L 230 465.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="324.24" cy="439.0" r="3.8" fill="#e06c00"/>
-<rect x="48" y="453.0" width="182" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="58" y="469.5" font-size="11.5" fill="#111">K4 · OUT4 (9)</text>
-<path d="M 324.24 551.0 L 324.24 577.0 L 230 577.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="324.24" cy="551.0" r="3.8" fill="#e06c00"/>
-<rect x="48" y="565.0" width="182" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="58" y="581.5" font-size="11.5" fill="#111">K5 · OUT5 (10)</text>
-<path d="M 324.24 663.0 L 324.24 689.0 L 230 689.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="324.24" cy="663.0" r="3.8" fill="#e06c00"/>
-<rect x="48" y="677.0" width="182" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="58" y="693.5" font-size="11.5" fill="#111">K2 · OUT2 (7)</text>
+<path d="M 324.24 215.0 L 324.24 663.0" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="324.24" cy="215.0" r="4.2" fill="#c62828"/>
+<circle cx="324.24" cy="327.0" r="4.2" fill="#c62828"/>
+<circle cx="324.24" cy="439.0" r="4.2" fill="#c62828"/>
+<circle cx="324.24" cy="551.0" r="4.2" fill="#c62828"/>
+<circle cx="324.24" cy="663.0" r="4.2" fill="#c62828"/>
+<path d="M 324.24 663.0 L 324.24 733 L 300 733" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="110" y="720" width="190" height="26" rx="5" fill="#ffffff" stroke="#c62828" stroke-width="1.8"/><text x="120" y="737.5" font-size="12" fill="#111">+5 V (Lötstelle 13)</text>
+<text x="336.24" y="199.0" font-size="11" fill="#c62828">+5 V senkrecht über Pin 2</text>
+<path d="M 256.2 215.0 L 222 215.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="256.2" cy="215.0" r="4.2" fill="#e06c00"/>
+<rect x="52" y="203.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="219.5" font-size="11.5" fill="#111">K1 · OUT1 (Lötst. 6)</text>
+<path d="M 256.2 327.0 L 222 327.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="256.2" cy="327.0" r="4.2" fill="#e06c00"/>
+<rect x="52" y="315.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="331.5" font-size="11.5" fill="#111">K3 · OUT3 (Lötst. 8)</text>
+<path d="M 256.2 439.0 L 222 439.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="256.2" cy="439.0" r="4.2" fill="#e06c00"/>
+<rect x="52" y="427.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="443.5" font-size="11.5" fill="#111">K4 · OUT4 (Lötst. 9)</text>
+<path d="M 256.2 551.0 L 222 551.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="256.2" cy="551.0" r="4.2" fill="#e06c00"/>
+<rect x="52" y="539.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="555.5" font-size="11.5" fill="#111">K5 · OUT5 (Lötst. 10)</text>
+<path d="M 256.2 663.0 L 222 663.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="256.2" cy="663.0" r="4.2" fill="#e06c00"/>
+<rect x="52" y="651.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="667.5" font-size="11.5" fill="#111">K2 · OUT2 (Lötst. 7)</text>
 <path d="M 627.0799999999999 211.0 L 627.0799999999999 125 L 520 125" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="320" y="110" width="200" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="330" y="129.5" font-size="12.5" fill="#111">L (von F1, 230 V)</text>
 <path d="M 709.8 215.0 L 770 215.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -136,7 +132,8 @@
 <text x="100" y="938" font-size="14" fill="#222">COM ← K4 NC · NC → K2 COM · NO → L_sw (230 V)</text>
 <text x="60" y="964" font-size="14" font-weight="bold" fill="#1e5aa8">K2</text>
 <text x="100" y="964" font-size="14" fill="#222">COM ← K5 NC · NC → Anzapfung 4 (66 V) · NO → Anzapfung 3 (105 V)</text>
-<text x="60" y="996" font-size="14" fill="#222">Spulen: Pin 1 (Spule 1) alle an +5 V (Lötstelle 13) · Pin 2 (Spule 2) an ULN: K1=OUT1 (6), K2=OUT2 (7), K3=OUT3 (8), K4=OUT4 (9), K5=OUT5 (10)</text>
-<text x="60" y="1020" font-size="13.5" fill="#444">HF41F-1C, 28 × 5 mm · Pins von links (mm): 0,9 · 4,68 · 16,02 · 21,06 · 26,10 → 1/2 Spule (3,78 mm), 3 NC, 4 COM, 5 NO (5,04 mm)</text>
-<text x="60" y="1042" font-size="13.5" fill="#444">Kontrolle stromlos: Durchgang 3–4 (NC–COM), kein Durchgang 4–5 (NO) · Reihenfolge im Block K1, K3, K4, K5, K2 (Ketten-Drähte kurz) · Drähte direkt an die Pins</text>
+<text x="60" y="996" font-size="14" fill="#222">Spulen: Pin 2 (Spule 2) alle an +5 V (senkrechte Leitung über die Pins, Lötstelle 13)</text>
+<text x="60" y="1018" font-size="14" fill="#222">Pin 1 (Spule 1) an ULN: K1=OUT1 (6), K2=OUT2 (7), K3=OUT3 (8), K4=OUT4 (9), K5=OUT5 (10) · Spule ohne Polarität</text>
+<text x="60" y="1042" font-size="13.5" fill="#444">HF41F-1C, 28 × 5 mm · Pins von links (mm): 0,9 · 4,68 · 16,02 · 21,06 · 26,10 → 1/2 Spule (3,78 mm), 3 NC, 4 COM, 5 NO (5,04 mm)</text>
+<text x="60" y="1064" font-size="13.5" fill="#444">Kontrolle stromlos: Durchgang 3–4 (NC–COM), kein Durchgang 4–5 (NO) · Reihenfolge im Block K1, K3, K4, K5, K2 (Ketten-Drähte kurz) · Drähte direkt an die Pins</text>
 </svg>
