@@ -117,8 +117,7 @@ Geräts, damit beide parallel laufen können).
 
 ## Offene Punkte
 
-- Netzteil: Ausgangsspannung (4,85–5,15 V) und Isolation prüfen (AC zwischen Ausgangs-GND und N ≈ 0 V);
-  +5 V unter Last prüfen (ESP32-Spitzen + 5 Spulen ≈ 680 mA gegen 700 mA).
+- Netzteil: Ausgangsspannung (4,85–5,15 V) und Isolation prüfen (AC zwischen Ausgangs-GND und N ≈ 0 V).
 - An jeder genutzten Stufe: Strom, Trafo- und Motortemperatur prüfen
   (ebm-papst verlangt die Prüfung der Motorerwärmung bei Spannungssteuerung).
 - Später: Regelung (Zustandsautomat aus bathvent-esphome) aufsetzen.

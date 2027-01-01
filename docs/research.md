@@ -101,15 +101,15 @@ Datenblatt HF41F (Hongfa):
   3,5 W). Trotzdem vor dem Einsatz prüfen:
   **AC zwischen Ausgangs-GND und N messen** (isoliert ≈ 0 V, nicht-isoliert
   wäre Netzpotential) und Ausgangsspannung messen (4,85–5,15 V).
-- Leistungsbedarf: ESP32 D1 Mini (WLAN-Spitzen ca. 350–500 mA) + 5 Spulen
-  (5 × 34 mA = 170 mA) + 5 LEDs (~12 mA) + AHT20 (~1 mA) ≈ 530–680 mA;
-  mit 700 mA knapp, im Spitzenfall greift die Konstantstrombegrenzung
-  (Spannung bricht ein). Unter Last prüfen (5 V während WLAN-Sendung + alle
-  Relais an messen); bei Einbrüchen Elko (z. B. 1000 µF) an +5 V oder
-  stärkeres Netzteil (≥ 1 A).
-- Spulenspannung: 5 V − ULN-Durchlass (0,7–0,9 V) ≈ 4,1–4,3 V bei 5,0 V;
-  bei 4,85 V bleiben ≈ 4,0 V — über Anzug 3,75 V, aber knapp. Bei jedem
-  Relais messen, ob es sicher anzieht.
+- **Betriebszustand** (so ist die Schaltung gedacht): EIN = K1 Master + **genau
+  ein** Kettenrelais. Spulenstrom je Spule (5 V − ULN-Abfall 0,9 V) / 147 Ω ≈
+  28 mA → 2 Spulen = 56 mA. Dazu ESP32 D1 Mini (~100 mA Mittel, ~240 mA Spitze
+  bei WLAN-Sendung, Datenblatt ESP32-WROOM-32), 2 LEDs (~4 mA) und AHT20
+  (~1 mA): ≈ 160 mA Mittel, ≈ 300 mA Spitze → 700 mA reichen locker.
+- Kein Betriebszustand: alle 5 Spulen zusammen (5 × 28 = 140 mA, 5 LEDs 10 mA,
+  mit ESP32-Spitze ≈ 400 mA) — selbst dann noch unter 700 mA.
+- Spulenspannung im Betrieb: 5 V − 0,9 V (ULN) ≈ 4,1 V; HF41F-Anzug max.
+  3,75 V → passt. (Bei 4,85 V Netzteilaugang blieben ≈ 4,0 V.)
 
 ## AHT20
 
