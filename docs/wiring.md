@@ -71,7 +71,7 @@ Verdrahtung, nicht die Software. Der Umschalter trennt von selbst
 ![Kompletter Schaltplan](schematic.png)
 
 Gleiche Namen = verbunden (N, PE, U1, Z, +5 V, GND, 3V3, GPIO14, OUT1…OUT5).
-Override-Bauteile: HF41F, Trafo, F1 als Symbol; alle Module mit Foto.
+HF41F-Relais, Trafo und F1 als Symbol; Module (ESP32, ULN, Netzteil, AHT20, Optokoppler, Lüfter, Kondensator, Snubber) mit Foto.
 
 ## Relaisblock (5 × HF41F, mit Isolierband gebunden)
 
