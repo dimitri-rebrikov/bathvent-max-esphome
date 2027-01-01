@@ -1,82 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1105" viewBox="0 0 1180 1105" font-family="DejaVu Sans, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#fafaf7"/>
 <text x="590" y="40" text-anchor="middle" font-size="23" font-weight="bold" fill="#111">Relaisblock 5 × HF41F — Kontaktseite von unten gesehen</text>
-<text x="590" y="66" text-anchor="middle" font-size="14" fill="#444">Reihenfolge oben → unten: K1, K5, K2, K4, K3 · Relais 28 × 5 mm · Pins: 1/2 Spule · 3 NC · 4 COM · 5 NO</text>
+<text x="590" y="66" text-anchor="middle" font-size="14" fill="#444">Reihenfolge oben → unten: K3, K4, K1, K5, K2 · Relais 28 × 5 mm · Pins: 1/2 Spule · 3 NC · 4 COM · 5 NO</text>
 <rect x="240.0" y="170.0" width="504.0" height="90.0" rx="4" fill="#e8ecef" stroke="#37474f" stroke-width="1.6"/>
-<text x="240.0" y="162.0" font-size="13.5" font-weight="bold" fill="#111">K1 — Master (Ein/Aus)</text>
 <circle cx="256.2" cy="215.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="256.2" y="202.0" text-anchor="middle" font-size="10.5" fill="#555">1</text>
 <circle cx="324.24" cy="215.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="324.24" y="202.0" text-anchor="middle" font-size="10.5" fill="#555">2</text>
 <circle cx="528.36" cy="215.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="528.36" y="202.0" text-anchor="middle" font-size="10.5" fill="#555">3</text>
-<text x="528.36" y="242.0" text-anchor="middle" font-size="10.5" fill="#222">NC</text>
+<text x="528.36" y="242.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">NC</text>
 <circle cx="619.0799999999999" cy="215.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="619.0799999999999" y="202.0" text-anchor="middle" font-size="10.5" fill="#555">4</text>
-<text x="619.0799999999999" y="242.0" text-anchor="middle" font-size="10.5" fill="#222">COM</text>
+<text x="619.0799999999999" y="242.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">COM</text>
 <circle cx="709.8" cy="215.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="709.8" y="202.0" text-anchor="middle" font-size="10.5" fill="#555">5</text>
-<text x="709.8" y="242.0" text-anchor="middle" font-size="10.5" fill="#222">NO</text>
+<text x="709.8" y="242.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">NO</text>
 <rect x="240.0" y="282.0" width="504.0" height="90.0" rx="4" fill="#e8ecef" stroke="#37474f" stroke-width="1.6"/>
-<text x="240.0" y="274.0" font-size="13.5" font-weight="bold" fill="#111">K5 — Beipass / 230 V</text>
 <circle cx="256.2" cy="327.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="256.2" y="314.0" text-anchor="middle" font-size="10.5" fill="#555">1</text>
 <circle cx="324.24" cy="327.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="324.24" y="314.0" text-anchor="middle" font-size="10.5" fill="#555">2</text>
 <circle cx="528.36" cy="327.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="528.36" y="314.0" text-anchor="middle" font-size="10.5" fill="#555">3</text>
-<text x="528.36" y="354.0" text-anchor="middle" font-size="10.5" fill="#222">NC</text>
+<text x="528.36" y="354.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">NC</text>
 <circle cx="619.0799999999999" cy="327.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="619.0799999999999" y="314.0" text-anchor="middle" font-size="10.5" fill="#555">4</text>
-<text x="619.0799999999999" y="354.0" text-anchor="middle" font-size="10.5" fill="#222">COM</text>
+<text x="619.0799999999999" y="354.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">COM</text>
 <circle cx="709.8" cy="327.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="709.8" y="314.0" text-anchor="middle" font-size="10.5" fill="#555">5</text>
-<text x="709.8" y="354.0" text-anchor="middle" font-size="10.5" fill="#222">NO</text>
+<text x="709.8" y="354.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">NO</text>
 <rect x="240.0" y="394.0" width="504.0" height="90.0" rx="4" fill="#e8ecef" stroke="#37474f" stroke-width="1.6"/>
-<text x="240.0" y="386.0" font-size="13.5" font-weight="bold" fill="#111">K2 — 66 V / 105 V</text>
 <circle cx="256.2" cy="439.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="256.2" y="426.0" text-anchor="middle" font-size="10.5" fill="#555">1</text>
 <circle cx="324.24" cy="439.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="324.24" y="426.0" text-anchor="middle" font-size="10.5" fill="#555">2</text>
 <circle cx="528.36" cy="439.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="528.36" y="426.0" text-anchor="middle" font-size="10.5" fill="#555">3</text>
-<text x="528.36" y="466.0" text-anchor="middle" font-size="10.5" fill="#222">NC</text>
+<text x="528.36" y="466.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">NC</text>
 <circle cx="619.0799999999999" cy="439.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="619.0799999999999" y="426.0" text-anchor="middle" font-size="10.5" fill="#555">4</text>
-<text x="619.0799999999999" y="466.0" text-anchor="middle" font-size="10.5" fill="#222">COM</text>
+<text x="619.0799999999999" y="466.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">COM</text>
 <circle cx="709.8" cy="439.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="709.8" y="426.0" text-anchor="middle" font-size="10.5" fill="#555">5</text>
-<text x="709.8" y="466.0" text-anchor="middle" font-size="10.5" fill="#222">NO</text>
+<text x="709.8" y="466.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">NO</text>
 <rect x="240.0" y="506.0" width="504.0" height="90.0" rx="4" fill="#e8ecef" stroke="#37474f" stroke-width="1.6"/>
-<text x="240.0" y="498.0" font-size="13.5" font-weight="bold" fill="#111">K4 — Beipass / 198 V</text>
 <circle cx="256.2" cy="551.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="256.2" y="538.0" text-anchor="middle" font-size="10.5" fill="#555">1</text>
 <circle cx="324.24" cy="551.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="324.24" y="538.0" text-anchor="middle" font-size="10.5" fill="#555">2</text>
 <circle cx="528.36" cy="551.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="528.36" y="538.0" text-anchor="middle" font-size="10.5" fill="#555">3</text>
-<text x="528.36" y="578.0" text-anchor="middle" font-size="10.5" fill="#222">NC</text>
+<text x="528.36" y="578.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">NC</text>
 <circle cx="619.0799999999999" cy="551.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="619.0799999999999" y="538.0" text-anchor="middle" font-size="10.5" fill="#555">4</text>
-<text x="619.0799999999999" y="578.0" text-anchor="middle" font-size="10.5" fill="#222">COM</text>
+<text x="619.0799999999999" y="578.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">COM</text>
 <circle cx="709.8" cy="551.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="709.8" y="538.0" text-anchor="middle" font-size="10.5" fill="#555">5</text>
-<text x="709.8" y="578.0" text-anchor="middle" font-size="10.5" fill="#222">NO</text>
+<text x="709.8" y="578.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">NO</text>
 <rect x="240.0" y="618.0" width="504.0" height="90.0" rx="4" fill="#e8ecef" stroke="#37474f" stroke-width="1.6"/>
-<text x="240.0" y="610.0" font-size="13.5" font-weight="bold" fill="#111">K3 — Beipass / 163 V</text>
 <circle cx="256.2" cy="663.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="256.2" y="650.0" text-anchor="middle" font-size="10.5" fill="#555">1</text>
 <circle cx="324.24" cy="663.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="324.24" y="650.0" text-anchor="middle" font-size="10.5" fill="#555">2</text>
 <circle cx="528.36" cy="663.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="528.36" y="650.0" text-anchor="middle" font-size="10.5" fill="#555">3</text>
-<text x="528.36" y="690.0" text-anchor="middle" font-size="10.5" fill="#222">NC</text>
+<text x="528.36" y="690.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">NC</text>
 <circle cx="619.0799999999999" cy="663.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="619.0799999999999" y="650.0" text-anchor="middle" font-size="10.5" fill="#555">4</text>
-<text x="619.0799999999999" y="690.0" text-anchor="middle" font-size="10.5" fill="#222">COM</text>
+<text x="619.0799999999999" y="690.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">COM</text>
 <circle cx="709.8" cy="663.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <text x="709.8" y="650.0" text-anchor="middle" font-size="10.5" fill="#555">5</text>
-<text x="709.8" y="690.0" text-anchor="middle" font-size="10.5" fill="#222">NO</text>
+<text x="709.8" y="690.0" text-anchor="middle" font-size="10.5" fill="#222" stroke="#e8ecef" stroke-width="4" paint-order="stroke">NO</text>
 <path d="M 324.24 215.0 L 324.24 663.0" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="324.24" cy="215.0" r="4.2" fill="#c62828"/>
 <circle cx="324.24" cy="327.0" r="4.2" fill="#c62828"/>
@@ -88,54 +83,60 @@
 <text x="336.24" y="199.0" font-size="11" fill="#c62828">+5 V senkrecht über Pin 2</text>
 <path d="M 256.2 215.0 L 222 215.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="256.2" cy="215.0" r="4.2" fill="#e06c00"/>
-<rect x="52" y="203.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="219.5" font-size="11.5" fill="#111">K1 · OUT1 (Lötst. 6)</text>
+<rect x="52" y="203.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="219.5" font-size="11.5" fill="#111">K3 · OUT3 (Lötst. 8)</text>
 <path d="M 256.2 327.0 L 222 327.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="256.2" cy="327.0" r="4.2" fill="#e06c00"/>
-<rect x="52" y="315.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="331.5" font-size="11.5" fill="#111">K5 · OUT5 (Lötst. 10)</text>
+<rect x="52" y="315.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="331.5" font-size="11.5" fill="#111">K4 · OUT4 (Lötst. 9)</text>
 <path d="M 256.2 439.0 L 222 439.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="256.2" cy="439.0" r="4.2" fill="#e06c00"/>
-<rect x="52" y="427.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="443.5" font-size="11.5" fill="#111">K2 · OUT2 (Lötst. 7)</text>
+<rect x="52" y="427.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="443.5" font-size="11.5" fill="#111">K1 · OUT1 (Lötst. 6)</text>
 <path d="M 256.2 551.0 L 222 551.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="256.2" cy="551.0" r="4.2" fill="#e06c00"/>
-<rect x="52" y="539.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="555.5" font-size="11.5" fill="#111">K4 · OUT4 (Lötst. 9)</text>
+<rect x="52" y="539.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="555.5" font-size="11.5" fill="#111">K5 · OUT5 (Lötst. 10)</text>
 <path d="M 256.2 663.0 L 222 663.0" fill="none" stroke="#e06c00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="256.2" cy="663.0" r="4.2" fill="#e06c00"/>
-<rect x="52" y="651.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="667.5" font-size="11.5" fill="#111">K3 · OUT3 (Lötst. 8)</text>
-<path d="M 627.0799999999999 211.0 L 627.0799999999999 125 L 520 125" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="320" y="110" width="200" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="330" y="129.5" font-size="12.5" fill="#111">L (von F1, 230 V)</text>
-<text x="542.36" y="219.0" font-size="11" fill="#888">frei</text>
-<path d="M 709.8 215.0 L 709.8 327.0" fill="none" stroke="#1e5aa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="709.8" cy="215.0" r="4.2" fill="#1e5aa8"/>
-<circle cx="709.8" cy="327.0" r="4.2" fill="#1e5aa8"/>
-<text x="721.8" y="275.0" font-size="11" fill="#1e5aa8">Brücke L_sw</text>
+<rect x="52" y="651.0" width="170" height="24" rx="5" fill="#ffffff" stroke="#e06c00" stroke-width="1.8"/><text x="62" y="667.5" font-size="11.5" fill="#111">K2 · OUT2 (Lötst. 7)</text>
+<path d="M 627.0799999999999 211.0 L 627.0799999999999 157.0 L 770 157.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="770" y="142.0" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="161.5" font-size="12.5" fill="#111">Lüfter U1 (blau)</text>
+<path d="M 528.36 215.0 C 528.36 268.0 619.0799999999999 269.0 619.0799999999999 327.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 709.8 215.0 L 770 215.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="770" y="200.0" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="219.5" font-size="12.5" fill="#111">Anzapfung 2 · 163 V</text>
+<path d="M 528.36 327.0 C 528.36 383.0 619.0799999999999 495.0 619.0799999999999 551.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 709.8 327.0 L 770 327.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="770" y="312.0" width="170" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="331.5" font-size="12.5" fill="#111">L_sw (230 V)</text>
-<path d="M 528.36 551.0 C 528.36 491.0 619.0799999999999 397.0 619.0799999999999 327.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 528.36 327.0 C 528.36 380.0 619.0799999999999 381.0 619.0799999999999 439.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 528.36 439.0 C 470 439.0 470 479.0 470 499.0 L 470 720 C 470 748 480 760 508 760 L 540 760" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="540" y="745" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="550" y="764.5" font-size="12.5" fill="#111">Anzapfung 4 · 66 V</text>
-<path d="M 709.8 439.0 L 770 439.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="770" y="424.0" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="443.5" font-size="12.5" fill="#111">Anzapfung 3 · 105 V</text>
+<rect x="770" y="312.0" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="331.5" font-size="12.5" fill="#111">Anzapfung 1 · 198 V</text>
+<path d="M 770 383.0 L 660 383.0 Q 627 383.0 627 405.0 L 627 431.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 627 431.0 Q 627 439.0 621.0799999999999 439.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="770" y="368.0" width="200" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="387.5" font-size="12.5" fill="#111">L (von F1, 230 V)</text>
+<text x="542.36" y="443.0" font-size="11" fill="#888">frei</text>
+<path d="M 709.8 439.0 L 709.8 551.0" fill="none" stroke="#1e5aa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="709.8" cy="439.0" r="4.2" fill="#1e5aa8"/>
+<circle cx="709.8" cy="551.0" r="4.2" fill="#1e5aa8"/>
+<text x="721.8" y="499.0" font-size="11" fill="#1e5aa8">Brücke L_sw</text>
 <path d="M 709.8 551.0 L 770 551.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="770" y="536.0" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="555.5" font-size="12.5" fill="#111">Anzapfung 1 · 198 V</text>
-<path d="M 627.0799999999999 659.0 L 627.0799999999999 621.0 L 770 621.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="770" y="606.0" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="625.5" font-size="12.5" fill="#111">Lüfter U1 (blau)</text>
-<path d="M 528.36 663.0 C 528.36 610.0 619.0799999999999 609.0 619.0799999999999 551.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="770" y="536.0" width="170" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="555.5" font-size="12.5" fill="#111">L_sw (230 V)</text>
+<path d="M 528.36 551.0 C 528.36 604.0 619.0799999999999 605.0 619.0799999999999 663.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 528.36 663.0 L 528.36 742 L 540 742" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="540" y="727" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="550" y="746.5" font-size="12.5" fill="#111">Anzapfung 4 · 66 V</text>
 <path d="M 709.8 663.0 L 770 663.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="770" y="648.0" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="667.5" font-size="12.5" fill="#111">Anzapfung 2 · 163 V</text>
+<rect x="770" y="648.0" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="667.5" font-size="12.5" fill="#111">Anzapfung 3 · 105 V</text>
+<text x="240.0" y="162.0" font-size="13.5" font-weight="bold" fill="#111" stroke="#fafaf7" stroke-width="5" paint-order="stroke">K3 — Beipass / 163 V</text>
+<text x="240.0" y="274.0" font-size="13.5" font-weight="bold" fill="#111" stroke="#fafaf7" stroke-width="5" paint-order="stroke">K4 — Beipass / 198 V</text>
+<text x="240.0" y="386.0" font-size="13.5" font-weight="bold" fill="#111" stroke="#fafaf7" stroke-width="5" paint-order="stroke">K1 — Master (Ein/Aus)</text>
+<text x="240.0" y="498.0" font-size="13.5" font-weight="bold" fill="#111" stroke="#fafaf7" stroke-width="5" paint-order="stroke">K5 — Beipass / 230 V</text>
+<text x="240.0" y="610.0" font-size="13.5" font-weight="bold" fill="#111" stroke="#fafaf7" stroke-width="5" paint-order="stroke">K2 — 66 V / 105 V</text>
 <text x="60" y="830" font-size="19" font-weight="bold" fill="#111">Verbindungen</text>
-<text x="60" y="860" font-size="14" font-weight="bold" fill="#1e5aa8">K1</text>
-<text x="100" y="860" font-size="14" fill="#222">COM ← L (von F1) · NO = L_sw (Brücke zu K5 NO) · NC frei</text>
-<text x="60" y="886" font-size="14" font-weight="bold" fill="#1e5aa8">K5</text>
-<text x="100" y="886" font-size="14" fill="#222">COM ← K4 NC · NC → K2 COM · NO = L_sw (Brücke zu K1 NO)</text>
-<text x="60" y="912" font-size="14" font-weight="bold" fill="#1e5aa8">K2</text>
-<text x="100" y="912" font-size="14" fill="#222">COM ← K5 NC · NC → Anzapfung 4 (66 V) · NO → Anzapfung 3 (105 V)</text>
-<text x="60" y="938" font-size="14" font-weight="bold" fill="#1e5aa8">K4</text>
-<text x="100" y="938" font-size="14" fill="#222">COM ← K3 NC · NC → K5 COM · NO → Anzapfung 1 (198 V)</text>
-<text x="60" y="964" font-size="14" font-weight="bold" fill="#1e5aa8">K3</text>
-<text x="100" y="964" font-size="14" fill="#222">COM ← Lüfter U1 · NC → K4 COM · NO → Anzapfung 2 (163 V)</text>
+<text x="60" y="860" font-size="14" font-weight="bold" fill="#1e5aa8">K3</text>
+<text x="100" y="860" font-size="14" fill="#222">COM ← Lüfter U1 · NC → K4 COM · NO → Anzapfung 2 (163 V)</text>
+<text x="60" y="886" font-size="14" font-weight="bold" fill="#1e5aa8">K4</text>
+<text x="100" y="886" font-size="14" fill="#222">COM ← K3 NC · NC → K5 COM · NO → Anzapfung 1 (198 V)</text>
+<text x="60" y="912" font-size="14" font-weight="bold" fill="#1e5aa8">K1</text>
+<text x="100" y="912" font-size="14" fill="#222">COM ← L (von F1) · NO = L_sw (Brücke zu K5 NO) · NC frei</text>
+<text x="60" y="938" font-size="14" font-weight="bold" fill="#1e5aa8">K5</text>
+<text x="100" y="938" font-size="14" fill="#222">COM ← K4 NC · NC → K2 COM · NO = L_sw (Brücke zu K1 NO)</text>
+<text x="60" y="964" font-size="14" font-weight="bold" fill="#1e5aa8">K2</text>
+<text x="100" y="964" font-size="14" fill="#222">COM ← K5 NC · NC → Anzapfung 4 (66 V) · NO → Anzapfung 3 (105 V)</text>
 <text x="60" y="996" font-size="14" fill="#222">Spulen: Pin 2 (Spule 2) alle an +5 V (senkrechte Leitung über die Pins, Lötstelle 13)</text>
 <text x="60" y="1018" font-size="14" fill="#222">Pin 1 (Spule 1) an ULN: K1=OUT1 (6), K2=OUT2 (7), K3=OUT3 (8), K4=OUT4 (9), K5=OUT5 (10) · Spule ohne Polarität</text>
 <text x="60" y="1042" font-size="13.5" fill="#444">HF41F-1C, 28 × 5 mm · Pins von links (mm): 0,9 · 4,68 · 16,02 · 21,06 · 26,10 → 1/2 Spule (3,78 mm), 3 NC, 4 COM, 5 NO (5,04 mm)</text>
-<text x="60" y="1064" font-size="13.5" fill="#444">Kontrolle stromlos: Durchgang 3–4 (NC–COM), kein Durchgang 4–5 (NO) · Draht K4 NC → K5 COM läuft über dem K2-Relais · Drähte direkt an die Pins</text>
+<text x="60" y="1064" font-size="13.5" fill="#444">Kontrolle stromlos: Durchgang 3–4 (NC–COM), kein Durchgang 4–5 (NO) · keine Kreuzung (nur K4 NC→K5 COM über K1) · Drähte direkt an die Pins</text>
 </svg>
