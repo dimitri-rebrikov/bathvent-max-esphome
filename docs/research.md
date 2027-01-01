@@ -84,19 +84,32 @@ Datenblatt HF41F (Hongfa):
 
 - Rückseite: „晒邦 SKU:011012", `shai3c.com`, Klemmen `L IN N` (Eingang),
   `OUT+ VCC GND` (Ausgang); Aufdruck `DC310V` an den ±-Lötpunkten des
-  Primär-Elkos = 310-V-Zwischenkreis, **keine** Ausgangsspannungsangabe
-- Bestückung: EE-Kerntrafo (Isolierung), HongX-Folienkondensator 400 V,
-  Ausgangs-Elko 390 µF / 6,3 V
-- Shai3c (晒邦) verkauft in derselben Bauform ein isoliertes AC-DC-Modul
-  **220 V → 5 V, 700 mA, 3,5 W** (1688-Listings); eine Datenblattseite zur
-  SKU 011012 war nicht zu finden. Der 6,3-V-Ausgangselko passt zu 5 V.
-- **Vor dem Einsatz messen** (Ausgangsspannung, Polarität) und unter Last
-  prüfen. Falls es kein 5-V-Modul ist: anderes isoliertes 5-V-Netzteil
-  (≥ 1 A empfohlen).
-- Leistungsbedarf: ESP32 D1 Mini (Spitzen ca. 350–500 mA bei WLAN-Sendung) +
-  höchstens 2 Spulen gleichzeitig (K1 + eine Stufe = 2 × 34 mA = 68 mA) ≈
-  570 mA. 700 mA reichen damit knapp; alle 6 Spulen gleichzeitig (204 mA)
-  darf die Firmware nie einschalten.
+  Primär-Elkos = 310-V-Zwischenkreis
+- Bestückung (Fotos): EE-Kerntrafo, HongX-Folienkondensator 400 V,
+  Ausgangs-Elko 390 µF / 6,3 V → **Trafotrennung vorhanden**
+- Amazon-Beschreibung (Kaufbeleg, Stand 01.01.2027):
+  - AC-DC-Abwärtsmodul, Eingang **AC 50–277 V** / DC 70–390 V
+  - Ausgang **4,85–5,15 V**, **0–700 mA** (ab 700 mA Konstantstrombetrieb),
+    3,5 W bei 80 % Wirkungsgrad, 4 W max
+  - Leerlaufleistung 0,05 W, Ausgangsanzeige grün (LED)
+  - Schutz: Über­spannung, Überstrom, Übertemperatur, Überleistung, Kurzschluss
+  - Betriebstemperatur −25 … 85 °C, 5–95 % r. F.
+  - Größe 23,5 × 18 × 15 mm
+- Einordnung: Der Listing-Titel „Abwärtsmodul" (Buck) würde ohne Trennung
+  bedeuten; die Platine hat aber einen EE-Kerntrafo → isolierter Flyback
+  wie die anderen Shai3c-Module dieser Bauform (1688: 220 V → 5 V, 700 mA,
+  3,5 W). Trotzdem vor dem Einsatz prüfen:
+  **AC zwischen Ausgangs-GND und N messen** (isoliert ≈ 0 V, nicht-isoliert
+  wäre Netzpotential) und Ausgangsspannung messen (4,85–5,15 V).
+- Leistungsbedarf: ESP32 D1 Mini (WLAN-Spitzen ca. 350–500 mA) + 5 Spulen
+  (5 × 34 mA = 170 mA) + 5 LEDs (~12 mA) + AHT20 (~1 mA) ≈ 530–680 mA;
+  mit 700 mA knapp, im Spitzenfall greift die Konstantstrombegrenzung
+  (Spannung bricht ein). Unter Last prüfen (5 V während WLAN-Sendung + alle
+  Relais an messen); bei Einbrüchen Elko (z. B. 1000 µF) an +5 V oder
+  stärkeres Netzteil (≥ 1 A).
+- Spulenspannung: 5 V − ULN-Durchlass (0,7–0,9 V) ≈ 4,1–4,3 V bei 5,0 V;
+  bei 4,85 V bleiben ≈ 4,0 V — über Anzug 3,75 V, aber knapp. Bei jedem
+  Relais messen, ob es sicher anzieht.
 
 ## AHT20
 
@@ -111,3 +124,4 @@ Datenblatt HF41F (Hongfa):
 - Hongfa HF41F Datenblatt; HF41F/5-ZST (147 Ω, 34 mA, 3,75 V, 1C, 6 A 250 VAC)
 - ST ULN2803A Datenblatt
 - Shai3c (晒邦) 1688-Listings 5 V/700 mA/3,5 W isoliert
+- Amazon-Produktbeschreibung des gekauften Moduls (Angaben vom Betreiber, 01.01.2027)
