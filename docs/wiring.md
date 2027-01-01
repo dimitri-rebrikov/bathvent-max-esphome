@@ -19,20 +19,21 @@ PE ─── Lüfter PE (grün/gelb); Netzteil-Ausgang GND bleibt getrennt von P
 
 ## Prioritätskette mit 5 Relais — Windungskurzschluss ausgeschlossen
 
-Fünf Relais genügen: K1 schaltet ein/aus, K2 wählt 66/105 V, K3–K5 sind
-Beipass/Schaltstufe (NC = Beipass zur Kette, NO = eigene Spannung auf den
-Lüfter). Der Lüfter hängt am COM von K3:
+Fünf Relais genügen: K1 schaltet ein/aus, K5–K3 sind Beipass/Schaltstufe
+(230/198/163 V), K2 wählt 66/105 V (NC = Beipass zur Kette, NO = eigene
+Spannung auf den Lüfter). Der Lüfter hängt am COM von K5, die Kette läuft
+nach unten durch den Block:
 
 ```
-Lüfter U1 ── K3 COM
-   K3 NO ── Anzapfung 2 (163 V)     K3 NC ── K4 COM
-   K4 NO ── Anzapfung 1 (198 V)     K4 NC ── K5 COM
-   K5 NO ── L_sw (230 V direkt)     K5 NC ── K2 COM
+Lüfter U1 ── K5 COM
+   K5 NO ── L_sw (230 V direkt)     K5 NC ── K4 COM
+   K4 NO ── Anzapfung 1 (198 V)     K4 NC ── K3 COM
+   K3 NO ── Anzapfung 2 (163 V)     K3 NC ── K2 COM
    K2 NO ── Anzapfung 3 (105 V)     K2 NC ── Anzapfung 4 (66 V)
 ```
 
 Der Lüfter folgt immer **genau einem** Weg: das erste angezogene Relais in
-Kettenreihenfolge **K3 → K4 → K5 → K2** gewinnt (mehrere Spulen gleichzeitig
+Kettenreihenfolge **K5 → K4 → K3 → K2** gewinnt (mehrere Spulen gleichzeitig
 sind unkritisch). Sind alle Kettenrelais aus, läuft die Kette bis K2 NC durch
 = 66 V. Zwei Anzapfungen können sich nie gleichzeitig verbinden; das macht die
 Verdrahtung, nicht die Software. Der Umschalter trennt von selbst
@@ -41,10 +42,10 @@ Verdrahtung, nicht die Software. Der Umschalter trennt von selbst
 | Relais | GPIO (ULN INx) | COM | NC | NO | Rolle |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | K1 Master | GPIO25 / IN1 | nach F1 (L) | frei | `L_sw` | Ein/Aus (Primärseite) |
-| K2 | GPIO26 / IN2 | K5 NC | Anzapfung 4 (66 V) | Anzapfung 3 (105 V) | 66 V / 105 V |
-| K3 | GPIO27 / IN3 | Lüfter U1 | K4 COM (Beipass) | Anzapfung 2 (163 V) | Beipass / 163 V |
-| K4 | GPIO32 / IN4 | K3 NC | K5 COM (Beipass) | Anzapfung 1 (198 V) | Beipass / 198 V |
-| K5 | GPIO33 / IN5 | K4 NC | K2 COM (Beipass) | `L_sw` (230 V) | Beipass / 230 V |
+| K5 | GPIO33 / IN5 | Lüfter U1 | K4 COM (Beipass) | `L_sw` (230 V) | Beipass / 230 V |
+| K4 | GPIO32 / IN4 | K5 NC | K3 COM (Beipass) | Anzapfung 1 (198 V) | Beipass / 198 V |
+| K3 | GPIO27 / IN3 | K4 NC | K2 COM (Beipass) | Anzapfung 2 (163 V) | Beipass / 163 V |
+| K2 | GPIO26 / IN2 | K3 NC | Anzapfung 4 (66 V) | Anzapfung 3 (105 V) | 66 V / 105 V |
 | (K6) | GPIO13 / IN6 | — | — | — | frei, Reserve |
 
 **Ein Relais pro Spannung:**
@@ -76,20 +77,20 @@ Bottom View / KiCad-Footprint): **1, 2 = Spule** (Abstand 3,78 mm), **3 = NC,
 (NC–COM), kein Durchgang 4–5 (NO).
 
 Reihenfolge im Block von oben: **K1, K5, K4, K3, K2** — Master oben, dann
-absteigende Spannung (230 → 198 → 163 → 66/105 V). Die Ketten-Verbindungen
-hängen nicht an dieser Reihenfolge: K3 NC → K4 COM und K4 NC → K5 COM sind
-benachbart, K5 NC → K2 COM läuft als eine Leitung links an der NC-Spalte
-herunter (keine Kreuzung). K1 (Master) und K5 (230 V) liegen nebeneinander:
-beide NO (Pin 5) gehen auf `L_sw`, also sind ihre Pin-5-Punkte mit einer
-kurzen **Brücke direkt am Modul** verbunden.
+absteigende Spannung (230 → 198 → 163 → 66/105 V). Die Kette läuft dabei
+gerade nach unten durch die Blockreihen: K5 NC → K4 COM, K4 NC → K3 COM,
+K3 NC → K2 COM, K2 NC = 66 V — alle Ketten-Drähte sind kurze Diagonalen
+zwischen benachbarten Relais, keine Kreuzung. K1 (Master) und K5 (230 V)
+liegen nebeneinander: beide NO (Pin 5) gehen auf `L_sw`, also sind ihre
+Pin-5-Punkte mit einer kurzen **Brücke direkt am Modul** verbunden.
 
 | Relais | COM | NC | NO |
 | :--- | :--- | :--- | :--- |
 | K1 Master | ← L (von F1) | frei | = `L_sw` (Brücke zu K5 NO) |
-| K5 (230 V) | ← K4 NC | → K2 COM | = `L_sw` (Brücke zu K1 NO) |
-| K4 (198 V) | ← K3 NC | → K5 COM | → Anzapfung 1 (198 V) |
-| K3 (163 V) | ← Lüfter U1 | → K4 COM | → Anzapfung 2 (163 V) |
-| K2 (66/105 V) | ← K5 NC | → Anzapfung 4 (66 V) | → Anzapfung 3 (105 V) |
+| K5 (230 V) | ← Lüfter U1 | → K4 COM | = `L_sw` (Brücke zu K1 NO) |
+| K4 (198 V) | ← K5 NC | → K3 COM | → Anzapfung 1 (198 V) |
+| K3 (163 V) | ← K4 NC | → K2 COM | → Anzapfung 2 (163 V) |
+| K2 (66/105 V) | ← K3 NC | → Anzapfung 4 (66 V) | → Anzapfung 3 (105 V) |
 
 - **Spulen**: Pin 2 (Spule 2) alle an +5 V (Lötstelle 13 der Lochrasterplatine),
   als senkrechte Leitung über die Pin-2-Punkte durchverbunden; Pin 1 (Spule 1)

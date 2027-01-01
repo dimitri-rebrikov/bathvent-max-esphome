@@ -32,15 +32,16 @@ SGP40/VOC.
   Wickelkopf des Trafos (230 V) und K5 NO (230 V direkt). N direkt an
   Lüfter U2 (schwarz), PE direkt.
 - **Prioritätskette mit 5 Relais** (`docs/wiring.md`): K1 Master (aus/an),
-  K2 wählt 66/105 V, K3–K5 sind Beipass/Schaltstufe (K3 = 163 V, K4 = 198 V,
-  K5 = 230 V direkt). Lüfter U1 hängt am COM von K3; jedes Kettenrelais
-  unterbricht die Kette (NC) oder legt seine Spannung auf den Lüfter (NO).
-  Das erste angezogene Relais in Kettenreihenfolge K3 → K4 → K5 → K2
-  gewinnt — der Lüfter folgt immer genau einem Weg,
-  **Windungskurzschluss ist durch die Verdrahtung ausgeschlossen**, auch bei
-  klebendem Relais oder Softwarefehler. Der Umschalter trennt von selbst
-  (break-before-make), also keine Schaltpausen in der Software. K6 und GPIO13
-  bleiben frei (Reserve).
+  K5–K3 sind Beipass/Schaltstufe (K5 = 230 V direkt, K4 = 198 V, K3 = 163 V),
+  K2 wählt 66/105 V. Lüfter U1 hängt am COM von K5, die Kette läuft durch die
+  Blockreihen nach unten: K5 NC → K4 COM, K4 NC → K3 COM, K3 NC → K2 COM,
+  K2 NC = 66 V. Jedes Kettenrelais unterbricht die Kette (NC) oder legt seine
+  Spannung auf den Lüfter (NO). Das erste angezogene Relais in
+  Kettenreihenfolge K5 → K4 → K3 → K2 gewinnt — der Lüfter folgt immer genau
+  einem Weg, **Windungskurzschluss ist durch die Verdrahtung ausgeschlossen**,
+  auch bei klebendem Relais oder Softwarefehler. Der Umschalter trennt von
+  selbst (break-before-make), also keine Schaltpausen in der Software. K6 und
+  GPIO13 bleiben frei (Reserve).
 - **Software aktuell**: nur Ein-/Ausgänge — jedes Relais ist ein eigener
   MQTT-Schalter (K1…K5, Boot-Zustand aus), AHT20 liefert Temperatur und
   Feuchte, das Licht-Optokoppler-Modul den Lichtkontakt (L/N an der

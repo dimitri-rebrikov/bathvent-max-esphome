@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Generate docs/relay-block-plan.svg — HF41F relay block, contact side view.
 Order top->bottom: K1 (Master), K5 230 V, K4 198 V, K3 163 V, K2 66/105 V.
+Chain runs straight down the block: U1 -> K5 COM, K5 NC -> K4 COM,
+K4 NC -> K3 COM, K3 NC -> K2 COM, K2 NC = 66 V tap.
 K1 NO and K5 NO (both L_sw) are adjacent and bridged on the module.
 +5 V vertical bus on pin 2 (Spule 2), ULN outputs on pin 1 (Spule 1)."""
 
@@ -59,7 +61,7 @@ def build():
          'Relaisblock 5 × HF41F — Kontaktseite von unten gesehen</text>',
          '<text x="590" y="66" text-anchor="middle" font-size="14" fill="#444">'
          'oben → unten: K1 Master · K5 230 V · K4 198 V · K3 163 V · K2 66/105 V · '
-         'Relais 28 × 5 mm · Pins: 1/2 Spule · 3 NC · 4 COM · 5 NO</text>']
+         'Kette: U1 → K5 → K4 → K3 → K2 → 66 V · Pins: 1/2 Spule · 3 NC · 4 COM · 5 NO</text>']
 
     labels = []
     for i, (k, label) in enumerate(ROWS):
@@ -103,21 +105,24 @@ def build():
         o.append(f'<circle cx="{P[4]}" cy="{yy}" r="4.2" fill="{C_CONTACT}"/>')
     o.append(f'<text x="{P[4] + 12}" y="{(y[0] + y[1]) / 2 + 4}" font-size="11" fill="{C_CONTACT}">Brücke L_sw</text>')
 
-    # K5 (row 1): NO -> L_sw ; NC -> K2 COM (senkrecht links der NC-Spalte nach unten)
+    # chain: NC of row r -> COM of row r+1 (short diagonals)
+    for r in range(1, 4):
+        o.append(wire(f'M {P[2]} {y[r]} C {P[2] + 28} {y[r] + 16} {P[3]} {y[r + 1] - 56} {P[3]} {y[r + 1]}',
+                      C_CONTACT))
+
+    # K5 (row 1): COM <- U1 (durch die Lücke unter K5, rechts) ; NO -> L_sw
+    ygap = 383
+    o.append(wire(f'M {P[3]} {y[1]} C {P[3] + 22} {y[1] + 10} {P[3] + 22} {y[1] + 40} {P[3] + 22} {ygap} '
+                  f'L 770 {ygap}', C_CONTACT))
+    o.append(box(770, ygap - 15, 210, 30, 'Lüfter U1 (blau)', C_CONTACT, 12.5))
     o.append(wire(f'M {P[4]} {y[1]} L 770 {y[1]}', C_CONTACT))
     o.append(box(770, y[1] - 15, 170, 30, 'L_sw (230 V)', C_CONTACT, 12.5))
-    o.append(wire(f'M {P[2]} {y[1]} C {P[2] - 10} {y[1] + 14} 506 {y[1] + 30} 506 {y[1] + 56} '
-                  f'L 506 {y[4] - 34} C 506 {y[4] - 12} 545 {y[4] - 2} {P[3] - 8} {y[4]}', C_CONTACT))
 
-    # K4 (row 2): NC -> K5 COM ; NO -> Anzapfung 1
-    o.append(wire(f'M {P[2]} {y[2]} C {P[2] + 28} {y[2] - 16} {P[3]} {y[1] + 56} {P[3]} {y[1]}', C_CONTACT))
+    # K4 (row 2): NO -> Anzapfung 1
     o.append(wire(f'M {P[4]} {y[2]} L 770 {y[2]}', C_CONTACT))
     o.append(box(770, y[2] - 15, 210, 30, 'Anzapfung 1 · 198 V', C_CONTACT, 12.5))
 
-    # K3 (row 3): COM <- U1 ; NC -> K4 COM ; NO -> Anzapfung 2
-    o.append(wire(f'M {P[3] + 8} {y[3] - 4} L {P[3] + 8} {y[3] - 42} L 770 {y[3] - 42}', C_CONTACT))
-    o.append(box(770, y[3] - 57, 210, 30, 'Lüfter U1 (blau)', C_CONTACT, 12.5))
-    o.append(wire(f'M {P[2]} {y[3]} C {P[2] + 28} {y[3] - 16} {P[3]} {y[2] + 56} {P[3]} {y[2]}', C_CONTACT))
+    # K3 (row 3): NO -> Anzapfung 2
     o.append(wire(f'M {P[4]} {y[3]} L 770 {y[3]}', C_CONTACT))
     o.append(box(770, y[3] - 15, 210, 30, 'Anzapfung 2 · 163 V', C_CONTACT, 12.5))
 
@@ -134,10 +139,10 @@ def build():
     o.append(f'<text x="60" y="{ly}" font-size="19" font-weight="bold" fill="#111">Verbindungen</text>')
     lines = [
         ('K1', 'COM ← L (von F1) · NO = L_sw (Brücke zu K5 NO) · NC frei'),
-        ('K5', 'COM ← K4 NC · NC → K2 COM · NO = L_sw (Brücke zu K1 NO)'),
-        ('K4', 'COM ← K3 NC · NC → K5 COM · NO → Anzapfung 1 (198 V)'),
-        ('K3', 'COM ← Lüfter U1 · NC → K4 COM · NO → Anzapfung 2 (163 V)'),
-        ('K2', 'COM ← K5 NC · NC → Anzapfung 4 (66 V) · NO → Anzapfung 3 (105 V)'),
+        ('K5', 'COM ← Lüfter U1 · NC → K4 COM · NO = L_sw (Brücke zu K1 NO)'),
+        ('K4', 'COM ← K5 NC · NC → K3 COM · NO → Anzapfung 1 (198 V)'),
+        ('K3', 'COM ← K4 NC · NC → K2 COM · NO → Anzapfung 2 (163 V)'),
+        ('K2', 'COM ← K3 NC · NC → Anzapfung 4 (66 V) · NO → Anzapfung 3 (105 V)'),
     ]
     for i, (k, txt) in enumerate(lines):
         yy = ly + 30 + i * 26
@@ -149,11 +154,11 @@ def build():
     o.append(f'<text x="60" y="{yy + 22}" font-size="14" fill="#222">'
              'Pin 1 (Spule 1) an ULN: K1=OUT1 (6), K2=OUT2 (7), K3=OUT3 (8), K4=OUT4 (9), K5=OUT5 (10) · Spule ohne Polarität</text>')
     o.append(f'<text x="60" y="{yy + 46}" font-size="13.5" fill="#444">'
-             'HF41F-1C, 28 × 5 mm · Pins von links (mm): 0,9 · 4,68 · 16,02 · 21,06 · 26,10 → '
-             '1/2 Spule (3,78 mm), 3 NC, 4 COM, 5 NO (5,04 mm)</text>')
-    o.append(f'<text x="60" y="{yy + 68}" font-size="13.5" fill="#444">'
              'Kontrolle stromlos: Durchgang 3–4 (NC–COM), kein Durchgang 4–5 (NO) · '
-             'keine Kreuzung · Drähte direkt an die Pins</text>')
+             'Kette abwärts: alle drei Ketten-Drähte benachbart, keine Kreuzung</text>')
+    o.append(f'<text x="60" y="{yy + 68}" font-size="13.5" fill="#444">'
+             'HF41F-1C, 28 × 5 mm · Pins von links (mm): 0,9 · 4,68 · 16,02 · 21,06 · 26,10 · '
+             'Drähte direkt an die Pins</text>')
 
     o.append('</svg>')
     return '\n'.join(o)

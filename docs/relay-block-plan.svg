@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1105" viewBox="0 0 1180 1105" font-family="DejaVu Sans, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#fafaf7"/>
 <text x="590" y="40" text-anchor="middle" font-size="23" font-weight="bold" fill="#111">Relaisblock 5 × HF41F — Kontaktseite von unten gesehen</text>
-<text x="590" y="66" text-anchor="middle" font-size="14" fill="#444">oben → unten: K1 Master · K5 230 V · K4 198 V · K3 163 V · K2 66/105 V · Relais 28 × 5 mm · Pins: 1/2 Spule · 3 NC · 4 COM · 5 NO</text>
+<text x="590" y="66" text-anchor="middle" font-size="14" fill="#444">oben → unten: K1 Master · K5 230 V · K4 198 V · K3 163 V · K2 66/105 V · Kette: U1 → K5 → K4 → K3 → K2 → 66 V · Pins: 1/2 Spule · 3 NC · 4 COM · 5 NO</text>
 <rect x="240.0" y="170.0" width="504.0" height="90.0" rx="4" fill="#e8ecef" stroke="#37474f" stroke-width="1.6"/>
 <circle cx="256.2" cy="215.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
 <circle cx="324.24" cy="215.0" r="8.5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>
@@ -63,15 +63,15 @@
 <circle cx="709.8" cy="215.0" r="4.2" fill="#1e5aa8"/>
 <circle cx="709.8" cy="327.0" r="4.2" fill="#1e5aa8"/>
 <text x="721.8" y="275.0" font-size="11" fill="#1e5aa8">Brücke L_sw</text>
+<path d="M 528.36 327.0 C 556.36 343.0 619.0799999999999 383.0 619.0799999999999 439.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 528.36 439.0 C 556.36 455.0 619.0799999999999 495.0 619.0799999999999 551.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 528.36 551.0 C 556.36 567.0 619.0799999999999 607.0 619.0799999999999 663.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 619.0799999999999 327.0 C 641.0799999999999 337.0 641.0799999999999 367.0 641.0799999999999 383 L 770 383" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="770" y="368" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="387.5" font-size="12.5" fill="#111">Lüfter U1 (blau)</text>
 <path d="M 709.8 327.0 L 770 327.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="770" y="312.0" width="170" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="331.5" font-size="12.5" fill="#111">L_sw (230 V)</text>
-<path d="M 528.36 327.0 C 518.36 341.0 506 357.0 506 383.0 L 506 629.0 C 506 651.0 545 661.0 611.0799999999999 663.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 528.36 439.0 C 556.36 423.0 619.0799999999999 383.0 619.0799999999999 327.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 709.8 439.0 L 770 439.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="770" y="424.0" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="443.5" font-size="12.5" fill="#111">Anzapfung 1 · 198 V</text>
-<path d="M 627.0799999999999 547.0 L 627.0799999999999 509.0 L 770 509.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="770" y="494.0" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="513.5" font-size="12.5" fill="#111">Lüfter U1 (blau)</text>
-<path d="M 528.36 551.0 C 556.36 535.0 619.0799999999999 495.0 619.0799999999999 439.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 709.8 551.0 L 770 551.0" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="770" y="536.0" width="210" height="30" rx="5" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/><text x="780" y="555.5" font-size="12.5" fill="#111">Anzapfung 2 · 163 V</text>
 <path d="M 528.36 663.0 L 528.36 742 L 540 742" fill="none" stroke="#1e5aa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -127,15 +127,15 @@
 <text x="60" y="860" font-size="14" font-weight="bold" fill="#1e5aa8">K1</text>
 <text x="100" y="860" font-size="14" fill="#222">COM ← L (von F1) · NO = L_sw (Brücke zu K5 NO) · NC frei</text>
 <text x="60" y="886" font-size="14" font-weight="bold" fill="#1e5aa8">K5</text>
-<text x="100" y="886" font-size="14" fill="#222">COM ← K4 NC · NC → K2 COM · NO = L_sw (Brücke zu K1 NO)</text>
+<text x="100" y="886" font-size="14" fill="#222">COM ← Lüfter U1 · NC → K4 COM · NO = L_sw (Brücke zu K1 NO)</text>
 <text x="60" y="912" font-size="14" font-weight="bold" fill="#1e5aa8">K4</text>
-<text x="100" y="912" font-size="14" fill="#222">COM ← K3 NC · NC → K5 COM · NO → Anzapfung 1 (198 V)</text>
+<text x="100" y="912" font-size="14" fill="#222">COM ← K5 NC · NC → K3 COM · NO → Anzapfung 1 (198 V)</text>
 <text x="60" y="938" font-size="14" font-weight="bold" fill="#1e5aa8">K3</text>
-<text x="100" y="938" font-size="14" fill="#222">COM ← Lüfter U1 · NC → K4 COM · NO → Anzapfung 2 (163 V)</text>
+<text x="100" y="938" font-size="14" fill="#222">COM ← K4 NC · NC → K2 COM · NO → Anzapfung 2 (163 V)</text>
 <text x="60" y="964" font-size="14" font-weight="bold" fill="#1e5aa8">K2</text>
-<text x="100" y="964" font-size="14" fill="#222">COM ← K5 NC · NC → Anzapfung 4 (66 V) · NO → Anzapfung 3 (105 V)</text>
+<text x="100" y="964" font-size="14" fill="#222">COM ← K3 NC · NC → Anzapfung 4 (66 V) · NO → Anzapfung 3 (105 V)</text>
 <text x="60" y="996" font-size="14" fill="#222">Spulen: Pin 2 (Spule 2) alle an +5 V (senkrechte Leitung über die Pins, Lötstelle 13)</text>
 <text x="60" y="1018" font-size="14" fill="#222">Pin 1 (Spule 1) an ULN: K1=OUT1 (6), K2=OUT2 (7), K3=OUT3 (8), K4=OUT4 (9), K5=OUT5 (10) · Spule ohne Polarität</text>
-<text x="60" y="1042" font-size="13.5" fill="#444">HF41F-1C, 28 × 5 mm · Pins von links (mm): 0,9 · 4,68 · 16,02 · 21,06 · 26,10 → 1/2 Spule (3,78 mm), 3 NC, 4 COM, 5 NO (5,04 mm)</text>
-<text x="60" y="1064" font-size="13.5" fill="#444">Kontrolle stromlos: Durchgang 3–4 (NC–COM), kein Durchgang 4–5 (NO) · keine Kreuzung · Drähte direkt an die Pins</text>
+<text x="60" y="1042" font-size="13.5" fill="#444">Kontrolle stromlos: Durchgang 3–4 (NC–COM), kein Durchgang 4–5 (NO) · Kette abwärts: alle drei Ketten-Drähte benachbart, keine Kreuzung</text>
+<text x="60" y="1064" font-size="13.5" fill="#444">HF41F-1C, 28 × 5 mm · Pins von links (mm): 0,9 · 4,68 · 16,02 · 21,06 · 26,10 · Drähte direkt an die Pins</text>
 </svg>
