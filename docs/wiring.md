@@ -66,6 +66,13 @@ Verdrahtung, nicht die Software. Der Umschalter trennt von selbst
   Lüfter läuft an und läuft durch.
 - 230 V ist die direkte Netzphase (`L_sw`), keine Anzapfung.
 
+## Kompletter Schaltplan
+
+![Kompletter Schaltplan](schematic.png)
+
+Gleiche Namen = verbunden (N, PE, U1, Z, +5 V, GND, 3V3, GPIO14, OUT1…OUT5).
+Override-Bauteile: HF41F, Trafo, F1 als Symbol; alle Module mit Foto.
+
 ## Relaisblock (5 × HF41F, mit Isolierband gebunden)
 
 ![Relaisblock, Kontaktseite von unten](relay-block-plan.png)

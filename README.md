@@ -61,6 +61,12 @@ und beide Ansichten in `docs/stripboard-plan.png` / `docs/stripboard-plan.svg`.
 
 ![Relaisblock, Kontaktseite](docs/relay-block-plan.png)
 
+**Kompletter Schaltplan** (Netz, F1, K1, Trafo, Kette, Lüfter, Kondensator,
+Snubber, Netzteil, ESP32, ULN, AHT20, Optokoppler): `docs/schematic.png` /
+`docs/schematic.svg`.
+
+![Kompletter Schaltplan](docs/schematic.png)
+
 ## Pinbelegung (ESP32 D1 Mini)
 
 | Funktion | GPIO | Aufdruck Rückseite | Pfad |
