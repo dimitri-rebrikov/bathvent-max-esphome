@@ -195,8 +195,12 @@ Spalten (0–18) × 18 Reihen (0–17), 2,54 mm Raster. Kupferseite: senkrechte
 durchgehende Schienen in Reihe 0 (GND), Reihe 16 (+5 V) und Reihe 17 (frei);
 die Ecken sind Montagelöcher.
 
-- **IC ULN2803A quer** (Kerbe links): Pin 1…9 (IN1…IN8, GND) in **Reihe 2**,
-  Spalten 6…14; Pin 18…10 (OUT1…OUT8, COM) in **Reihe 5**, Spalten 6…14.
+- **IC ULN2803A quer, Kerbe links**: Pin 1…9 (IN1…IN8, GND) in **Reihe 5**,
+  Spalten 6…14; Pin 18…10 (OUT1…OUT8, COM) in **Reihe 2**, Spalten 6…14.
+  Kontrolle: Kerbe links heißt **Pin 1 unten links** (6,5) und Pin 9 unten
+  rechts (14,5); Pin 10 (COM) oben rechts (14,2), Pin 18 (OUT1) oben links
+  (6,2). Steckt der IC um 180° verdreht, liegt COM an der GND-Schiene und GND
+  an +5 V → Kurzschluss.
   **Keine Leiterbahnschnitte nötig**: die Pins liegen waagerecht in getrennten
   3-Loch-Streifen (je Pin ein Streifen, freie Löcher für Drähte).
 - **LEDs D1…D5** in den Spalten 1…5: Kathode (Balken) Loch Reihe 6,
@@ -215,11 +219,11 @@ die Ecken sind Montagelöcher.
 
 | Nr. | Lötstelle (Spalte, Reihe) | Anschluss |
 | :--- | :--- | :--- |
-| 1 | (6, 1) | GPIO25 → IN1 (Pin 1) |
-| 2 | (7, 1) | GPIO26 → IN2 (Pin 2) |
-| 3 | (8, 1) | GPIO27 → IN3 (Pin 3) |
-| 4 | (9, 1) | GPIO32 → IN4 (Pin 4) |
-| 5 | (10, 1) | GPIO33 → IN5 (Pin 5) |
+| 1 | (6, 6) | GPIO25 → IN1 (Pin 1) |
+| 2 | (7, 6) | GPIO26 → IN2 (Pin 2) |
+| 3 | (8, 6) | GPIO27 → IN3 (Pin 3) |
+| 4 | (9, 6) | GPIO32 → IN4 (Pin 4) |
+| 5 | (10, 6) | GPIO33 → IN5 (Pin 5) |
 | 6 | (1, 4) | Spule K1 − (OUT1, Pin 18) |
 | 7 | (2, 4) | Spule K2 − (OUT2, Pin 17) |
 | 8 | (3, 4) | Spule K3 − (OUT3, Pin 16) |
@@ -230,9 +234,12 @@ die Ecken sind Montagelöcher.
 | 13 | (12, 16) | +5 V für die Spulen K1…K5 (+) |
 
 **Drähte auf der Platine** (Bestückungsseite):
-- `(14,1)–(14,0)` GND: Pin 9 → GND-Schiene
-- `(14,6)–(14,16)` COM: Pin 10 → +5-V-Schiene (Kabel neben Spalte 14)
-- `(c,6)–(d,5)` OUT1…OUT5 → LED-Kathode für c = 6…10, d = 1…5
+- GND (Pin 9, Gruppe Reihe 4–6): `(14,6)–(15,6)`, dann Brücken in Spalte 15
+  `(15,4)–(15,3)` und `(15,1)–(15,0)` → GND-Schiene (Reihe 0)
+- COM (Pin 10, Gruppe Reihe 1–3): `(14,1)–(16,1)` (Bogen unter der Lochreihe 1),
+  dann Brücken in Spalte 16 alle 3 Reihen: `(16,3)–(16,4)`, `(16,6)–(16,7)`,
+  `(16,9)–(16,10)`, `(16,12)–(16,13)`, `(16,15)–(16,16)` → +5-V-Schiene (Reihe 16)
+- `(c,1)–(d,5)` OUT1…OUT5 → LED-Kathode für c = 6…10, d = 1…5
 - `(15,d)–(16,d)` R1…R5 → +5 V für d = 1…5
 
 Rückseite: von unten gesehen, Spalten gegengleich (Spalte c vorne = Spalte

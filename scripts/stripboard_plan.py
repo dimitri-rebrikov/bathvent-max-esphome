@@ -117,10 +117,10 @@ def build():
         c = IC_COL0 + i
         p.add(f'<line x1="{p.X(c)}" y1="{p.Y(2)}" x2="{p.X(c)}" y2="{by1}" stroke="#ccc" stroke-width="5"/>')
         p.add(f'<line x1="{p.X(c)}" y1="{p.Y(5)}" x2="{p.X(c)}" y2="{by2}" stroke="#ccc" stroke-width="5"/>')
-        p.add(f'<text x="{p.X(c)}" y="{by1 + 12}" text-anchor="middle" font-size="10" fill="#bbb">{i + 1}</text>')
-        p.add(f'<text x="{p.X(c)}" y="{by1 + 25}" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">{in_names[i]}</text>')
-        p.add(f'<text x="{p.X(c)}" y="{by2 - 14}" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">{out_names[i]}</text>')
-        p.add(f'<text x="{p.X(c)}" y="{by2 - 4}" text-anchor="middle" font-size="10" fill="#bbb">{18 - i}</text>')
+        p.add(f'<text x="{p.X(c)}" y="{by1 + 12}" text-anchor="middle" font-size="10" fill="#bbb">{18 - i}</text>')
+        p.add(f'<text x="{p.X(c)}" y="{by1 + 25}" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">{out_names[i]}</text>')
+        p.add(f'<text x="{p.X(c)}" y="{by2 - 14}" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">{in_names[i]}</text>')
+        p.add(f'<text x="{p.X(c)}" y="{by2 - 4}" text-anchor="middle" font-size="10" fill="#bbb">{i + 1}</text>')
     # LEDs D1..D5 in LED_COLS, legs rows 6 & 7 (cathode row6, anode row7)
     for i, d in enumerate(LED_COLS):
         x = p.X(d)
@@ -155,23 +155,33 @@ def build():
     p.add(f'<line x1="{xc}" y1="{p.Y(6) + 8}" x2="{xc}" y2="{p.Y(16) - 8}" stroke="{C_PWR}" stroke-width="4" stroke-linecap="round"/>')
     p.add(f'<line x1="{xc}" y1="{p.Y(1)}" x2="{xc}" y2="{p.Y(0)}" stroke="{C_GND}" stroke-width="4" stroke-linecap="round"/>')
     # internal wires
-    p.add(f'<line x1="{p.X(14)}" y1="{p.Y(1)}" x2="{p.X(14)}" y2="{p.Y(0)}" stroke="{C_GND}" stroke-width="4" stroke-linecap="round"/>')
-    x14 = p.X(14) + 15
-    p.add(f'<path d="M {p.X(14)} {p.Y(6) + 8} C {x14} {p.Y(6) + 22} {x14} {p.Y(6) + 30} {x14} {p.Y(6) + 46} '
-          f'L {x14} {p.Y(16) - 30} C {x14} {p.Y(16) - 16} {x14} {p.Y(16) - 8} {p.X(14) + 4} {p.Y(16)}" '
-          f'fill="none" stroke="{C_PWR}" stroke-width="4" stroke-linecap="round"/>')
-    p.add(f'<text x="{x14 + 10}" y="{p.Y(11)}" font-size="11.5" fill="#b71c1c" transform="rotate(90 {x14 + 10} {p.Y(11)})">COM → +5 V</text>')
+    # COM (pin 10, top group (14,1-3)) -> +5V rail row 16: arc to col 16, then 1-row bridges down
+    p.add(f'<path d="M {p.X(14)} {p.Y(1)} C {p.X(14) + 18} {p.Y(1) + 24} {p.X(16) - 18} {p.Y(1) + 24} '
+          f'{p.X(16)} {p.Y(1)}" fill="none" stroke="{C_PWR}" stroke-width="3.6" stroke-linecap="round"/>')
+    for r0 in (3, 6, 9, 12, 15):
+        p.add(f'<line x1="{p.X(16)}" y1="{p.Y(r0)}" x2="{p.X(16)}" y2="{p.Y(r0 + 1)}" stroke="{C_PWR}" '
+              f'stroke-width="5" stroke-linecap="round"/>')
+    p.add(f'<text x="{p.X(16) + 22}" y="{p.Y(11)}" font-size="11" fill="#b71c1c" '
+          f'transform="rotate(90 {p.X(16) + 22} {p.Y(11)})">+5 V (COM Pin 10)</text>')
+    # GND (pin 9, bottom group (14,4-6)) -> GND rail row 0: to col 15, two 1-row bridges up
+    p.add(f'<line x1="{p.X(14)}" y1="{p.Y(6)}" x2="{p.X(15)}" y2="{p.Y(6)}" stroke="{C_GND}" '
+          f'stroke-width="4" stroke-linecap="round"/>')
+    for r0 in (0, 3):
+        p.add(f'<line x1="{p.X(15)}" y1="{p.Y(r0)}" x2="{p.X(15)}" y2="{p.Y(r0 + 1)}" stroke="{C_GND}" '
+              f'stroke-width="5" stroke-linecap="round"/>')
+    p.add(f'<text x="{p.X(15) - 12}" y="{p.Y(2)}" font-size="10.5" fill="#222" '
+          f'transform="rotate(-90 {p.X(15) - 12} {p.Y(2)})">GND (Pin 9)</text>')
     for d in LED_COLS:
         p.add(f'<line x1="{p.X(d)}" y1="{p.Y(15)}" x2="{p.X(d)}" y2="{p.Y(16)}" stroke="{C_PWR}" stroke-width="4" stroke-linecap="round"/>')
     # OUT pin group (6,c) -> LED node (5,d)
     for c, d in zip(PIN_COLS, LED_COLS):
-        x0, y0 = p.X(c), p.Y(6)
+        x0, y0 = p.X(c), p.Y(1)
         x1, y1 = p.X(d), p.Y(5)
         p.add(f'<path d="M {x0} {y0} C {x0 - 0.7 * S} {y0 - 0.55 * S} {x1 + 0.9 * S} {y1 + 0.5 * S} {x1} {y1}" '
               f'fill="none" stroke="#222" stroke-width="2.6"/>')
     # badges
     for n, c in zip(range(1, 6), PIN_COLS):
-        p.add(badge(p.X(c), p.Y(1), n, C_GPIO))
+        p.add(badge(p.X(c), p.Y(6), n, C_GPIO))
     for n, d in zip(range(6, 11), LED_COLS):
         p.add(badge(p.X(d), p.Y(4), n, C_COIL))
     p.add(badge(p.X(7), p.Y(16), 11, C_PWR))
@@ -186,7 +196,7 @@ def build():
     # ---------------- BACK (copper side, mirrored) ----------------
     q = Panel(OX2, OY, mirror=True, copper=True, title='Rückseite (Kupferseite, von unten)')
     for n, c in zip(range(1, 6), PIN_COLS):
-        q.add(badge(q.X(c), q.Y(1), n, C_GPIO))
+        q.add(badge(q.X(c), q.Y(6), n, C_GPIO))
     for n, d in zip(range(6, 11), LED_COLS):
         q.add(badge(q.X(d), q.Y(4), n, C_COIL))
     q.add(badge(q.X(7), q.Y(16), 11, C_PWR))
@@ -206,11 +216,11 @@ def build():
                'Anschlüsse — Nummer = Lötstelle, Angabe (Spalte, Reihe) auf der Bestückungsseite</text>')
     lines_l = [
         ('GPIO / Eingänge (blau)', C_GPIO),
-        ('1   (6, 1)    GPIO25 → IN1 (Pin 1)', None),
-        ('2   (7, 1)    GPIO26 → IN2 (Pin 2)', None),
-        ('3   (8, 1)    GPIO27 → IN3 (Pin 3)', None),
-        ('4   (9, 1)    GPIO32 → IN4 (Pin 4)', None),
-        ('5   (10, 1)   GPIO33 → IN5 (Pin 5)', None),
+        ('1   (6, 6)    GPIO25 → IN1 (Pin 1)', None),
+        ('2   (7, 6)    GPIO26 → IN2 (Pin 2)', None),
+        ('3   (8, 6)    GPIO27 → IN3 (Pin 3)', None),
+        ('4   (9, 6)    GPIO32 → IN4 (Pin 4)', None),
+        ('5   (10, 6)   GPIO33 → IN5 (Pin 5)', None),
         ('Spulen (orange)', C_COIL),
         ('6   (1, 4)    Spule K1 − (OUT1, Pin 18)', None),
         ('7   (2, 4)    Spule K2 − (OUT2, Pin 17)', None),
@@ -224,9 +234,9 @@ def build():
         ('12  (8, 0)    GND (ESP / Netzteil) → Schiene Reihe 0', None),
         ('13  (12, 16)  +5 V für die Spulen K1…K5 (+)', None),
         ('Drähte auf der Platine (in der Zeichnung schwarz/rot)', '#111'),
-        ('·  (14,1)–(14,0)   GND: Pin 9 → GND-Schiene', None),
-        ('·  (14,6)–(14,16)  COM: Pin 10 → +5-V-Schiene (Kabel neben Spalte 14)', None),
-        ('·  (c,6)–(d,5)     OUT1…OUT5 → LED-Kathode (c = 6…10, d = 1…5)', None),
+        ('·  GND (Pin 9): (14,6)–(15,6) + Brücken Spalte 15: (15,1)–(15,0), (15,4)–(15,3)', None),
+        ('·  COM (Pin 10): (14,1)–(16,1) + Brücken Spalte 16: (16,3)–(16,4) (16,6)–(16,7) (16,9)–(16,10) (16,12)–(16,13) (16,15)–(16,16)', None),
+        ('·  (c,1)–(d,5)     OUT1…OUT5 → LED-Kathode (c = 6…10, d = 1…5)', None),
         ('·  (15,d)–(16,d)   R1…R5 → +5 V (d = 1…5)', None),
         ('·  (17,6)–(17,16)  C1-Gruppe → +5-V-Schiene', None),
         ('·  (17,1)–(17,0)   C1-Gruppe → GND-Schiene', None),
@@ -234,7 +244,7 @@ def build():
         ('·  D1…D5: Kathode (Balken) Reihe 6, Anode Reihe 7', None),
         ('·  R1…R5 1 kΩ: Beine Reihe 9 und Reihe 13', None),
         ('·  C1 100 nF: Beine (17,4) und (17,3), Symbol Spalte 17', None),
-        ('·  IC: Pin 1–9 (IN1…IN8, GND) Reihe 2 · Pin 18–10 (OUT1…OUT8, COM) Reihe 5', None),
+        ('·  IC: Kerbe links → Pin 1–9 (IN1…IN8, GND) Reihe 5 · Pin 18–10 (OUT1…OUT8, COM) Reihe 2', None),
         ('·  IC-Kerbe (Pin 1/18) links; freie Pins IN6–IN8, OUT6–OUT8 nicht beschaltet', None),
     ]
     for i, (txt, col) in enumerate(lines_l):
