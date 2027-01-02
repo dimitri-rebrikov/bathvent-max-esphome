@@ -244,6 +244,7 @@ def build():
         wire([(370, yy), (400, yy)], C_COIL, 2.4)
     text(408, 560, '9 = GND · 10 = COM', 9.5, '#555')
     text(408, 574, '11…18 = OUT8…OUT1', 9.5, '#555')
+    text(408, 588, 'C1 100 nF: COM (10) – GND (9)', 9.5, '#555')
     text(408, 606, 'OUT1…OUT5 → Spulen (Relaisblock)', 9.5, '#555')
     text(408, 620, 'DEBUG: 5× LED + 1 kΩ', 9.5, '#555')
     text(408, 634, '+5 V → R → LED → OUT1…OUT5', 9.5, '#555')
@@ -260,6 +261,14 @@ def build():
     tag(2, 798, '3V3', C_TAG_L, 56, 10)
     wire([(64, 870), (60, 870)], C_COIL, 2.2)
     tag(2, 858, 'GND', C_TAG_G, 56, 10)
+    # C2 10 uF across VIN-GND at the breakout
+    add(f'<line x1="220" y1="800" x2="220" y2="824" stroke="#666" stroke-width="2.4"/>')
+    add(f'<line x1="204" y1="824" x2="236" y2="824" stroke="#222" stroke-width="3"/>')
+    add(f'<line x1="204" y1="832" x2="236" y2="832" stroke="#222" stroke-width="3"/>')
+    add(f'<line x1="220" y1="832" x2="220" y2="856" stroke="#666" stroke-width="2.4"/>')
+    text(244, 824, 'C2 10 µF', 10, '#111', 'bold')
+    text(244, 840, 'VIN–GND', 9.5, '#333')
+    text(244, 856, '(Keramik)', 9, '#555')
     pin(250, 740); pin(290, 740)
     text(250, 762, 'SDA', 9.5, anchor='middle'); text(290, 762, 'SCL', 9.5, anchor='middle')
     wire([(250, 660), (250, 740)], C_COIL, 2.4)
@@ -270,7 +279,7 @@ def build():
 
     # ---------------- rasterplatine panel
     panel(60, 1010, 220, 190, 'Rasterplatine', 'rasterplatine.jpg', (75, 1040, 95, 125))
-    text(180, 1060, 'ULN2803A +', 10, '#333')
+    text(180, 1060, 'ULN2803A + C1', 10, '#333')
     text(180, 1076, '5× LED + 1 kΩ', 10, '#333')
     text(180, 1096, 'Lötplan:', 10, '#333')
     text(180, 1112, 'docs/', 10, '#333')
@@ -352,6 +361,8 @@ def build():
         'Stromlos prüfen: Durchgang 3–4, kein Durchgang 4–5.',
         'Spartrafo trennt nicht: alle Anzapfungen führen Netzpotential. PE direkt zum Lüfter, '
         'nie über die Platine. Arbeiten an 230 V nur spannungsfrei.',
+        'C1 100 nF an ULN COM–GND (Rasterplatine Spalte 17) · C2 10 µF Keramik an AHT20 VIN–GND '
+        '(direkt am Breakout, wegen ~15 cm Leitung).',
     ]
     for i, n in enumerate(notes):
         text(700, ny - 44 + i * 24, '• ' + n, 11)
