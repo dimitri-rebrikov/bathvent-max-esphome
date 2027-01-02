@@ -168,8 +168,8 @@ zum Motor U1–U2.
   Nicht an die Eingänge legen: dort zeigt die LED nur das GPIO-Signal, nicht
   den Spulenstrom.
 - I2C: SDA GPIO21, SCL GPIO22 (AHT20, 0x38), 100 kHz; Leitung ca. 15 cm →
-  100 nF Keramik direkt an AHT20 VIN–GND, SDA/SCL mit GND verdrillen,
-  Abstand zu 230-V-/Spulendrähten.
+  100 nF Keramik direkt an AHT20 VIN–GND; GND als Rückweg dicht bei SDA/SCL
+  führen (nicht mit VCC verdrillen), Abstand zu 230-V-/Spulendrähten.
 - **Netzteil Shai3c 011012** (Amazon-Beschreibung): AC 50–277 V → 4,85–5,15 V,
   0–700 mA (ab 700 mA Konstantstrom), 3,5 W bei 80 %, 4 W max, 0,05 W
   Leerlauf, Schutz OV/OC/OT/Kurzschluss, Größe 23,5 × 18 × 15 mm, grüne LED.

@@ -131,9 +131,11 @@ Datenblatt HF41F (Hongfa):
   (15 cm Leitung + Pins) → τ ≈ 0,24 µs, Anstiegszeit ≈ 0,5 µs (bei 100 kHz
   stehen 10 µs zur Verfügung) — passt, Pull-ups nicht ändern.
 - Wegen der 15 cm Leitung: **100 nF Keramik (X7R, ≥16 V) direkt am Modul
-  zwischen VIN und GND**; SDA/SCL mit GND verdrillen bzw. GND daneben führen,
-  Abstand zu 230-V-, Trafo- und Spulendrähten halten (≥ 10 mm, nicht parallel
-  bündeln).
+  zwischen VIN und GND**. Leitungsführung: SDA/SCL mit **GND** (Signalrückweg)
+  zusammen führen, z. B. GND direkt daneben im 3-adrigen Kabel; **nicht mit
+  VCC/3V3 verdrillen** (Versorgungsdrähte nicht mit Datenleitungen bündeln).
+  Verdrillen ist bei 15 cm optional, kein Muss. Abstand zu 230-V-, Trafo- und
+  Spulendrähten halten (≥ 10 mm, nicht parallel bündeln).
 
 ## Quellen
 
