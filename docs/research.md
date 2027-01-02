@@ -137,7 +137,8 @@ Datenblatt HF41F (Hongfa):
   **10 µF Decoupling VDD–GND gefordert**; VDD vor SDA/SCL (oder gleichzeitig)
   hochfahren
 - Wegen der 15 cm Leitung: **C2 = 10 µF Keramik (X7R/X5R, ≥ 10 V) direkt am
-  Modul zwischen VIN und GND** (dazu optional 100 nF parallel). Leitungsführung: SDA/SCL mit **GND** (Signalrückweg)
+  Modul zwischen VIN und GND** (dazu optional 100 nF parallel); 47 µF geht
+  ebenfalls (Keramik oder Elko, + an VIN) — nur größer, kein Problem. Leitungsführung: SDA/SCL mit **GND** (Signalrückweg)
   zusammen führen, z. B. GND direkt daneben im 3-adrigen Kabel; **nicht mit
   VCC/3V3 verdrillen** (Versorgungsdrähte nicht mit Datenleitungen bündeln).
   Verdrillen ist bei 15 cm optional, kein Muss. Abstand zu 230-V-, Trafo- und

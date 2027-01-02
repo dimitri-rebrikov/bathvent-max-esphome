@@ -208,7 +208,9 @@ die Ecken sind Montagelöcher.
   (17,1)–(17,0) an GND. Spalte 14 scheidet aus — dort liegen die Löcher
   Reihe 3/4 unter dem IC-Körper.
 - **C2 10 µF Keramik** (X7R/X5R, ≥ 10 V; optional 100 nF parallel) direkt am
-  Modul zwischen VIN und GND — AHT20-Datenblatt fordert 10 µF an VDD–GND
+  Modul zwischen VIN und GND — AHT20-Datenblatt fordert 10 µF an VDD–GND;
+  **47 µF geht auch** (Keramik ≥ 6,3 V, besser 10 V, oder Elko 47 µF/10 V mit
+  + an VIN) — mehr Kapazität schadet an dieser Stelle nicht
   (wegen der ca. 15 cm Zuleitung); sonst nichts an Kondensatoren nötig.
 
 | Nr. | Lötstelle (Spalte, Reihe) | Anschluss |
