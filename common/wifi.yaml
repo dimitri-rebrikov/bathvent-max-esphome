@@ -1,4 +1,4 @@
-# WiFi, MQTT, API, OTA
+# WiFi, API, OTA
 
 wifi:
   ssid: !secret wifi_ssid
@@ -11,17 +11,9 @@ wifi:
 
 captive_portal:
 
-mqtt:
-  broker: !secret mqtt_broker
-  username: !secret mqtt_username
-  password: !secret mqtt_password
-  discovery: true
-  discovery_prefix: homeassistant
-  topic_prefix: bathvent-max
-
 api:
   encryption:
-    key: !secret esphome_api_key
+    key: !secret api_key
 
 logger:
   level: INFO

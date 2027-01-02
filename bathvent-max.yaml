@@ -23,6 +23,6 @@ esp32:
     type: esp-idf
 
 packages:
-  wifi_mqtt: !include common/wifi_mqtt.yaml
+  wifi: !include common/wifi.yaml
   base: !include common/base_esp32.yaml
   io: !include packages/io.yaml

@@ -43,7 +43,7 @@ SGP40/VOC.
   selbst (break-before-make), also keine Schaltpausen in der Software. K6 und
   GPIO13 bleiben frei (Reserve).
 - **Software aktuell**: nur Ein-/Ausgänge — jedes Relais ist ein eigener
-  MQTT-Schalter (K1…K5, Boot-Zustand aus), AHT20 liefert Temperatur und
+  Schalter (K1…K5, Boot-Zustand aus, über die ESPHome-API), AHT20 liefert Temperatur und
   Feuchte, das Licht-Optokoppler-Modul den Lichtkontakt (L/N an der
   Lampenphase, OUT an GPIO14). Keine Logik,
   keine Stufen-Zuordnung.
@@ -111,9 +111,6 @@ cp secrets.yaml.example secrets.yaml     # und ausfüllen
 `build.ps1` gilt für Windows (PowerShell/cmd, nicht Git Bash): setzt den
 IDF-Prefix ins Projekt (`.esphome\idf`, gitignored) und beschränkt die
 Toolchain auf `esp32`.
-
-MQTT-Topic-Präfix: `bathvent-max` (bewusst anders als `bathvent` des alten
-Geräts, damit beide parallel laufen können).
 
 ## Offene Punkte
 
