@@ -111,9 +111,23 @@ Datenblatt HF41F (Hongfa):
 - Spulenspannung im Betrieb: 5 V − 0,9 V (ULN) ≈ 4,1 V; HF41F-Anzug max.
   3,75 V → passt. (Bei 4,85 V Netzteilaugang blieben ≈ 4,0 V.)
 
-## AHT20
+## AHT20 (Modul)
 
-- I2C, Adresse 0x38, 3,3 V; ESPHome `aht10` mit `variant: AHT20`
+- Chip AHT20, I²C-Adresse 0x38, Standard-I²C; Ausgang digital, kalibriert
+- Daten (Produktbeschreibung): Versorgung **2,0–5,5 V**, Feuchte DC 0–100 % RH,
+  ±2 % RH (25 °C), Temperatur −40…+85 °C, ±0,3 °C, Auflösung 0,01 °C /
+  0,024 % RH
+- Modul-Rückseite (Fotos `media/aht20.jpg` / hier): AHT20-Chip, **SOT-23-LDO**
+  (Aufdruck nicht sicher lesbar), **SOT-23-6** (I²C-Pegelwandler, 2 MOSFETs),
+  Widerstandsnetzwerk **„472" = 4× 4,7 kΩ** (Pull-ups), 2 Keramik-Kondensatoren;
+  Pads **VIN · GND · SCL · SDA**
+- Anschluss: VIN an ESP32 `3V3`, GND an GND, SDA an GPIO21, SCL an GPIO22;
+  ESPHome `aht10`, `variant: AHT20`, `update_interval: 5s`
+- Prüfen: Spannung direkt am AHT20-Chip ≥ 2,2 V (Spec min. 2,0 V). Falls der
+  LDO ~1,1 V Dropout hat und am Chip < 2,2 V bleiben: VIN an +5 V — vorher
+  aber SDA/SCL im Leerlauf messen (≤ 3,3 V, sonst nicht direkt an ESP32)
+- Keine zusätzlichen Kondensatoren nötig: LDO, Pull-ups und Keramik-Cs sind
+  auf dem Modul
 
 ## Quellen
 
@@ -123,5 +137,6 @@ Datenblatt HF41F (Hongfa):
   (Casafan, Creoven)
 - Hongfa HF41F Datenblatt; HF41F/5-ZST (147 Ω, 34 mA, 3,75 V, 1C, 6 A 250 VAC)
 - ST ULN2803A Datenblatt
+- AHT20-Produktbeschreibung (Modul-Angaben vom Betreiber, 2 Fotos Rückseite)
 - Shai3c (晒邦) 1688-Listings 5 V/700 mA/3,5 W isoliert
 - Amazon-Produktbeschreibung des gekauften Moduls (Angaben vom Betreiber, 01.01.2027)
