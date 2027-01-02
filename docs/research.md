@@ -76,7 +76,9 @@ Datenblatt HF41F (Hongfa):
 
 - 8 Darlington-Treiber, 50 V, 500 mA je Kanal, Eingangswiderstand 2,7 kΩ,
   Eingangsschwelle typ. 1,3 V (3,3-V-GPIO reicht), V_CE(sat) ca. 0,7–0,9 V
-- Freilaufdioden von OUT nach COM (COM an +5 V der Spulenversorgung)
+- Freilaufdioden von OUT nach COM (COM an +5 V der Spulenversorgung);
+  **C1 = 100 nF Keramik** zwischen COM (Pin 10) und GND (Pin 9) — auf der
+  Rasterplatine Spalte 14, Reihe 4/3
 - 6 von 8 Kanälen belegt; bei 5-V-Spulen bleiben ca. 4,1–4,3 V an der Spule
   (Anzug 3,75 V) — Versorgung muss stabil 5 V liefern
 
@@ -130,7 +132,7 @@ Datenblatt HF41F (Hongfa):
   (`common/base_esp32.yaml`). Rechnung: Steilheit mit 4,7 kΩ und ~50 pF
   (15 cm Leitung + Pins) → τ ≈ 0,24 µs, Anstiegszeit ≈ 0,5 µs (bei 100 kHz
   stehen 10 µs zur Verfügung) — passt, Pull-ups nicht ändern.
-- Wegen der 15 cm Leitung: **100 nF Keramik (X7R, ≥16 V) direkt am Modul
+- Wegen der 15 cm Leitung: **C2 = 100 nF Keramik (X7R, ≥16 V) direkt am Modul
   zwischen VIN und GND**. Leitungsführung: SDA/SCL mit **GND** (Signalrückweg)
   zusammen führen, z. B. GND direkt daneben im 3-adrigen Kabel; **nicht mit
   VCC/3V3 verdrillen** (Versorgungsdrähte nicht mit Datenleitungen bündeln).
