@@ -126,8 +126,14 @@ Datenblatt HF41F (Hongfa):
 - Prüfen: Spannung direkt am AHT20-Chip ≥ 2,2 V (Spec min. 2,0 V). Falls der
   LDO ~1,1 V Dropout hat und am Chip < 2,2 V bleiben: VIN an +5 V — vorher
   aber SDA/SCL im Leerlauf messen (≤ 3,3 V, sonst nicht direkt an ESP32)
-- Keine zusätzlichen Kondensatoren nötig: LDO, Pull-ups und Keramik-Cs sind
-  auf dem Modul
+- Zuleitung zum Modul ca. **15 cm**: I²C bleibt auf **100 kHz**
+  (`common/base_esp32.yaml`). Rechnung: Steilheit mit 4,7 kΩ und ~50 pF
+  (15 cm Leitung + Pins) → τ ≈ 0,24 µs, Anstiegszeit ≈ 0,5 µs (bei 100 kHz
+  stehen 10 µs zur Verfügung) — passt, Pull-ups nicht ändern.
+- Wegen der 15 cm Leitung: **100 nF Keramik (X7R, ≥16 V) direkt am Modul
+  zwischen VIN und GND**; SDA/SCL mit GND verdrillen bzw. GND daneben führen,
+  Abstand zu 230-V-, Trafo- und Spulendrähten halten (≥ 10 mm, nicht parallel
+  bündeln).
 
 ## Quellen
 
