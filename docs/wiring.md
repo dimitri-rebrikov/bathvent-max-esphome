@@ -185,57 +185,53 @@ zum Motor U1–U2.
   700 mA des Netzteils reichen damit deutlich. (Alle 5 Spulen gleichzeitig ist
   kein Betriebszustand; selbst dann nur ≈ 400 mA Spitze.)
 
-## Lochrasterplatine (Bestückung & Lötplan)
+## Lochrasterplatine (Bestückung & Lötplan — Bauweise wie im Foto)
 
 ![Lötplan der Lochrasterplatine](stripboard-plan.png)
 
-Von der Unterseite (`media/rasterplatine-unterseite.jpg`) abgelesen: 19
-Spalten (0–18) × 18 Reihen (0–17), 2,54 mm Raster. Kupferseite: senkrechte
-**3-Loch-Gruppen** (Reihen 1–3, 4–6, 7–9, 10–12, 13–15) in jeder Spalte;
-durchgehende Schienen in Reihe 0 (GND), Reihe 16 (+5 V) und Reihe 17 (frei);
-die Ecken sind Montagelöcher.
+Ansicht wie auf dem Foto: **18 Spalten (0–17)** × **19 Reihen (0–18)**, Streifen
+laufen **waagerecht** (3-Loch-Gruppen Spalten 1–3, 4–6, 7–9, 10–12, 13–15 in
+jeder Reihe). Durchgehende Schienen sind jetzt Spalten: **Spalte 0 = +5 V**,
+**Spalte 16 = GND**, Spalte 17 frei. Ecken = Montagelöcher.
 
-- **IC ULN2803A quer, Kerbe RECHTS** (Pin 1 oben rechts): obere Reihe (Reihe 2)
-  von links nach rechts Pin 9 GND, Pin 8 IN8 … Pin 1 IN1 (Spalten 4…12);
-  untere Reihe (Reihe 5): Pin 10 COM, Pin 11 OUT8 … Pin 18 OUT1 (Spalten 4…12).
-  Kontrolle: Pin 1 = (12,2), Pin 9 = (4,2), Pin 10 = (4,5), Pin 18 = (12,5).
-  **Keine Leiterbahnschnitte nötig** — jeder Pin liegt in seinem eigenen
-  3-Loch-Streifen; alle Löcher außerhalb des IC-Körpers.
-- **GPIO-Buchsen 1…5** an (12,1) (11,1) (10,1) (9,1) (8,1) = IN1…IN5 (G1-Streifen
-  mit Pin 1…5).
-- **LEDs D1…D5** in den Spalten 13…17: Kathode (Balken) Reihe 6, Anode Reihe 7.
-  **R1…R5 (1 kΩ)** in den Spalten 13…17: Beine Reihe 9 und Reihe 13.
-- **Spulen-Buchsen 6…10** an (13,4) … (17,4) = Out-Streifen (Kathode + OUT-Pin).
-- **C1 100 nF** (Abblockung): Spalte 2, Beine (2,4) und (2,3).
-- **Frei**: IN6…IN8, OUT6…OUT8 (Spalten 5…7), Spalte 18, Reihe 17.
+- **Sockel ULN2803A senkrecht**, Spalten 10 (linke Pin-Reihe) und 13 (rechte),
+  Reihen 5–13, **Kerbe unten**: rechte Spalte von unten nach oben Pin 1…9
+  (Reihe 13 = Pin 1 IN1 … Reihe 5 = Pin 9 GND); linke Spalte von oben nach
+  unten Pin 10…18 (Reihe 5 = Pin 10 COM, Reihe 6 = Pin 11 OUT8 … Reihe 13 =
+  Pin 18 OUT1).
+- **LEDs D1…D5 + R1…R5** links in den Reihen 8, 10, 12, 14, 16:
+  R-Beine (0, r) [= +5 V] und (2, r); LED Anode (3, r), Kathode (4, r).
+  Reihe 16 = K1 … Reihe 8 = K5.
+- **Frei**: IN6–IN8 (rechte Spalte Reihen 7–5), OUT6–OUT8 (linke Spalte
+  Reihen 8–6), Spalte 17.
 
 | Nr. | Lötstelle (Spalte, Reihe) | Anschluss |
 | :--- | :--- | :--- |
-| 1 | (12, 1) | GPIO25 → IN1 (Pin 1) |
-| 2 | (11, 1) | GPIO26 → IN2 (Pin 2) |
-| 3 | (10, 1) | GPIO27 → IN3 (Pin 3) |
-| 4 | (9, 1) | GPIO32 → IN4 (Pin 4) |
-| 5 | (8, 1) | GPIO33 → IN5 (Pin 5) |
-| 6 | (13, 4) | Spule K1 − (OUT1, Pin 18) |
-| 7 | (14, 4) | Spule K2 − (OUT2, Pin 17) |
-| 8 | (15, 4) | Spule K3 − (OUT3, Pin 16) |
-| 9 | (16, 4) | Spule K4 − (OUT4, Pin 15) |
-| 10 | (17, 4) | Spule K5 − (OUT5, Pin 14) |
-| 11 | (7, 16) | +5 V vom Netzteil → Schiene Reihe 16 |
-| 12 | (8, 0) | GND (ESP / Netzteil) → Schiene Reihe 0 |
-| 13 | (12, 16) | +5 V für die Spulen K1…K5 (+) |
+| 1 | (14, 13) | GPIO25 → IN1 (Pin 1) — schon verdrahtet |
+| 2 | (14, 12) | GPIO26 → IN2 (Pin 2) — schon verdrahtet |
+| 3 | (14, 11) | GPIO27 → IN3 (Pin 3) — schon verdrahtet |
+| 4 | (14, 10) | GPIO32 → IN4 (Pin 4) — schon verdrahtet |
+| 5 | (14, 9) | GPIO33 → IN5 (Pin 5) — schon verdrahtet |
+| 6 | (6, 16) | Spule K1 − (OUT1) |
+| 7 | (6, 14) | Spule K2 − (OUT2) |
+| 8 | (6, 12) | Spule K3 − (OUT3) |
+| 9 | (6, 10) | Spule K4 − (OUT4) |
+| 10 | (6, 8) | Spule K5 − (OUT5) |
+| 11 | (0, 17) | +5 V (Netzteil) → Spalte 0 |
+| 12 | (16, 17) | GND (ESP / Netzteil) → Spalte 16 |
 
-**Drähte auf der Platine** (Bestückungsseite):
-- `(c,6)–(d,5)` OUT → LED-Kathode: (12,13) (11,14) (10,15) (9,16) (8,17)
-- `(15,d)–(16,d)` R1…R5 → +5 V (d = 13…17)
-- `(4,1)–(4,0)` GND: Pin 9 → GND-Schiene
-- `(4,6)–(4,16)` COM: Pin 10 → +5-V-Schiene (Kabel neben Spalte 4)
-- C1: `(2,1)–(2,0)` GND-Schiene · `(2,6)–(2,16)` +5-V-Schiene (Kabel neben Spalte 2)
+**Noch zu legen** (im Bild gestrichelt):
+- OUT1 (10,13)→(5,16) · OUT2 (10,12)→(5,14) · OUT3 (10,11)→(5,12) ·
+  OUT4 (10,10)→(5,10) · OUT5 (10,9)→(5,8) — jeweils auf den
+  Kathoden-Streifen (Spalten 4–6) der LED-Reihe.
+- COM Pin 10 (10,5) → Spalte 0 (+5 V), Bogen über Reihe 4.
+- GND Pin 9 (13,5) → Spalte 16 (GND), Bogen über Reihe 4.
+- +5 V an Spalte 0 und GND an Spalte 16 (Lötstellen 11, 12).
+- C1 (100 nF) ist in dieser Bauweise nicht eingeplant — optional zwischen
+  +5 V und GND.
 
 Rückseite: von unten gesehen, Spalten gegengleich (Spalte c vorne = Spalte
-18−c hinten); die Nummern sind auf beiden Ansichten dieselben. Kreuzungen in
-der Zeichnung sind keine Verbindungen (isolierte Drähte auf der Bestückungs-
-seite).
+17−c hinten); Nummern auf beiden Ansichten gleich.
 
 ## Lichtkontakt (230-V-Optokoppler-Modul)
 
