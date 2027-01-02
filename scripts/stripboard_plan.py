@@ -95,7 +95,7 @@ def build():
            f'viewBox="0 0 {W} {H}" font-family="DejaVu Sans, Arial, sans-serif">',
            '<rect width="100%" height="100%" fill="#fafaf7"/>']
     svg.append('<text x="1120" y="42" text-anchor="middle" font-size="29" font-weight="bold" fill="#111">'
-               'bathvent-max — Lochrasterplatine: Bestückung &amp; Lötplan (nur ULN2803A + 5 LEDs + 5 Widerstände)</text>')
+               'bathvent-max — Lochrasterplatine: Bestückung &amp; Lötplan (ULN2803A + 5 LEDs + 5 Widerstände + C1 100 nF)</text>')
     svg.append('<text x="1120" y="72" text-anchor="middle" font-size="16.5" fill="#444">'
                'Platine 19 Spalten (0–18) × 18 Reihen (0–17), 2,54 mm Raster · senkrechte 3-Loch-Gruppen · '
                'Schienen: Reihe 0 = GND, Reihe 16 = +5 V, Reihe 17 frei · keine Leiterbahnschnitte nötig</text>')
@@ -142,6 +142,18 @@ def build():
         m = (ty + byy) / 2
         p.add(f'<text x="{x}" y="{m + 4}" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#222" '
               f'transform="rotate(-90 {x} {m})">R{i + 1}  1 kΩ</text>')
+    # C1 100 nF across rows 3 (GND group) and 4 (+5V group) in free column 16
+    xc = p.X(17)
+    cyc = (p.Y(3) + p.Y(4)) / 2
+    p.add(f'<line x1="{xc}" y1="{p.Y(4)}" x2="{xc}" y2="{cyc - 4}" stroke="#666" stroke-width="3"/>')
+    p.add(f'<line x1="{xc}" y1="{p.Y(3)}" x2="{xc}" y2="{cyc + 4}" stroke="#666" stroke-width="3"/>')
+    p.add(f'<line x1="{xc - 12}" y1="{cyc - 4}" x2="{xc + 12}" y2="{cyc - 4}" stroke="#222" stroke-width="3.4"/>')
+    p.add(f'<line x1="{xc - 12}" y1="{cyc + 4}" x2="{xc + 12}" y2="{cyc + 4}" stroke="#222" stroke-width="3.4"/>')
+    p.add(f'<text x="{p.ox + BOARD_W + 0.75 * S + 10}" y="{cyc - 2}" font-size="13" font-weight="bold" fill="#111">C1</text>')
+    p.add(f'<text x="{p.ox + BOARD_W + 0.75 * S + 10}" y="{cyc + 14}" font-size="11.5" fill="#333">100 nF</text>')
+    # jumpers: (16,6)-(16,16) to +5V rail, (16,1)-(16,0) to GND rail
+    p.add(f'<line x1="{xc}" y1="{p.Y(6) + 8}" x2="{xc}" y2="{p.Y(16) - 8}" stroke="{C_PWR}" stroke-width="4" stroke-linecap="round"/>')
+    p.add(f'<line x1="{xc}" y1="{p.Y(1)}" x2="{xc}" y2="{p.Y(0)}" stroke="{C_GND}" stroke-width="4" stroke-linecap="round"/>')
     # internal wires
     p.add(f'<line x1="{p.X(14)}" y1="{p.Y(1)}" x2="{p.X(14)}" y2="{p.Y(0)}" stroke="{C_GND}" stroke-width="4" stroke-linecap="round"/>')
     x14 = p.X(14) + 15
@@ -216,9 +228,12 @@ def build():
         ('·  (14,6)–(14,16)  COM: Pin 10 → +5-V-Schiene (Kabel neben Spalte 14)', None),
         ('·  (c,6)–(d,5)     OUT1…OUT5 → LED-Kathode (c = 6…10, d = 1…5)', None),
         ('·  (15,d)–(16,d)   R1…R5 → +5 V (d = 1…5)', None),
+        ('·  (17,6)–(17,16)  C1-Gruppe → +5-V-Schiene', None),
+        ('·  (17,1)–(17,0)   C1-Gruppe → GND-Schiene', None),
         ('Bestückung', '#111'),
         ('·  D1…D5: Kathode (Balken) Reihe 6, Anode Reihe 7', None),
         ('·  R1…R5 1 kΩ: Beine Reihe 9 und Reihe 13', None),
+        ('·  C1 100 nF: Beine (17,4) und (17,3), Symbol Spalte 17', None),
         ('·  IC: Pin 1–9 (IN1…IN8, GND) Reihe 2 · Pin 18–10 (OUT1…OUT8, COM) Reihe 5', None),
         ('·  IC-Kerbe (Pin 1/18) links; freie Pins IN6–IN8, OUT6–OUT8 nicht beschaltet', None),
     ]

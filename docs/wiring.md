@@ -159,8 +159,9 @@ zum Motor U1–U2.
   Boot aus, solange die GPIOs hochohmig sind.
 - **Rasterplatine**: der ULN2803A (DIP18; 1…8 = IN1…IN8, 9 = GND,
   10 = COM (+5 V), 11…18 = OUT8…OUT1), 5 LEDs mit 1 kΩ und **C1 100 nF**
-  (Keramik ≥ 16 V) zwischen COM und GND (Beine Spalte 14, Reihe 4 = COM und
-  Reihe 3 = GND, also in den Pin-Streifen) — Bestückung,
+  (Keramik ≥ 16 V) zwischen +5 V und GND: freie Spalte 17, Beine Reihe 4
+  (+5 V) und Reihe 3 (GND), Gruppen per Draht (17,6)→(17,16) an +5 V und
+  (17,1)→(17,0) an GND — Bestückung,
   Lötstellen und beide Ansichten: **`docs/stripboard-plan.png`**
   (SVG: `docs/stripboard-plan.svg`), Beschreibung unten.
 - **Debug-LEDs (5×)**: je Kanal LED + 1 kΩ von der +5-V-Schiene (COM) auf
@@ -202,8 +203,10 @@ die Ecken sind Montagelöcher.
   Anode Loch Reihe 7. **R1…R5 (1 kΩ)** in den Spalten 1…5: Beine Reihe 9 und
   Reihe 13.
 - **Frei**: IN6…IN8, OUT6…OUT8 (Pins 6–8 und 13–11), Spalten 15…18, Reihe 17.
-- **C1 100 nF** (Abblockung ULN): Beine (14, 4) = COM-Streifen und (14, 3) =
-  GND-Streifen — sitzt direkt neben Pin 9/10, keine Zusatzdrähte.
+- **C1 100 nF** (Abblockung ULN/+5 V): Beine (17, 4) und (17, 3); die
+  Gruppen dieser Spalte hängen über (17,6)–(17,16) an +5 V und
+  (17,1)–(17,0) an GND. Spalte 14 scheidet aus — dort liegen die Löcher
+  Reihe 3/4 unter dem IC-Körper.
 - **C2 100 nF** (Abblockung AHT20): direkt am Modul zwischen VIN und GND
   (wegen der ca. 15 cm Zuleitung); sonst nichts an Kondensatoren nötig.
 

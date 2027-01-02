@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1520" viewBox="0 0 2240 1520" font-family="DejaVu Sans, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#fafaf7"/>
-<text x="1120" y="42" text-anchor="middle" font-size="29" font-weight="bold" fill="#111">bathvent-max — Lochrasterplatine: Bestückung &amp; Lötplan (nur ULN2803A + 5 LEDs + 5 Widerstände)</text>
+<text x="1120" y="42" text-anchor="middle" font-size="29" font-weight="bold" fill="#111">bathvent-max — Lochrasterplatine: Bestückung &amp; Lötplan (ULN2803A + 5 LEDs + 5 Widerstände + C1 100 nF)</text>
 <text x="1120" y="72" text-anchor="middle" font-size="16.5" fill="#444">Platine 19 Spalten (0–18) × 18 Reihen (0–17), 2,54 mm Raster · senkrechte 3-Loch-Gruppen · Schienen: Reihe 0 = GND, Reihe 16 = +5 V, Reihe 17 frei · keine Leiterbahnschnitte nötig</text>
 <g><text x="514.0" y="152" text-anchor="middle" font-size="27" font-weight="bold" fill="#111">Vorderseite (Bestückung)</text>
 <text x="100" y="194" text-anchor="middle" font-size="13" fill="#666">0</text>
@@ -582,6 +582,14 @@
 <line x1="330" y1="808" x2="330" y2="784" stroke="#777" stroke-width="3"/>
 <rect x="320" y="648" width="20" height="136" rx="4" fill="#d7c39a" stroke="#7a6a3f" stroke-width="1.3"/>
 <text x="330" y="720.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#222" transform="rotate(-90 330 716.0)">R5  1 kΩ</text>
+<line x1="882" y1="394" x2="882" y2="367.0" stroke="#666" stroke-width="3"/>
+<line x1="882" y1="348" x2="882" y2="375.0" stroke="#666" stroke-width="3"/>
+<line x1="870" y1="367.0" x2="894" y2="367.0" stroke="#222" stroke-width="3.4"/>
+<line x1="870" y1="375.0" x2="894" y2="375.0" stroke="#222" stroke-width="3.4"/>
+<text x="972.5" y="369.0" font-size="13" font-weight="bold" fill="#111">C1</text>
+<text x="972.5" y="385.0" font-size="11.5" fill="#333">100 nF</text>
+<line x1="882" y1="494" x2="882" y2="938" stroke="#c62828" stroke-width="4" stroke-linecap="round"/>
+<line x1="882" y1="256" x2="882" y2="210" stroke="#333333" stroke-width="4" stroke-linecap="round"/>
 <line x1="744" y1="256" x2="744" y2="210" stroke="#333333" stroke-width="4" stroke-linecap="round"/>
 <path d="M 744 494 C 759 508 759 516 759 532 L 759 916 C 759 930 759 938 748 946" fill="none" stroke="#c62828" stroke-width="4" stroke-linecap="round"/>
 <text x="769" y="716" font-size="11.5" fill="#b71c1c" transform="rotate(90 769 716)">COM → +5 V</text>
@@ -1131,9 +1139,12 @@
 <text x="980" y="1296" font-size="15"  fill="#222">·  (14,6)–(14,16)  COM: Pin 10 → +5-V-Schiene (Kabel neben Spalte 14)</text>
 <text x="980" y="1321" font-size="15"  fill="#222">·  (c,6)–(d,5)     OUT1…OUT5 → LED-Kathode (c = 6…10, d = 1…5)</text>
 <text x="980" y="1346" font-size="15"  fill="#222">·  (15,d)–(16,d)   R1…R5 → +5 V (d = 1…5)</text>
-<text x="980" y="1371" font-size="16" font-weight="bold" fill="#111">Bestückung</text>
-<text x="980" y="1396" font-size="15"  fill="#222">·  D1…D5: Kathode (Balken) Reihe 6, Anode Reihe 7</text>
-<text x="980" y="1421" font-size="15"  fill="#222">·  R1…R5 1 kΩ: Beine Reihe 9 und Reihe 13</text>
-<text x="980" y="1446" font-size="15"  fill="#222">·  IC: Pin 1–9 (IN1…IN8, GND) Reihe 2 · Pin 18–10 (OUT1…OUT8, COM) Reihe 5</text>
-<text x="980" y="1471" font-size="15"  fill="#222">·  IC-Kerbe (Pin 1/18) links; freie Pins IN6–IN8, OUT6–OUT8 nicht beschaltet</text>
+<text x="980" y="1371" font-size="15"  fill="#222">·  (17,6)–(17,16)  C1-Gruppe → +5-V-Schiene</text>
+<text x="980" y="1396" font-size="15"  fill="#222">·  (17,1)–(17,0)   C1-Gruppe → GND-Schiene</text>
+<text x="980" y="1421" font-size="16" font-weight="bold" fill="#111">Bestückung</text>
+<text x="980" y="1446" font-size="15"  fill="#222">·  D1…D5: Kathode (Balken) Reihe 6, Anode Reihe 7</text>
+<text x="980" y="1471" font-size="15"  fill="#222">·  R1…R5 1 kΩ: Beine Reihe 9 und Reihe 13</text>
+<text x="980" y="1496" font-size="15"  fill="#222">·  C1 100 nF: Beine (17,4) und (17,3), Symbol Spalte 17</text>
+<text x="980" y="1521" font-size="15"  fill="#222">·  IC: Pin 1–9 (IN1…IN8, GND) Reihe 2 · Pin 18–10 (OUT1…OUT8, COM) Reihe 5</text>
+<text x="980" y="1546" font-size="15"  fill="#222">·  IC-Kerbe (Pin 1/18) links; freie Pins IN6–IN8, OUT6–OUT8 nicht beschaltet</text>
 </svg>

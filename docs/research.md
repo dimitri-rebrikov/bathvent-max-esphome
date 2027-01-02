@@ -77,8 +77,9 @@ Datenblatt HF41F (Hongfa):
 - 8 Darlington-Treiber, 50 V, 500 mA je Kanal, Eingangswiderstand 2,7 kΩ,
   Eingangsschwelle typ. 1,3 V (3,3-V-GPIO reicht), V_CE(sat) ca. 0,7–0,9 V
 - Freilaufdioden von OUT nach COM (COM an +5 V der Spulenversorgung);
-  **C1 = 100 nF Keramik** zwischen COM (Pin 10) und GND (Pin 9) — auf der
-  Rasterplatine Spalte 14, Reihe 4/3
+  **C1 = 100 nF Keramik** zwischen +5 V und GND — auf der Rasterplatine
+  Spalte 17, Beine Reihe 4/3, Jumper (17,6)–(17,16) an +5 V und
+  (17,1)–(17,0) an GND
 - 6 von 8 Kanälen belegt; bei 5-V-Spulen bleiben ca. 4,1–4,3 V an der Spule
   (Anzug 3,75 V) — Versorgung muss stabil 5 V liefern
 
