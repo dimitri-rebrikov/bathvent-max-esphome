@@ -133,8 +133,11 @@ Datenblatt HF41F (Hongfa):
   (`common/base_esp32.yaml`). Rechnung: Steilheit mit 4,7 kΩ und ~50 pF
   (15 cm Leitung + Pins) → τ ≈ 0,24 µs, Anstiegszeit ≈ 0,5 µs (bei 100 kHz
   stehen 10 µs zur Verfügung) — passt, Pull-ups nicht ändern.
-- Wegen der 15 cm Leitung: **C2 = 100 nF Keramik (X7R, ≥16 V) direkt am Modul
-  zwischen VIN und GND**. Leitungsführung: SDA/SCL mit **GND** (Signalrückweg)
+- Aosong AHT20 Product Manual: IDD Messung 980 µA (typ), Schlaf 250 nA;
+  **10 µF Decoupling VDD–GND gefordert**; VDD vor SDA/SCL (oder gleichzeitig)
+  hochfahren
+- Wegen der 15 cm Leitung: **C2 = 10 µF Keramik (X7R/X5R, ≥ 10 V) direkt am
+  Modul zwischen VIN und GND** (dazu optional 100 nF parallel). Leitungsführung: SDA/SCL mit **GND** (Signalrückweg)
   zusammen führen, z. B. GND direkt daneben im 3-adrigen Kabel; **nicht mit
   VCC/3V3 verdrillen** (Versorgungsdrähte nicht mit Datenleitungen bündeln).
   Verdrillen ist bei 15 cm optional, kein Muss. Abstand zu 230-V-, Trafo- und
