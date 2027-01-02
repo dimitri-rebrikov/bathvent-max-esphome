@@ -90,7 +90,7 @@ def badge(x, y, n, color):
 
 
 def build():
-    W, H = 2240, 1520
+    W, H = 2240, 1620
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
            f'viewBox="0 0 {W} {H}" font-family="DejaVu Sans, Arial, sans-serif">',
            '<rect width="100%" height="100%" fill="#fafaf7"/>']
